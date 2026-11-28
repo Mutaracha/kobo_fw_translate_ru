@@ -33,7 +33,7 @@ jobs:
         env:
           VERSION: ${{ steps.latest.outputs.version }}
         run: ./scripts/build_patch.sh "translated/$VERSION/trans_ru.qm" "$RUNNER_TEMP/KoboRoot.tgz"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: KoboRoot-${{ steps.latest.outputs.version }}
           path: ${{ runner.temp }}/KoboRoot.tgz
