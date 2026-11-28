@@ -7,6 +7,9 @@ on:
       - 'patch/fonts/*.ttf'
       - 'patch/hyphenDicts/hyph_ru.dic'
       - 'scripts/build_patch.sh'
+      - 'scripts/build_patch.py'
+      - 'reference/legacy-scripts/set_locale.sh'
+      - 'reference/legacy-scripts/set_locale.rules'
       - '.github/workflows/build-patch.yml'
   workflow_dispatch:
 

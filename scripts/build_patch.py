@@ -19,6 +19,10 @@ def build(qm, output):
     files = [(qm, 'usr/local/Kobo/translations/trans_ru.qm'),
              (ROOT / 'patch/hyphenDicts/hyph_ru.dic', 'usr/local/Kobo/hyphenDicts/hyph_ru.dic')]
     files += [(ROOT / 'patch/fonts' / name, f'{DEVICE_FONTS}/{name}') for name in FONT_NAMES]
+    files += [
+        (ROOT / 'reference/legacy-scripts/set_locale.sh', 'root/set_locale.sh'),
+        (ROOT / 'reference/legacy-scripts/set_locale.rules', 'etc/udev/rules.d/set_locale.rules'),
+    ]
     for path, _ in files:
         if not path.is_file():
             raise FileNotFoundError(path)
@@ -29,7 +33,7 @@ def build(qm, output):
             for path, name in files:
                 info = tarfile.TarInfo('./' + name)
                 info.size = path.stat().st_size
-                info.mode = 0o644
+                info.mode = 0o755 if name in ('root/set_locale.sh', 'etc/udev/rules.d/set_locale.rules') else 0o644
                 info.uid = info.gid = 0
                 info.uname = info.gname = ''
                 info.mtime = 0
