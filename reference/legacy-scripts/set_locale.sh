@@ -1,6 +1,6 @@
 #!/bin/sh
-# Обновляет только CurrentLocale и ExtraLocales в секции ApplicationPreferences.
-# Запускать на Kobo от root. Скрипт не входит в KoboRoot.tgz автоматически.
+# Updates only CurrentLocale and ExtraLocales in the ApplicationPreferences section.
+# Runs on Kobo as root and is included in the KoboRoot.tgz installation package.
 set -eu
 
 CONFIG='/mnt/onboard/.kobo/Kobo/Kobo eReader.conf'
@@ -33,8 +33,8 @@ TMP_OUT="${TMP}.out"
 cleanup() { rm -f "$TMP" "$TMP_OUT"; }
 trap cleanup EXIT HUP INT TERM
 
-# Отрабатываем ровно одну секцию, удаляем повторные ключи внутри неё,
-# обновляем существующие и добавляем отсутствующие до следующего заголовка.
+# Process exactly one target section, remove duplicate keys within it,
+# update existing values, and add missing keys before the next section header.
 if ! awk '
 function flush_missing() {
     if (in_target) {
@@ -69,7 +69,7 @@ END {
     exit 1
 fi
 
-# Создаём резервную копию один раз; права и атрибуты исходника сохраняются.
+# Create a backup once, preserving the original file's permissions and attributes.
 if [ ! -e "$BACKUP" ]; then
     cp -p "$CONFIG" "$BACKUP" || {
         log 'ОШИБКА: не удалось создать резервную копию; исходный файл не изменён'
@@ -82,5 +82,5 @@ if ! cp -p "$CONFIG" "$TMP" || ! cat "$TMP_OUT" > "$TMP" || ! mv -f "$TMP" "$CON
 fi
 
 log 'Локаль обновлена: CurrentLocale=ru_RU, ExtraLocales=ru_RU'
-# Одноразовый запуск: убираем правило и скрипт после успешного изменения.
+# This is a one-shot operation: remove the udev rule and script after success.
 rm -f "$RULE" "$0"

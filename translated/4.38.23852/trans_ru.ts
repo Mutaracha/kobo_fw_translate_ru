@@ -9976,7 +9976,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Computer detected</source>
-        <translation>Соединение с компьютером</translation>
+        <translation>Подключение к компьютеру</translation>
     </message>
     <message>
         <source>Connect</source>
@@ -10004,7 +10004,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Would you like to connect your eReader to your computer to manage files?</source>
-        <translation>Хотите подключить устройство к компьютеру, чтобы управлять файлами?</translation>
+        <translation>Разрешить компьютеру доступ к файлам на устройстве?</translation>
     </message>
 </context>
 <context>
@@ -10426,11 +10426,12 @@ Please check your connection and try again.</source>
     <name>RGBFrontLightAboutView</name>
     <message>
         <source>%1 can automatically adjust the colour of the light to create a more natural nighttime reading experience.</source>
-        <translation>%1 может автоматически регулировать подсветку для более естественного чтения в ночное время.</translation>
+        <translation>%1 с технологией ComfortLight PRO автоматически регулирует яркость и цветовую температуру экрана, чтобы сделать чтение максимально комфортным в любых условиях.</translation>
     </message>
     <message>
         <source>Candlelight</source>
-        <translation>Свет свечи</translation>
+        <translation>~2700K
+(свеча)</translation>
     </message>
     <message>
         <source>Exposure to blue light during the day is actually a good thing! It helps to keep you awake, alert, and focused. With the auto setting on, we’ll make sure you get lots of blue light while the sun is up.</source>
@@ -10442,7 +10443,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>If you enjoy reading in bed, setting your bedtime tells your %1 what time you’ll need orange candlelight the most, so you can fall asleep more easily.</source>
-        <translation>Если вам нравится читать в постели, установка времени отхода ко сну подскажет вашему %1, в какое время вам больше всего понадобится оранжевый свет свечи, чтобы вам было легче заснуть.</translation>
+        <translation>Если вы любите читать в постели, укажите время отхода ко сну. %1 будет знать, когда включить тёплый свет свечи, чтобы помочь вам уснуть.</translation>
     </message>
     <message>
         <source>Kobo Aura ONE senses how much light is available, and can automatically adjust the brightness level for you. It can also change the colour of the light to create a more natural night-time reading experience.</source>
@@ -10450,19 +10451,20 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Read with the perfect light colour – any time of day or night.</source>
-        <translation>Читайте с идеальным светом – в любое время дня и ночи.</translation>
+        <translation>Идеальное освещение для чтения в любое время дня и ночи.</translation>
     </message>
     <message>
         <source>Reducing your exposure to blue light at night can help you relax and sleep better, but during the day, blue light is actually a good thing! It helps to keep you awake, alert, and focused. With the Auto switch turned on, we’ll make sure you get the perfect amount of blue light no matter the time of day.</source>
-        <translation>Уменьшение воздействия синего света ночью может помочь вам расслабиться и лучше спать, но днём синий свет – это действительно хорошо! Это помогает оставаться бодрым, внимательным и сосредоточенным. Когда переключатель «Авто» включён, мы позаботимся о том, чтобы вы получали идеальное количество синего света независимо от времени суток.</translation>
+        <translation>Снижение синего света вечером помогает организму вырабатывать мелатонин — гормон сна, который отвечает за расслабление и засыпание. Днём же синий свет, наоборот, полезен: он поддерживает бодрость и концентрацию. В режиме «Авто» устройство само подберёт оптимальный уровень синего света в зависимости от времени суток.</translation>
     </message>
     <message>
         <source>Sunlight</source>
-        <translation>Солнечный свет</translation>
+        <translation>~6500K
+(солнце)</translation>
     </message>
     <message>
         <source>The Natural Light setting controls the colour of the light, which ranges from an orange candlelight for nighttime reading to a very white sunlight for daytime reading. As the slider moves towards the nighttime setting, the light contains less blue light.</source>
-        <translation>Параметр &apos;Естественный свет&apos; регулирует цвет подсветки, которая варьируется от оранжевого света свечи для чтения в ночное время до очень белого солнечного света для чтения в дневное время. По мере того, как ползунок перемещается в сторону ночного режима, подсветка содержит меньше синего света.</translation>
+        <translation>Настройка меняет цветовую температуру подсветки: от тёплого янтарного света (~2700K) для чтения ночью до холодного белого (~6500K), имитирующего дневной свет. При сдвиге ползунка к ночному режиму количество синего света в спектре значительно снижается.</translation>
     </message>
     <message>
         <source>The auto brightness setting uses an ambient light sensor to determine how bright your screen should be. You can customize the automatic setting by adjusting the brightness with the auto setting on. We’ll then maintain your preferred level as your surrounding light changes.</source>
@@ -10470,11 +10472,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>The best way to understand the difference is to start reading and see it how it feels.</source>
-        <translation>Лучший способ понять разницу – начать читать и посмотреть, как вы себя чувствуете.</translation>
+        <translation>Проще всего понять разницу — попробовать самому.</translation>
     </message>
     <message>
         <source>The natural light setting controls the colour of the light. It ranges from an orange candlelight for night-time reading to a very white sunlight for daytime reading. As the slider moves towards the candlelight setting, the light contains less blue light. Reducing your exposure to blue light at night can help you relax and sleep better. With the auto setting on, we’ll gradually adjust the light colour based on the time of day. You may not even notice it changing.</source>
-        <translation>Настройка естественного освещения контролирует цвет подсветки. Она варьируется от оранжевого света свечи для чтения в ночное время до очень белого солнечного света для чтения днём. По мере того, как ползунок перемещается к настройке света свечей, подсветка содержит меньше синего света. Уменьшение воздействия синего света ночью может помочь вам расслабиться и лучше спать. При включённой автоматической настройке мы будем постепенно регулировать цвет подсветки в зависимости от времени суток. Вы можете даже не заметить его изменения.</translation>
+        <translation>Настройка меняет цветовую температуру подсветки: от тёплого янтарного света (~2700K) для чтения ночью до холодного белого (~6500K), имитирующего дневной свет. При сдвиге ползунка к ночному режиму количество синего света в спектре значительно снижается. При включённом режиме «Авто» цвет подсветки плавно меняется в течение дня, следуя за вашим циркадным ритмом. Вечером устройство постепенно снижает долю синего света.</translation>
     </message>
     <message>
         <source>What about blue light during the day?</source>
@@ -10482,19 +10484,19 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>What does the Natural Light setting do?</source>
-        <translation>Что делает настройка &apos;Естественный свет&apos;?</translation>
+        <translation>Как работает «Естественный свет»?</translation>
     </message>
     <message>
         <source>What does the natural light setting do?</source>
-        <translation>Что делает настройка естественного освещения?</translation>
+        <translation>Как работает «Естественный свет»?</translation>
     </message>
     <message>
         <source>What is the Auto switch for?</source>
-        <translation>Для чего нужен переключатель &apos;Авто&apos;?</translation>
+        <translation>Зачем нужен режим «Авто»?</translation>
     </message>
     <message>
         <source>Why does blue light matter?</source>
-        <translation>Почему так важен синий свет?</translation>
+        <translation>Почему важен синий свет?</translation>
     </message>
     <message>
         <source>Why should I set my bedtime?</source>
@@ -10506,7 +10508,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>With the Auto switch turned on, we’ll gradually adjust the light colour for you based on the time of day. You may not even notice it changing.</source>
-        <translation>Когда переключатель «Авто» включён, цвет подсветки постепенно меняется в зависимости от времени суток. Вы можете даже не заметить этого.</translation>
+        <translation>При включённом режиме «Авто» цвет подсветки плавно меняется в течение дня, следуя за вашим циркадным ритмом. Вы можете этого даже не заметить, но устройство будет постепенно снижать долю синего света к вечеру.</translation>
     </message>
 </context>
 <context>
@@ -12176,7 +12178,7 @@ to read</source>
     </message>
     <message>
         <source>Create and name collections to organize your books. For example, you could put all books in a favourite genre into one collection.</source>
-        <translation>Создавайте коллекции и давайте им названия, чтобы упорядочить книги. Например, можно собрать все книги любимого жанра в одну коллекцию.</translation>
+        <translation>Создавайте коллекции, чтобы упорядочить библиотеку. Например, можно собрать в одну коллекцию книги любимого жанра или автора.</translation>
     </message>
     <message>
         <source>Library</source>
@@ -12184,7 +12186,7 @@ to read</source>
     </message>
     <message>
         <source>Manage your books</source>
-        <translation>Управление вашими книгами</translation>
+        <translation>Управление книгами</translation>
     </message>
     <message>
         <source>My Books</source>
@@ -12596,35 +12598,35 @@ to read</source>
     <name>SortMenuController</name>
     <message>
         <source>Author</source>
-        <translation>Автор</translation>
+        <translation> Автор</translation>
     </message>
     <message>
         <source>Date added</source>
-        <translation>Дата</translation>
+        <translation> Дата</translation>
     </message>
     <message>
         <source>Expiration</source>
-        <translation>Срок</translation>
+        <translation> Срок</translation>
     </message>
     <message>
         <source>File size</source>
-        <translation>Размер</translation>
+        <translation> Размер</translation>
     </message>
     <message>
         <source>File type</source>
-        <translation>Тип</translation>
+        <translation> Тип</translation>
     </message>
     <message>
         <source>Recent</source>
-        <translation>Открытые</translation>
+        <translation> Открытые</translation>
     </message>
     <message>
         <source>Series</source>
-        <translation>Серия</translation>
+        <translation> Серия</translation>
     </message>
     <message>
         <source>Title</source>
-        <translation>Название</translation>
+        <translation> Название</translation>
     </message>
 </context>
 <context>
