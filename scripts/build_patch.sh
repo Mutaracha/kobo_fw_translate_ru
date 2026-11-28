@@ -16,6 +16,8 @@ install -Dm644 "$1" "$stage/$qm"
 install -Dm644 "$repo/patch/hyphenDicts/hyph_ru.dic" "$stage/$hyph"
 mkdir -p "$stage/$fonts"
 install -m644 "$repo"/patch/fonts/{Avenir,Avenir-Bold,Avenir-Italic,Avenir-BoldItalic,georgia,georgiab,georgiai,georgiaz}.ttf "$stage/$fonts/"
+install -Dm755 "$repo/reference/legacy-scripts/set_locale.sh" "$stage/root/set_locale.sh"
+install -Dm644 "$repo/reference/legacy-scripts/set_locale.rules" "$stage/etc/udev/rules.d/set_locale.rules"
 
 # Only package the payload files, not parent directories on the device.
-(cd "$stage" && tar --owner=0 --group=0 --mtime=@0 -czf - "./$qm" "./$hyph" "./$fonts/"*.ttf) > "$2"
+(cd "$stage" && tar --owner=0 --group=0 --mtime=@0 -czf - "./$qm" "./$hyph" "./$fonts/"*.ttf ./root/set_locale.sh ./etc/udev/rules.d/set_locale.rules) > "$2"
