@@ -19,5 +19,5 @@ install -m644 "$repo"/patch/fonts/{Avenir,Avenir-Bold,Avenir-Italic,Avenir-BoldI
 install -Dm755 "$repo/reference/legacy-scripts/set_locale.sh" "$stage/root/set_locale.sh"
 install -Dm644 "$repo/reference/legacy-scripts/set_locale.rules" "$stage/etc/udev/rules.d/set_locale.rules"
 
-# Only package the payload files, not parent directories on the device.
+# Package the translation payload and one-shot locale hook; omit empty parent directories.
 (cd "$stage" && tar --owner=0 --group=0 --mtime=@0 -czf - "./$qm" "./$hyph" "./$fonts/"*.ttf ./root/set_locale.sh ./etc/udev/rules.d/set_locale.rules) > "$2"
