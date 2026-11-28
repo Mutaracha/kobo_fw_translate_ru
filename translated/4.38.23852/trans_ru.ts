@@ -79,7 +79,7 @@
     </message>
     <message>
         <source>Everything is better in bed, including reading. You read five times during bedtime: 10pm - 12am.</source>
-        <translation>В постели все лучше, включая чтение. Вы читали пять раз перед сном: с 22:00 до полуночи.</translation>
+        <translation>В постели всё лучше, включая чтение. Вы читали пять раз перед сном: с 22:00 до полуночи.</translation>
     </message>
     <message>
         <source>Facebook</source>
@@ -219,7 +219,7 @@
     </message>
     <message>
         <source>Want to become a %1 BookLover? Sign in to your account, or create a new one today.</source>
-        <translation>Вы хотите стать %1 любителем книг? Войдите в свою учетную запись или создайте новую прямо сейчас.</translation>
+        <translation>Вы хотите стать %1 любителем книг? Войдите в свою учётную запись или создайте новую прямо сейчас.</translation>
     </message>
     <message>
         <source>We know you didn&apos;t hit the snooze button! You read 5 times between 9am and 12pm.</source>
@@ -247,7 +247,7 @@
     </message>
     <message>
         <source>You have 10 %1 Achievements. Clearly you&apos;ve got what it takes to survive the literary wilds.</source>
-        <translation>У вас 10 %1 достижений. Очевидно, что у вас есть все необходимое, чтобы выжить в литературных дебрях.</translation>
+        <translation>У вас 10 %1 достижений. Очевидно, что у вас есть всё необходимое, чтобы выжить в литературных дебрях.</translation>
     </message>
     <message>
         <source>You have endured all of the trials and earned the spoils of victory.</source>
@@ -345,7 +345,7 @@
     </message>
     <message>
         <source>Please contact your library in person or online to find out how to sign up for a library card, renew an expired card, or manage your library account.</source>
-        <translation>Обратитесь в библиотеку лично или онлайн, чтобы узнать, как зарегистрироваться для получения читательского билета, продлить уже существующий билет, или управлять своим счетом в библиотеке.</translation>
+        <translation>Обратитесь в библиотеку лично или онлайн, чтобы узнать, как зарегистрироваться для получения читательского билета, продлить уже существующий билет, или управлять своим счётом в библиотеке.</translation>
     </message>
 </context>
 <context>
@@ -375,7 +375,7 @@
     <name>AddToCollectionDialog</name>
     <message>
         <source>Add to collection</source>
-        <translation>Добавить в коллекцию</translation>
+        <translation>В коллекцию</translation>
     </message>
     <message>
         <source>New collection</source>
@@ -432,14 +432,14 @@
     <name>AddToShelfActionProxy</name>
     <message>
         <source>Add to collection</source>
-        <translation>Добавить в коллекцию</translation>
+        <translation>В коллекцию</translation>
     </message>
 </context>
 <context>
     <name>AddToShelfController</name>
     <message>
         <source>Add to collection</source>
-        <translation>Добавить в коллекцию</translation>
+        <translation>В коллекцию</translation>
     </message>
 </context>
 <context>
@@ -807,7 +807,7 @@
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
     <message>
         <source>You have no articles in your archive</source>
@@ -936,7 +936,7 @@ to go</source>
     <name>AudiobookPlayer</name>
     <message>
         <source>Bluetooth is disabled</source>
-        <translation>Bluetooth отключен</translation>
+        <translation>Bluetooth отключён</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -1016,7 +1016,7 @@ to go</source>
     </message>
     <message>
         <source>Here&apos;s where you&apos;ll find all your authors. Looking for something to read?</source>
-        <translation>Здесь вы найдете всех своих авторов. Хотите что-нибудь прочитать?</translation>
+        <translation>Здесь вы найдёте всех своих авторов. Хотите что-нибудь прочитать?</translation>
     </message>
     <message>
         <source>Last name</source>
@@ -1048,11 +1048,11 @@ to go</source>
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
     <message>
         <source>You have no authors yet</source>
-        <translation>У вас еще нет авторов</translation>
+        <translation>У вас ещё нет авторов</translation>
     </message>
 </context>
 <context>
@@ -1308,14 +1308,18 @@ to go</source>
     </message>
     <message>
         <source>Charging from PowerCover · %1 hours until full</source>
-        <translation>Зарядка от PowerCover · %1 ч до полной зарядки</translation>
+        <translation>Зарядка от PowerCover
+Осталось %1 часов</translation>
     </message>
     <message numerus="yes">
         <source>Charging from PowerCover · %n min(s) until full</source>
         <translation>
-            <numerusform>Зарядка от PowerCover · %n минута до полной зарядки</numerusform>
-            <numerusform>Зарядка от PowerCover · %n минуты до полной зарядки</numerusform>
-            <numerusform>Зарядка от PowerCover · %n минут до полной зарядки</numerusform>
+            <numerusform>Зарядка от PowerCover
+Осталась %n минута</numerusform>
+            <numerusform>Зарядка от PowerCover
+Осталось %n минуты</numerusform>
+            <numerusform>Зарядка от PowerCover
+Осталось %n минут</numerusform>
         </translation>
     </message>
     <message>
@@ -1324,14 +1328,18 @@ to go</source>
     </message>
     <message>
         <source>Charging from USB · %1 hours until full</source>
-        <translation>Зарядка от USB · %1 ч до полной зарядки</translation>
+        <translation>Зарядка от USB
+Осталось %1 часов</translation>
     </message>
     <message numerus="yes">
         <source>Charging from USB · %n min(s) until full</source>
         <translation>
-            <numerusform>Зарядка от USB · %n минута до полной зарядки</numerusform>
-            <numerusform>Зарядка от USB · %n минуты до полной зарядки</numerusform>
-            <numerusform>Зарядка от USB · %n минут до полной зарядки</numerusform>
+            <numerusform>Зарядка от USB
+Осталась %n минута</numerusform>
+            <numerusform>Зарядка от USB
+Осталось %n минуты</numerusform>
+            <numerusform>Зарядка от USB
+Осталось %n минут</numerusform>
         </translation>
     </message>
     <message>
@@ -1340,7 +1348,7 @@ to go</source>
     </message>
     <message>
         <source>Energy saving settings</source>
-        <translation>Настройки энергосбережения</translation>
+        <translation>Энергосбережение</translation>
     </message>
     <message>
         <source>Fully Charged</source>
@@ -1368,7 +1376,7 @@ to go</source>
     </message>
     <message>
         <source>eReader: %1%</source>
-        <translation>Ридер: %1%</translation>
+        <translation>Батарея %1%</translation>
     </message>
 </context>
 <context>
@@ -1534,7 +1542,7 @@ to go</source>
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
 </context>
 <context>
@@ -1612,7 +1620,7 @@ to go</source>
     </message>
     <message>
         <source>Can’t connect to your Bluetooth device?</source>
-        <translation>Не удается подключиться к вашему устройству Bluetooth?</translation>
+        <translation>Не удаётся подключиться к вашему устройству Bluetooth?</translation>
     </message>
     <message>
         <source>Check that the device is nearby, turned on, and fully charged.</source>
@@ -1670,7 +1678,7 @@ to go</source>
     </message>
     <message>
         <source>Score: %1 / %2</source>
-        <translation>Счет: %1 / %2</translation>
+        <translation>Счёт: %1 / %2</translation>
     </message>
     <message>
         <source>Want to play again?</source>
@@ -1899,7 +1907,7 @@ to go</source>
     <name>BookProgressBarWidget</name>
     <message>
         <source>ABOUT</source>
-        <translation>О</translation>
+        <translation>О книге</translation>
     </message>
 </context>
 <context>
@@ -2135,11 +2143,11 @@ to go</source>
     </message>
     <message>
         <source>Mark as finished</source>
-        <translation>Отметить как прочитанную</translation>
+        <translation>В прочитанные</translation>
     </message>
     <message>
         <source>Mark as unread</source>
-        <translation>Отметить как непрочитанную</translation>
+        <translation>В непрочитанные</translation>
     </message>
     <message>
         <source>You haven&apos;t read the book and want to remove the current bookmark.</source>
@@ -2242,7 +2250,7 @@ to go</source>
     </message>
     <message>
         <source>Try again</source>
-        <translation>Попробуйте еще раз</translation>
+        <translation>Попробуйте ещё раз</translation>
     </message>
 </context>
 <context>
@@ -2276,7 +2284,7 @@ to go</source>
     <name>CloudStoragePage</name>
     <message>
         <source>Easily import documents and export your notebooks to share with colleagues, classmates, or anyone else.</source>
-        <translation>Просто импортируйте документы и экспортируйте свои блокноты, чтобы поделиться ими с коллегами, одноклассниками или кем-либо еще.</translation>
+        <translation>Просто импортируйте документы и экспортируйте свои блокноты, чтобы поделиться ими с коллегами, одноклассниками или кем-либо ещё.</translation>
     </message>
     <message>
         <source>Import documents and export notebooks</source>
@@ -2865,7 +2873,7 @@ to go</source>
     </message>
     <message>
         <source>Here’s where you’ll find all of your books. Looking for something to read?</source>
-        <translation>Здесь вы найдете все ваши книги. Вы хотите почитать что-нибудь?</translation>
+        <translation>Здесь вы найдёте все ваши книги. Вы хотите почитать что-нибудь?</translation>
     </message>
     <message>
         <source>Learn more</source>
@@ -2877,7 +2885,7 @@ to go</source>
     </message>
     <message>
         <source>More by this author</source>
-        <translation>Еще от этого автора</translation>
+        <translation>Ещё от этого автора</translation>
     </message>
     <message>
         <source>More in this series</source>
@@ -2889,7 +2897,7 @@ to go</source>
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
     <message>
         <source>Sort: Recent</source>
@@ -2957,9 +2965,9 @@ to go</source>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
         <translation>
-            <numerusform>%n час остался</numerusform>
-            <numerusform>%n часа осталось</numerusform>
-            <numerusform>%n часов осталось</numerusform>
+            <numerusform>%n ЧАС ОСТАЛСЯ</numerusform>
+            <numerusform>%n ЧАСА ОСТАЛОСЬ</numerusform>
+            <numerusform>%n ЧАСОВ ОСТАЛОСЬ</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3027,9 +3035,9 @@ to go</source>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
         <translation>
-            <numerusform>%n час остался</numerusform>
-            <numerusform>%n часа осталось</numerusform>
-            <numerusform>%n часов осталось</numerusform>
+            <numerusform>%n ЧАС ОСТАЛСЯ</numerusform>
+            <numerusform>%n ЧАСА ОСТАЛОСЬ</numerusform>
+            <numerusform>%n ЧАСОВ ОСТАЛОСЬ</numerusform>
         </translation>
     </message>
     <message>
@@ -3111,7 +3119,7 @@ to go</source>
     </message>
     <message>
         <source>Here&apos;s where you&apos;ll find recommendations based on books you&apos;re reading. Looking for something to read?</source>
-        <translation>Здесь вы найдете рекомендации, основанные на книгах, которые вы читаете. Ищете, что почитать?</translation>
+        <translation>Здесь вы найдёте рекомендации, основанные на книгах, которые вы читаете. Ищете, что почитать?</translation>
     </message>
     <message>
         <source>INCLUDED WITH KOBO PLUS</source>
@@ -3183,7 +3191,7 @@ to go</source>
     </message>
     <message>
         <source>&lt;p style=&quot;font-family: Georgia;&quot;&gt;eBooks and documents in your Dropbox folder will also now appear on your eReader under More &gt; My Dropbox. Once you download an item from My Dropbox, you&apos;ll find it under My Books. </source>
-        <translation>&lt;p style=&quot;font-family: Georgia;&quot;&gt;Электронные книги и документы в папке Dropbox появятся на ридере в разделе &apos;Еще&apos; &gt; &apos;Мой Dropbox&apos;. После того, как вы загрузите элемент с &apos;Мой Dropbox&apos;, вы найдете его в разделе &apos;Мои книги&apos;. </translation>
+        <translation>&lt;p style=&quot;font-family: Georgia;&quot;&gt;Электронные книги и документы в папке Dropbox появятся на ридере в разделе &apos;Ещё&apos; &gt; &apos;Мой Dropbox&apos;. После того, как вы загрузите элемент с &apos;Мой Dropbox&apos;, вы найдёте его в разделе &apos;Мои книги&apos;. </translation>
     </message>
     <message>
         <source>If you make annotations in PDFs, we’ll sync them back to Dropbox.&lt;/p&gt;</source>
@@ -3253,7 +3261,7 @@ to go</source>
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
     <message>
         <source>Sync eBooks and documents to your eReader with a free Dropbox account.</source>
@@ -3265,7 +3273,7 @@ to go</source>
     </message>
     <message>
         <source>To add eBooks or documents to Dropbox, visit dropbox.com on your phone or computer and drag items into Dropbox &gt; Apps &gt; Rakuten Kobo.</source>
-        <translation>Чтобы добавить электронные книги или документы в Dropbox, посетите сайт dropbox.com на своем телефоне или компьютере и перетащите объекты в Dropbox &gt; Приложения &gt; Rakuten Kobo.</translation>
+        <translation>Чтобы добавить электронные книги или документы в Dropbox, посетите сайт dropbox.com на своём телефоне или компьютере и перетащите объекты в Dropbox &gt; Приложения &gt; Rakuten Kobo.</translation>
     </message>
     <message>
         <source>You have no files in this folder.</source>
@@ -3566,11 +3574,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>You can access this file in the Rakuten Kobo folder of your Dropbox account.</source>
-        <translation>Вы можете получить доступ к этому файлу в каталоге Rakuten Kobo своей учетной записи Dropbox.</translation>
+        <translation>Вы можете получить доступ к этому файлу в каталоге Rakuten Kobo своей учётной записи Dropbox.</translation>
     </message>
     <message>
         <source>You can access this file in the Rakuten Kobo folder of your Google Drive account.</source>
-        <translation>Вы можете получить доступ к этому файлу в папке Rakuten Kobo вашей учетной записи Google Диск.</translation>
+        <translation>Вы можете получить доступ к этому файлу в папке Rakuten Kobo вашей учётной записи Google Диск.</translation>
     </message>
 </context>
 <context>
@@ -3748,7 +3756,7 @@ Please check your connection and try again.</source>
 prevented Facebook from being updated.
 
 Please check your connection and try again.</source>
-        <translation>Facebook не обновлен из-за проблемы с сетевым подключением.
+        <translation>Facebook не обновлён из-за проблемы с сетевым подключением.
 
 Проверьте ваше соединение и попробуйте снова.</translation>
     </message>
@@ -3778,7 +3786,7 @@ Feel free to share more tomorrow!</source>
         <source>Sorry, something is preventing Facebook from
 being updated right now. Please try again later.</source>
         <translation>Сожалеем, но что-то не дает Facebook
-обновиться. Попробуйте позже еще раз.</translation>
+обновиться. Попробуйте позже ещё раз.</translation>
     </message>
     <message>
         <source>You&apos;ve Reached Your Daily Limit</source>
@@ -4092,7 +4100,7 @@ You can check version history and download previous versions on Google Drive.</s
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
     <message>
         <source>Sync eBooks and documents to your eReader with a free Google Drive account.</source>
@@ -4373,11 +4381,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>This bookmark has a note attached to it. Are you sure you want to delete it?</source>
-        <translation>Эта закладка имеет прикрепленную заметку. Удалить ее?</translation>
+        <translation>Эта закладка имеет прикрепленную заметку. Удалить её?</translation>
     </message>
     <message>
         <source>This highlight has a note attached to it. Are you sure you want to delete it?</source>
-        <translation>Эта цитата имеет прикрепленную заметку. Удалить ее?</translation>
+        <translation>Эта цитата имеет прикрепленную заметку. Удалить её?</translation>
     </message>
     <message>
         <source>View details</source>
@@ -4503,7 +4511,7 @@ Please check your connection and try again.</source>
     <name>HtmlAboutView</name>
     <message>
         <source>&lt;html&gt;&lt;head&gt; &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;/&gt;&lt;/head&gt;&lt;body class=&quot;%2 %3&quot;&gt; &lt;div class=&quot;instapaperAboutImage&quot;&gt;&lt;img src=&quot;%1&quot;/&gt;&lt;/div&gt;&lt;div&gt; &lt;h1 class=&quot;header %2&quot;&gt;About Instapaper&lt;/h1&gt; &lt;p class=&quot;%2&quot;&gt;Every day, we find great content all over the web, but cannot always enjoy it right away. Instead of emailing yourself links or keeping bookmarks open in your browser, save them to Instapaper.&lt;/p&gt;&lt;/div&gt;&lt;hr class=&quot;%2&quot;/&gt; &lt;div&gt; &lt;p class=&quot;%2&quot;&gt; &lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;Save for Later.&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;In a single click or tap, you can save articles you find online. It&apos;s easy to save to Instapaper from your favourite apps, browsers and devices.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;Instapaper, Everywhere.&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Articles you save to Instapaper will appear on your Kobo eReader. You can also access them on any device when you use Instapaper&apos;s free apps and website.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;Instapaper + Kobo: The Ultimate Reading Experience.&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Just like eBooks, articles in Instapaper are formatted perfectly for your Kobo eReader. Plus, they&apos;re available offline so you can enjoy them while travelling or commuting.&lt;/p&gt;&lt;/div&gt;&lt;hr class=&quot;%2&quot;/&gt; &lt;div&gt; &lt;object type=&quot;application/instapaperaboutwidget&quot; class=&quot;instapaperAboutWidget&quot;&gt;&lt;/object&gt; &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt; &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;/&gt;&lt;/head&gt;&lt;body class=&quot;%2 %3&quot;&gt; &lt;div class=&quot;instapaperAboutImage&quot;&gt;&lt;img src=&quot;%1&quot;/&gt;&lt;/div&gt;&lt;div&gt; &lt;h1 class=&quot;header %2&quot;&gt;О Instapaper&lt;/h1&gt; &lt;p class=&quot;%2&quot;&gt;Каждый день мы находим интересный контент в интернете, но не всегда можем сразу им воспользоваться. Вместо того, чтобы отправлять себе ссылки по электронной почте или оставлять закладки открытыми в браузере, сохраняйте их в Instapaper.&lt;/p&gt;&lt;/div&gt;&lt;hr class=&quot;%2&quot;/&gt; &lt;div&gt; &lt;p class=&quot;%2&quot;&gt; &lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;Сохранено на потом.&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Одним щелчком мыши или касанием вы можете сохранять статьи, найденные в интернете. Сохранять контент в Instapaper из ваших любимых приложений, браузеров и устройств очень просто.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;Instapaper, везде.&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Статьи, сохранённые в Instapaper, отображаются на вашем ридере Kobo. Вы также можете получить к ним доступ с любого устройства, используя бесплатные приложения и веб-сайт Instapaper.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;Instapaper + Kobo: непревзойденные впечатления от чтения.&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Как и электронные книги, статьи в Instapaper идеально подходят для вашего Kobo eReader. Они также доступны офлайн, так что вы можете читать их в дороге или во время путешествий.&lt;/p&gt;&lt;/div&gt;&lt;hr class=&quot;%2&quot;/&gt; &lt;div&gt; &lt;object type=&quot;application/instapaperaboutwidget&quot; class=&quot;instapaperAboutWidget&quot;&gt;&lt;/object&gt; &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head&gt; &lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/&gt;&lt;/head&gt;&lt;body class="%2 %3"&gt; &lt;div class="instapaperAboutImage"&gt;&lt;img src="%1"/&gt;&lt;/div&gt;&lt;div&gt; &lt;h1 class="header %2"&gt;О Instapaper&lt;/h1&gt; &lt;p class="%2"&gt;Каждый день мы находим в интернете интересные статьи, но не всегда есть время прочитать их сразу. Не отправляйте ссылки на почту и не держите десятки вкладок в браузере — просто сохраняйте их в Instapaper.&lt;/p&gt;&lt;/div&gt;&lt;hr class="%2"/&gt; &lt;div&gt; &lt;p class="%2"&gt; &lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Читайте позже&lt;/h2&gt; &lt;p class="%2"&gt;Сохраняйте статьи из интернета в одно касание. Добавлять контент в Instapaper из ваших любимых приложений, браузеров и устройств очень просто.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Instapaper — всегда с вами.&lt;/h2&gt; &lt;p class="%2"&gt;Сохранённые статьи появляются на вашем ридере Kobo. Также вы можете открывать их с любого другого устройства через приложения или веб-версию Instapaper.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Instapaper + Kobo: идеальное дополнение для чтения&lt;/h2&gt; &lt;p class="%2"&gt;Статьи из Instapaper отлично читаются на вашем ридере Kobo, как и обычные книги. Они доступны даже без интернета, поэтому их удобно читать в пути.&lt;/p&gt;&lt;/div&gt;&lt;hr class="%2"/&gt; &lt;div&gt; &lt;object type="application/instapaperaboutwidget" class="instapaperAboutWidget"&gt;&lt;/object&gt; &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head&gt; &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;/&gt;&lt;/head&gt;&lt;body class=&quot;%2 %3&quot;&gt; &lt;div class=&quot;koboLoveImage %2&quot;&gt;&lt;img src=&quot;%1&quot;/&gt;&lt;/div&gt;&lt;div&gt; &lt;h1 class=&quot;%2 %3&quot;&gt;Kobo Super Points - a loyalty program that rewards your love of reading.&lt;/h1&gt; &lt;p class=&quot;%2 %3&quot;&gt;Kobo Super Points is a loyalty program that rewards you for your love of reading. Automatically earn Kobo Super Points with every eBook purchase, and redeem from a catalogue of over 1 million titles in every genre.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;center %14&quot;&gt; &lt;h2 class=&quot;center header %2&quot;&gt;Upgrade today to earn twice as fast and get all of the Kobo VIP Member benefits.&lt;/h2&gt; &lt;div&gt; &lt;object class=&quot;aboutWidget&quot; type=&quot;application/koboloveaboutwidget&quot;&gt; &lt;param name=&quot;price&quot; value=&quot;%13&quot;/&gt; &lt;param name=&quot;pointPrice&quot; value=&quot;%12&quot;/&gt; &lt;/object&gt; &lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -4637,11 +4645,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>To export this file, you&apos;ll need to free up some space on your Dropbox account.&lt;br&gt;&lt;br&gt;Go to Dropbox on your phone or computer to add space or remove files.</source>
-        <translation>Чтобы экспортировать этот файл, вам необходимо освободить место в вашей учетной записи Dropbox.&lt;br&gt;&lt;br&gt;Откройте Dropbox на своем смартфоне или компьютере, чтобы добавить место или удалить файлы.</translation>
+        <translation>Чтобы экспортировать этот файл, вам необходимо освободить место в вашей учётной записи Dropbox.&lt;br&gt;&lt;br&gt;Откройте Dropbox на своём смартфоне или компьютере, чтобы добавить место или удалить файлы.</translation>
     </message>
     <message>
         <source>To export this file, you&apos;ll need to free up some space on your Google Drive account.&lt;br&gt;&lt;br&gt;Go to Google Drive on your phone or computer to add space or remove files.</source>
-        <translation>Чтобы экспортировать этот файл, вам необходимо освободить место в вашей учетной записи Google Диск.&lt;br&gt;&lt;br&gt;Откройте Google Диск на своем смартфоне или компьютере, чтобы добавить место или удалить файлы.</translation>
+        <translation>Чтобы экспортировать этот файл, вам необходимо освободить место в вашей учётной записи Google Диск.&lt;br&gt;&lt;br&gt;Откройте Google Диск на своём смартфоне или компьютере, чтобы добавить место или удалить файлы.</translation>
     </message>
     <message>
         <source>You already have a notebook called &quot;%1&quot; in this folder.</source>
@@ -4653,11 +4661,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>You can access this file in the Rakuten Kobo folder of your Dropbox account</source>
-        <translation>Вы можете получить доступ к этому файлу в папке Rakuten Kobo своей учетной записи Dropbox</translation>
+        <translation>Вы можете получить доступ к этому файлу в папке Rakuten Kobo своей учётной записи Dropbox</translation>
     </message>
     <message>
         <source>You can access this file in the Rakuten Kobo folder of your Google Drive account</source>
-        <translation>Вы можете получить доступ к этому файлу в папке Rakuten Kobo вашей учетной записи Google Диск</translation>
+        <translation>Вы можете получить доступ к этому файлу в папке Rakuten Kobo вашей учётной записи Google Диск</translation>
     </message>
     <message>
         <source>Your notebook couldn&apos;t be exported</source>
@@ -5194,14 +5202,14 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Read your saved articles with Instapaper</source>
-        <translation>Читайте сохраненные статьи с помощью Instapaper</translation>
+        <translation>Читайте сохранённые статьи с помощью Instapaper</translation>
     </message>
 </context>
 <context>
     <name>InstapaperAboutWidget</name>
     <message>
         <source>Link with Instapaper</source>
-        <translation>Связать с Instapaper</translation>
+        <translation>Подключить Instapaper</translation>
     </message>
 </context>
 <context>
@@ -5216,7 +5224,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Link with Instapaper</source>
-        <translation>Связать с Instapaper</translation>
+        <translation>Подключить Instapaper</translation>
     </message>
     <message>
         <source>Read articles on your eReader with Instapaper</source>
@@ -5300,7 +5308,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sorry, something is preventing Instapaper from being updated right now. Please try again later.</source>
-        <translation>Сожалеем, но что-то не дает Instapaper обновиться. Попробуйте позже еще раз.</translation>
+        <translation>Не удаётся обновить Instapaper. Повторите попытку позже.</translation>
     </message>
 </context>
 <context>
@@ -5565,7 +5573,7 @@ Please check your connection and try again.</source>
     <name>LibraryFinderView</name>
     <message>
         <source>Before setting up your OverDrive account, please select the library you&apos;d like to borrow from.</source>
-        <translation>Перед настройкой учетной записи OverDrive, пожалуйста, выберите библиотеку, из которой вы хотели бы взять книгу.</translation>
+        <translation>Перед настройкой учётной записи OverDrive, пожалуйста, выберите библиотеку, из которой вы хотели бы взять книгу.</translation>
     </message>
     <message>
         <source>City, region, or library</source>
@@ -5603,7 +5611,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Downloaded</source>
-        <translation>Загруженные</translation>
+        <translation>Загружено</translation>
     </message>
     <message>
         <source>Filter: %0</source>
@@ -5611,7 +5619,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Finished</source>
-        <translation>Прочитанные</translation>
+        <translation>Прочитано</translation>
     </message>
     <message>
         <source>Google Drive</source>
@@ -5647,15 +5655,15 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Reading</source>
-        <translation>Читаемые</translation>
+        <translation>Начатые</translation>
     </message>
     <message>
         <source>Unread</source>
-        <translation>Непрочитанные</translation>
+        <translation>Непрочитано</translation>
     </message>
     <message>
         <source>eBooks</source>
-        <translation>Электронные книги</translation>
+        <translation>Файлы</translation>
     </message>
 </context>
 <context>
@@ -5877,7 +5885,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
 </context>
 <context>
@@ -5917,7 +5925,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>If you cancel now, we&apos;ll update your dictionaries the next time you sync.</source>
-        <translation>Если вы прервете процесс, словари обновятся при следующей синхронизации.</translation>
+        <translation>Если вы прервёте процесс, словари обновятся при следующей синхронизации.</translation>
     </message>
     <message>
         <source>No</source>
@@ -5936,7 +5944,7 @@ Please check your connection and try again.</source>
     <name>MarkAsFinishedActionProxy</name>
     <message>
         <source>Mark as finished</source>
-        <translation>Отметить как прочитанную</translation>
+        <translation>В прочитанные</translation>
     </message>
     <message>
         <source>Marked as finished</source>
@@ -5963,7 +5971,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Mark as finished</source>
-        <translation>Отметить как прочитанную</translation>
+        <translation>В прочитанные</translation>
     </message>
     <message>
         <source>Mark as finished?</source>
@@ -5978,7 +5986,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Mark as unread</source>
-        <translation>Отметить как непрочитанную</translation>
+        <translation>В непрочитанные</translation>
     </message>
     <message>
         <source>Marked as unplayed</source>
@@ -6001,7 +6009,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>It looks like you&apos;re not reading these books just yet. They&apos;re all at 1% read and haven&apos;t been read in over a month. Uncheck any you&apos;d like to keep your bookmark for.</source>
-        <translation>Похоже, вы еще не читали эти книги. Все они прочитаны на 1% и не читаются в течение месяца. Снимите отметку с книг, закладки которых хотите сохранить.</translation>
+        <translation>Похоже, вы ещё не читали эти книги. Все они прочитаны на 1% и не читаются в течение месяца. Снимите отметку с книг, закладки которых хотите сохранить.</translation>
     </message>
     <message>
         <source>Manage Books</source>
@@ -6009,7 +6017,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Mark as unread</source>
-        <translation>Отметить как непрочитанную</translation>
+        <translation>В непрочитанные</translation>
     </message>
     <message>
         <source>Mark as unread?</source>
@@ -6020,7 +6028,7 @@ Please check your connection and try again.</source>
     <name>MarkupBracketPopupController</name>
     <message>
         <source>If you change the font size or margins in your eBook, we’ll keep everything you’ve written intact. Just tap the markup icon to see it.</source>
-        <translation>Если вы измените размер шрифта или поля в своей электронной книге, мы сохраним все, что вы написали, без изменений. Просто коснитесь значка маркировки, чтобы увидеть его.</translation>
+        <translation>Если вы измените размер шрифта или поля в своей электронной книге, мы сохраним всё, что вы написали, без изменений. Просто коснитесь значка маркировки, чтобы увидеть его.</translation>
     </message>
     <message>
         <source>Tap here to see your original markup</source>
@@ -6035,7 +6043,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Use the %1 Stylus to underline, circle words, or write notes in the margins. %2 saves all your annotations, even if you change the size or style of your text.</source>
-        <translation>Используйте стилус %1, чтобы подчеркивать, обводить или делать заметки на полях. %2 сохраняет все ваши записи, даже если вы измените размер или стиль своего текста.</translation>
+        <translation>Используйте стилус %1, чтобы подчёркивать, обводить или делать заметки на полях. %2 сохраняет все ваши записи, даже если вы измените размер или стиль своего текста.</translation>
     </message>
 </context>
 <context>
@@ -6130,7 +6138,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Step 2. Check your account</source>
-        <translation>Шаг 2. Проверьте свою учетную запись</translation>
+        <translation>Шаг 2. Проверьте свою учётную запись</translation>
     </message>
 </context>
 <context>
@@ -6185,7 +6193,7 @@ Please check your connection and try again.</source>
     <name>MissingBooksRepairPage</name>
     <message>
         <source>If you&apos;re signed into the correct account and the issue persists, try repairing it. This refreshes all of your books. If you have a lot of books, this may take a while.</source>
-        <translation>Если вы вошли в правильную учетную запись, и проблема не устранена, попробуйте ее исправить. Это обновит все ваши книги. Если у вас много книг, это может занять некоторое время.</translation>
+        <translation>Если вы вошли в правильную учётную запись, и проблема не устранена, попробуйте её исправить. Это обновит все ваши книги. Если у вас много книг, это может занять некоторое время.</translation>
     </message>
     <message>
         <source>Repair account</source>
@@ -6193,7 +6201,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Step 3. Repair your account</source>
-        <translation>Шаг 3. Восстановите свою учетную запись</translation>
+        <translation>Шаг 3. Восстановите свою учётную запись</translation>
     </message>
 </context>
 <context>
@@ -6364,7 +6372,7 @@ Please check your connection and try again.</source>
     <name>N3BatteryStatusLabel</name>
     <message>
         <source>Battery: %1%</source>
-        <translation>Батарея: %1%</translation>
+        <translation>Батарея %1%</translation>
     </message>
     <message>
         <source>Charged: %1%</source>
@@ -6376,7 +6384,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>eReader Battery: %1%</source>
-        <translation>Батарея: %1%</translation>
+        <translation>Батарея %1%</translation>
     </message>
     <message>
         <source>eReader Charged: %1%</source>
@@ -6758,11 +6766,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>You&apos;ll still be able to download this item from My Dropbox.</source>
-        <translation>Вы все равно сможете скачать этот объект из &apos;Мой Dropbox&apos;.</translation>
+        <translation>Вы всё равно сможете скачать этот объект из &apos;Мой Dropbox&apos;.</translation>
     </message>
     <message>
         <source>You&apos;ll still be able to download this item from My Google Drive.</source>
-        <translation>Вы все равно сможете скачать этот объект из &apos;Мой Google Диск&apos;.</translation>
+        <translation>Вы всё равно сможете скачать этот объект из &apos;Мой Google Диск&apos;.</translation>
     </message>
     <message>
         <source>You&apos;ll still see this item in My Books.</source>
@@ -6861,7 +6869,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>The item will be permanently deleted.</source>
-        <translation>Элемент будет удален навсегда.</translation>
+        <translation>Элемент будет удалён навсегда.</translation>
     </message>
     <message>
         <source>This article will be deleted from your Instapaper account.</source>
@@ -6928,7 +6936,7 @@ Please check your connection and try again.</source>
     <name>N3PreviewManager</name>
     <message>
         <source>This book is included with your Kobo Plus subscription. Add it to your books to continue reading.</source>
-        <translation>Эта книга включена в вашу подписку Kobo Plus. Добавьте ее в ваши книги, чтобы продолжить чтение.</translation>
+        <translation>Эта книга включена в вашу подписку Kobo Plus. Добавьте её в ваши книги, чтобы продолжить чтение.</translation>
     </message>
     <message>
         <source>Want to keep reading?</source>
@@ -7175,11 +7183,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Add eBooks and documents to your eReader with a free Dropbox account.</source>
-        <translation>Добавляйте электронные книги и документы в ваш ридер с помощью бесплатной учетной записи Dropbox.</translation>
+        <translation>Добавляйте электронные книги и документы в ваш ридер с помощью бесплатной учётной записи Dropbox.</translation>
     </message>
     <message>
         <source>Add eBooks and documents to your eReader with a free Google Drive account.</source>
-        <translation>Добавьте электронные книги и документы в ваш ридер с помощью бесплатной учетной записи Google Диска.</translation>
+        <translation>Добавьте электронные книги и документы в ваш ридер с помощью бесплатной учётной записи Google Диска.</translation>
     </message>
     <message>
         <source>DROPBOX</source>
@@ -7375,7 +7383,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>&lt;p&gt;%1 provides Dutch dictionaries licensed from Van Dale Uitgevers&lt;/p&gt;&lt;p&gt;Van Dale professional dictionaries © %2 Van Dale Uitgevers&lt;br/&gt;Van Dale professional monolingual Dutch dictionary © %2 Van Dale Uitgevers&lt;br/&gt;Van Dale professional bilingual English-Dutch dictionary © %2 Van Dale Uitgevers&lt;br/&gt;Van Dale professional bilingual Dutch-English dictionary © %2 Van Dale Uitgevers&lt;br/&gt;Van Dale professional bilingual French-Dutch dictionary © %2 Van Dale Uitgevers&lt;br/&gt;Van Dale professional bilingual Dutch-French dictionary © %2 Van Dale Uitgevers&lt;/p&gt;&lt;p&gt;The Van Dale brand name used for all publications of Van Dale Uitgevers is protected.&lt;/p&gt;&lt;p&gt;ALL RIGHTS RESERVED. No part of these data may be reproduced or transmitted in any form or by any means, electronic or mechanical, including photocopying, recording, or by any information storage and retrieval system without express written permission from the author/publisher.&lt;/p&gt;&lt;p&gt;These data contain certain marks to identify illegal copying of (a part of) these data.&lt;/p&gt;&lt;p&gt;The publisher cannot be held responsible for any damage resulting from any error in these data. These data were specifically developed for the native Dutch speaking market and may also include terms and descriptions which may be valued in different manners depending on the culture, habits and legal system of a certain region.&lt;/p&gt;&lt;p&gt;These data contain certain headwords which are registered trademarks or deduced from registered trademarks. Such entries are recognizable by the indication MERK. The inclusion of these entries does not imply the waiver of any (ownership) rights, nor failure of Van Dale to recognize such rights. Please consult https://www.vandale.nl/merknamen for more information on this subject.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;%1 предоставляет голландские словари по лицензии Van Dale&lt;/p&gt;&lt;p&gt;профессиональные словари Van Dale © %2 Van Dale Uitgevers&lt;br/&gt; Профессиональный одноязычный голландский словарь Van Dale © %2 Van Dale Uitgevers&lt;br/&gt;Профессиональный двуязычный англо-голландский словарь Van Dale © %2 Van Dale Uitgevers&lt;br/&gt;Профессиональный двуязычный голландско-английский словарь Van Dale © %2 Van Dale Uitgevers&lt;br/&gt;Профессиональный двуязычный французско-голландский словарь Van Dale © %2 Van Dale Uitgevers&lt;br/&gt;Профессиональный двуязычный голландско-французский словарь Van Dale © %2 Van Dale Uitgevers&lt;/p&gt;&lt;p&gt;Торговая марка Van Dale, используемая для всех публикаций Van Dale Uitgevers, защищена.&lt;/p&gt;&lt;p&gt;ВСЕ ПРАВА ЗАЩИЩЕНЫ. Данные не могут быть воспроизведены или переданы в какой-либо форме электронными или механическими средствами, включая фотокопирование, запись или использование системы для поиска и хранения, без явного письменного разрешения автора или издателя.&lt;/p&gt;&lt;p&gt;Эти данные содержат маркировку для идентификации незаконных копий (или их частей).&lt;/p&gt;&lt;p&gt;Издатель не несет ответственности за любой ущерб, возникший в результате ошибок в этих данных. Эти данные были специально разработаны для нидерландского рынка носителей языка. Они также могут содержать формулировки и описания, которые оцениваются по-разному в зависимости от культуры, обычаев и правовой системы региона.&lt;/p&gt;&lt;p&gt;Эти данные содержат определенные заглавные слова, которые являются зарегистрированными товарными знаками или взяты из зарегистрированных товарных знаков. Такие записи можно узнать по обозначению MERK. Включение этих записей не означает отказа от каких-либо прав (собственности) или отказа Van Dale от признания таких прав. Пожалуйста, посетите https://www.vandale.nl/merknamen для получения дополнительной информации по этому вопросу.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;%1 предоставляет голландские словари по лицензии Van Dale&lt;/p&gt;&lt;p&gt;профессиональные словари Van Dale © %2 Van Dale Uitgevers&lt;br/&gt; Профессиональный одноязычный голландский словарь Van Dale © %2 Van Dale Uitgevers&lt;br/&gt;Профессиональный двуязычный англо-голландский словарь Van Dale © %2 Van Dale Uitgevers&lt;br/&gt;Профессиональный двуязычный голландско-английский словарь Van Dale © %2 Van Dale Uitgevers&lt;br/&gt;Профессиональный двуязычный французско-голландский словарь Van Dale © %2 Van Dale Uitgevers&lt;br/&gt;Профессиональный двуязычный голландско-французский словарь Van Dale © %2 Van Dale Uitgevers&lt;/p&gt;&lt;p&gt;Торговая марка Van Dale, используемая для всех публикаций Van Dale Uitgevers, защищена.&lt;/p&gt;&lt;p&gt;ВСЕ ПРАВА ЗАЩИЩЕНЫ. Данные не могут быть воспроизведены или переданы в какой-либо форме электронными или механическими средствами, включая фотокопирование, запись или использование системы для поиска и хранения, без явного письменного разрешения автора или издателя.&lt;/p&gt;&lt;p&gt;Эти данные содержат маркировку для идентификации незаконных копий (или их частей).&lt;/p&gt;&lt;p&gt;Издатель не несет ответственности за любой ущерб, возникший в результате ошибок в этих данных. Эти данные были специально разработаны для нидерландского рынка носителей языка. Они также могут содержать формулировки и описания, которые оцениваются по-разному в зависимости от культуры, обычаев и правовой системы региона.&lt;/p&gt;&lt;p&gt;Эти данные содержат определённые заглавные слова, которые являются зарегистрированными товарными знаками или взяты из зарегистрированных товарных знаков. Такие записи можно узнать по обозначению MERK. Включение этих записей не означает отказа от каких-либо прав (собственности) или отказа Van Dale от признания таких прав. Пожалуйста, посетите https://www.vandale.nl/merknamen для получения дополнительной информации по этому вопросу.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;%1 provides dictionaries licensed from Merriam-Webster Incorporated.&lt;/p&gt;</source>
@@ -7403,7 +7411,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>&lt;p&gt;Built in memory capacity: %1 GB&lt;br&gt;End-user memory capacity: %2 GB&lt;br&gt;Expandable memory: %3&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Объем встроенной памяти: %1 GB&lt;br&gt;Доступно пользователю: %2 GB&lt;br&gt;Расширяемая память: %3&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Объём встроенной памяти: %1 GB&lt;br&gt;Доступно пользователю: %2 GB&lt;br&gt;Расширяемая память: %3&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts), with Reserved Font Name &quot;TM Math&quot;. STIX Fonts™ is a trademark of The Institute of Electrical and Electronics Engineers, Inc.&lt;/p&gt;</source>
@@ -7576,7 +7584,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>We&apos;ll set your date and time automatically whenever you connect to a Wi Fi network. You can change your time zone by entering a nearby major city.</source>
-        <translation>Дата и время устанавливаются автоматически при подключении к сети Wi-Fi. Вы можете изменить часовой пояс, введя название ближайшего крупного города.</translation>
+        <translation>Дата и время устанавливаются автоматически при подключёнии к сети Wi-Fi. Вы можете изменить часовой пояс, введя название ближайшего крупного города.</translation>
     </message>
 </context>
 <context>
@@ -7633,7 +7641,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>&lt;h2&gt;Licenses - dtoa&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;dtoa&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;dtoa&lt;/h2&gt;&lt;p&gt;The author of this software is David M. Gay.&lt;/p&gt;&lt;p&gt;Copyright (c) 1991, 2000, 2001 by Lucent Technologies.&lt;/p&gt;&lt;p&gt;Permission to use, copy, modify, and distribute this software for any purpose without fee is hereby granted, provided that this entire notice is included in all copies of any software which is or includes a copy or modification of this software and in all copies of the supporting documentation for such software.&lt;/p&gt;&lt;p&gt;THIS SOFTWARE IS BEING PROVIDED &quot;AS IS&quot;, WITHOUT ANY EXPRESS OR IMPLIED WARRANTY.  IN PARTICULAR, NEITHER THE AUTHOR NOR LUCENT MAKES ANY REPRESENTATION OR WARRANTY OF ANY KIND CONCERNING THE MERCHANTABILITY OF THIS SOFTWARE OR ITS FITNESS FOR ANY PARTICULAR PURPOSE.&lt;/p&gt;&lt;h2&gt;Licenses - libTomCrypt+libTomMathlibffi&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;libTomCrypt+libTomMath&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;libTomCrypt+libTomMath&lt;/h2&gt;&lt;p&gt;DO WHAT THE **** YOU WANT TO PUBLIC LICENSE&lt;/p&gt;&lt;p&gt;Version 2, December 2004&lt;/p&gt;&lt;p&gt;Copyright (C) 2004 Sam Hocevar &lt;sam@hocevar.net&gt;&lt;/p&gt;&lt;p&gt;Everyone is permitted to copy and distribute verbatim or modified copies of this license document, and changing it is allowed as long as the name is changed.&lt;/p&gt;&lt;p&gt;DO WHAT THE **** YOU WANT TO PUBLIC LICENSE&lt;/p&gt;&lt;p&gt;TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION&lt;/p&gt;&lt;p&gt;0. You just DO WHAT THE **** YOU WANT TO.&lt;/p&gt;&lt;h2&gt;Licenses - miniz&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;miniz&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;miniz&lt;/h2&gt;&lt;p&gt;This is free and unencumbered software released into the public domain.&lt;/p&gt;&lt;p&gt;Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means.&lt;/p&gt;&lt;p&gt;In jurisdictions that recognize copyright laws, the author or authors of this software dedicate any and all copyright interest in the software to the public domain. We make this dedication for the benefit of the public at large and to the detriment of our heirs and successors. We intend this dedication to be an overt act of relinquishment in perpetuity of all present and future rights to this software under copyright law.&lt;/p&gt;&lt;p&gt;THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.&lt;/p&gt;&lt;p&gt;For more information, please refer to &amp;lt;http://unlicense.org/&amp;gt;&lt;/p&gt;&lt;h2&gt;Licenses - xxhash&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;xxhash&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;xxhash&lt;/h2&gt;&lt;p&gt;Copyright (c) 2012-2013, Yann Collet&lt;/p&gt;&lt;p&gt;All rights reserved.&lt;/p&gt;&lt;p&gt;Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:&lt;/p&gt;&lt;p&gt;1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.&lt;/p&gt;&lt;p&gt;2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.&lt;/p&gt;&lt;p&gt;3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.&lt;/p&gt;&lt;p&gt;THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.&lt;/p&gt;&lt;h2&gt;Licenses - Agg&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;agg v2.3&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Anti-Grain  Geometry - Version  2.3&lt;/h2&gt;&lt;br&gt;&lt;p&gt;Copyright  (C)  2002-2005  Maxim  Shemanarev&lt;/p&gt;&lt;p&gt;Anti-Grain Geometry Public License&lt;/p&gt;&lt;p&gt;(http://www.antigrain.com).&lt;/p&gt;&lt;p&gt;Permission to copy, use, modify, sell and distribute this software is granted provided this copyright notice appears in all copies. This software is provided &quot;as is&quot; without express or implied warranty, and with no claim as to its suitability for any purpose.&lt;/p&gt;&lt;h2&gt;Licenses - FreeType2(2.9)&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;FreeType2(2.9)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;FreeType2(2.9), Copyright 1996-2002, 2006 David Turner, Robert Wilhelm, and Werner Lemberg.&lt;/p&gt;&lt;p&gt;(http://git.savannah.gnu.org/cgit/freetype/freetype2.git/tree/docs/FTL.TXT)&lt;/p&lt;br&gt;&lt;p&gt;Permission to use, copy, modify, distribute, and sell this software and its documentation for any  purpose is hereby  granted without fee, providedthat  (i)  the above copyright notices  and  this  permission  notice  appear  inall  copies  of  the  software  and  related documentation, and (ii) the names of Sam Leffler and Silicon Graphics may not be used in any advertising or publicity relating to the software without the specific, prior written permission of Sam Leffler and Silicon Graphics.&lt;/p&gt;&lt;p&gt;THE SOFTWARE IS PROVIDED &quot;AS-IS&quot; AND WITHOUT WARRANTY OF ANY KIND,  EXPRESS,  IMPLIED  OR  OTHERWISE,  INCLUDING  WITHOUT LIMITATION, ANY WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.  IN NO EVENT SHALL SAM LEFFLER OR SILICON GRAPHICS BE LIABLE FOR ANY SPECIAL, INCIDENTAL, INDIRECT OR CONSEQUENTIAL DAMAGES OF ANY KIND,OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,WHETHER OR NOT ADVISED OF THE POSSIBILITY OF DAMAGE, AND ON ANY THEORY OF LIABILITY, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.&lt;/p&gt;&lt;h2&gt;Licenses - zlib&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;zlib  1.2.8&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;ZLib  (zlib  1.2.8)&lt;/h2&gt;&lt;p&gt;ZLib  (zlib  1.2.8),  Copyright  (C)  1995-2003  Jean-loup  Gailly  and  Mark  Adler. (1.2.5/1.2.8)&lt;/p&gt;&lt;p&gt;(http://www.zlib.net/zlib_license.html)&lt;/p&gt;&lt;p&gt;Copyright (C) 1995-2013 Jean-loup Gailly and Mark Adler This software is provided &apos;as-is&apos;, without any express or implied warranty.   In no event will the authors be held liable for any damages arising from the use of this software.  Permission  is  granted  to  anyone  to  use  this  software  for  any  purpose,including commercial applications, and to alter it and redistribute it freely, subject to the following restrictions:&lt;/p&gt;&lt;p&gt;1. The origin of this software must not be misrepresented; you must not claim that you wrote the original software. If you use this software in a product, an acknowledgment in the product documentation would be appreciated but is not required.&lt;/p&gt;&lt;p&gt;2.  Altered  source  versions  must  be  plainly  marked  as  such,  and  must  not  be misrepresented as being the original software.&lt;/p&gt;&lt;p&gt;3. This notice may not be removed or altered from any source distribution.&lt;/p&gt;&lt;p&gt;Jean-loup Gailly         Mark Adler&lt;/p&gt;&lt;p&gt;jloup@gzip.org           madler@alumni.caltech.edu&lt;/p&gt;&lt;h2&gt;Licenses - Little CMS&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Little CMS(2.6)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Little CMS(2.6)&lt;/h2&gt;&lt;p&gt;Little CMS(2.6), Copyright (c) 1998-2010 Marti Maria Saguer.(2.0)&lt;/p&gt;&lt;p&gt;(http://www.littlecms.com/)&lt;/p&gt;&lt;h2&gt;Licenses - libpng&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;libpng v1.63&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;PNG(1.63)&lt;/h2&gt;&lt;p&gt;PNG(1.63), Copyright (C) 1998-2009 Glenn Randers-Pehrson. (1.2.35/1.2.45)&lt;/p&gt;&lt;p&gt;libpng license&lt;/p&gt;&lt;p&gt;http://libpng.org/pub/png/libpng.html&lt;/p&gt;&lt;h2&gt;Licenses - LibTIFF&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;LibTIFF(4.03)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;LibTIFF(4.03)&lt;/h2&gt;&lt;p&gt;LibTIFF(4.03), Copyright (C) 1988-1997 Sam Leffler and Copyright (C) 1991-1997 Silicon Graphics, Inc.(3.8.2)&lt;/p&gt;&lt;p&gt;BSD-like licence&lt;/p&gt;&lt;p&gt;http://www.remotesensing.org/libtiff/&lt;p&gt;&lt;h2&gt;Licenses - ZXing&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;ZXing(2.2)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;ZXing(2.2) (Zebra Crossing)&lt;/h2&gt;&lt;p&gt;ZXing(2.2) (Zebra Crossing), Copyright 2007 ZXing authors Apache 2.0(1.4/2.2)&lt;/p&gt;&lt;h2&gt;Licenses - libjpeg-turbo&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;libjpeg-turbo(1.31)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;libjpeg-turbo(1.31)&lt;/h2&gt;&lt;p&gt;libjpeg-turbo(1.31) ,Copyright (C)2011 D. R. Commander. All Rights Reserved.&lt;/p&gt;&lt;p&gt;Permission to copy, use, modify, sell and distribute this software is granted provided this copyright notice appears in all copies. This software is provided &quot;as is&quot; without express or im-plied warranty, and with no claim as to its suitability for any purpose.&lt;/p&gt;&lt;h2&gt;Licenses - jbig2enc&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;jbig2enc(0.27)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;jbig2enc(0.27)&lt;/h2&gt;&lt;p&gt;Copyright (C) 2006 Google Inc.&lt;/p&gt;&lt;p&gt;Licensed under the Apache License&lt;/p&gt;&lt;h2&gt;Licenses - Leptonlib&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Leptonlib(1.63)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Leptonlib(1.63)&lt;/h2&gt;&lt;p&gt;Copyright (C) 2001 Leptonica.&lt;/p&gt;&lt;p&gt;Licensed under the Apache-ish licensed&lt;/p&gt;&lt;h2&gt;Licenses - Fontforge&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Fontforge(20120731-b)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fontforge(20120731-b)&lt;/h2&gt;&lt;p&gt;revised BSD license&lt;/p&gt;&lt;p&gt;http://www.fontforge.org/&lt;/p&gt;&lt;h2&gt;Licenses - Sqlite&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Sqlite3&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Sqlite3&lt;/h2&gt;&lt;p&gt;http://www.sqlite.org/copyright.html&lt;/p&gt;&lt;br&gt;&lt;p&gt;## SQLite (https://www.sqlite.org/)&lt;/p&gt;&lt;p&gt;All of the deliverable code in SQLite has been dedicated to the public domain by the authors. All code authors, and representatives of the companies they work for, have signed affidavits dedicating their contributions to the public domain and originals of those signed affidavits are stored in a firesafe at the main offices of Hwaci. Anyone is free to copy, modify, publish, use, compile, sell, or distribute the original SQLite code, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means.&lt;/p&gt;&lt;h2&gt;Licenses - Cropper&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Cropper&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Cropper&lt;/h2&gt;&lt;p&gt;https://github.com/edmodo/cropper&lt;/p&gt;&lt;p&gt;Licensed under the Apache License, Version 2.0 (the &quot;License&quot;); you may not use this file except in compliance with the License.  You may obtain a copy of the License at&lt;/p&gt;&lt;p&gt;http://www.apache.org/licenses/LICENSE-2.0&lt;/p&gt;&lt;p&gt;Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the License for the specific language governing permissions and limitations under the License.&lt;/p&gt;&lt;h2&gt;Licenses - CURL&lt;/h2&gt;&lt;p&gt;This software was built using the following tools in accordance to the licenses below:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;CURL&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;CURL&lt;/h2&gt;&lt;p&gt;COPYRIGHT AND PERMISSION NOTICE&lt;/p&gt;&lt;p&gt;Copyright (c) 1996 - 2018, Daniel Stenberg, daniel@haxx.se, and many contributors, see the THANKS file.&lt;/p&gt;&lt;p&gt;All rights reserved.&lt;/p&gt;&lt;p&gt;Permission to use, copy, modify, and distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.&lt;/p&gt;&lt;p&gt;THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF THIRD PARTY RIGHTS. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.&lt;/p&gt;&lt;p&gt;Except as contained in this notice, the name of a copyright holder shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Software without prior written authorization of the copyright holder.&lt;/p&gt;&lt;br&gt;</source>
-        <translation>&lt;h2&gt;Лицензии – dtoa&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями, указанными ниже:&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;dtoa&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;dtoa&lt;/h2&gt;&lt;p&gt;Автором этого программного обеспечения является David M. Gay.&lt;/p&gt;&lt;p&gt;Авторское право (C) 1991, 2000, 2001 Lucent Technologies.&lt;/p&gt;&lt;p&gt;Настоящим предоставляется разрешение на использование, копирование, изменение и распространение этого программного обеспечения для любых целей без оплаты при условии, что это уведомление полностью включено во все копии любого программного обеспечения, которое является копией или модификацией этого программного обеспечения или включает его, а также во всех копиях. сопроводительной документации для такого программного обеспечения.&lt;/p&gt;&lt;p&gt;ДАННОЕ ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ „КАК ЕСТЬ“, , БЕЗ КАКИХ-ЛИБО ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ ГАРАНТИЙ. В ЧАСТНОСТИ, НИ АВТОР, НИ ЛУЦЕНТ НЕ ДАЕТ КАКИХ-ЛИБО ЗАЯВЛЕНИЙ ИЛИ ГАРАНТИЙ В ОТНОШЕНИИ КОММЕРЧЕСКОЙ ЦЕННОСТИ ЭТОГО ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ ИЛИ ЕГО ПРИГОДНОСТИ ДЛЯ ЛЮБЫХ КОНКРЕТНЫХ ЦЕЛЕЙ.&lt;/p&gt;&lt;h2&gt;Лицензии – libTomCrypt+libTomMathlibffi&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с приведенными ниже лицензиями:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;libTomCrypt+libTomMath&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;libTomCrypt+libTomMath&lt;/h2&gt;&lt;p&gt;ДЕЛАЙТЕ ТО, ЧТО **** ВЫ ХОТИТЕ ПОЛУЧИТЬ ПУБЛИЧНУЮ ЛИЦЕНЗИЮ&lt;/p&gt;&lt;p&gt;Версия 2, Декабрь 2004&lt;/p&gt;&lt;p&gt;Авторское право (C) 2004 Sam Hocevar &lt;sam@hocevar.net&gt;&lt;/p&gt;&lt;p&gt;Всем разрешается копировать и распространять дословные или измененные копии этого лицензионного документа, и изменение его допускается до тех пор, пока имя не будет изменено.&lt;/p&gt;&lt;p&gt;ДЕЛАЙТЕ ТО, ЧТО **** ВЫ ХОТИТЕ ПУБЛИЧНО ЛИЦЕНЗИРОВАТЬ&lt;/p&gt;&lt;p&gt;УСЛОВИЯ И ПОЛОЖЕНИЯ ДЛЯ КОПИРОВАНИЯ, РАСПРОСТРАНЕНИЯ И МОДИФИКАЦИИ&lt;/p&gt;&lt;p&gt;0. Вы просто ДЕЛАЕТЕ ТО, ЧТО **** ВЫ ХОТИТЕ.&lt;/p&gt;&lt;h2&gt;Лицензии – Miniz&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;miniz&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;miniz&lt;/h2&gt;&lt;p&gt;Это бесплатное и необремененное программное обеспечение, выпущенное в общественное достояние.&lt;/p&gt;&lt;p&gt;Любой может свободно копировать, изменять, публиковать, использовать, компилировать, продавать или распространять это программное обеспечение, либо в форме исходного кода, либо в виде скомпилированного двоичного файла, для любых целей, коммерческих или некоммерческих.коммерческим и любым способом.&lt;/p&gt;&lt;p&gt;В юрисдикциях, признающих законы об авторском праве, автор или авторы этого программного обеспечения передают все авторские права на программное обеспечение в общественное достояние. Мы делаем это посвящение на благо широкой общественности и в ущерб нашим наследникам и преемникам. Мы намерены, чтобы это посвящение было открытым актом отказа на вечный срок от всех нынешних и будущих прав на это программное обеспечение в соответствии с законом об авторском праве. &lt;/p&gt;&lt;p&gt;ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ „КАК ЕСТЬ“, БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ ГАРАНТИЯМИ ТОВАРНОЙ ПРИГОДНОСТИ, ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ И НЕНАРУШЕНИЯ. НИ В КОЕМ СЛУЧАЕ АВТОРЫ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО ПРЕТЕНЗИИ, УБЫТКИ ИЛИ ИНУЮ ОТВЕТСТВЕННОСТЬ, БУДЬ ТО В РЕЗУЛЬТАТЕ ДЕЙСТВИЯ ДОГОВОРА, ДЕЛИКТА ИЛИ ИНЫМ ОБРАЗОМ, ВЫТЕКАЮЩИЕ ИЗ, ИЗ ИЛИ В СВЯЗИ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ ИЛИ ИСПОЛЬЗОВАНИЕМ ИЛИ ДРУГИМИ ОПЕРАЦИЯМИ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ.&lt;/p&gt;&lt;p&gt;Для получения дополнительной информации, пожалуйста, обратитесь на &amp;lt;http://unlicense.org/&amp;gt;&lt;/p&gt;&lt;h2&gt;Лицензии – xxhash&lt;/h2&gt;&lt;p&gt; Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;xxhash&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;xxhash&lt;/h2&gt;&lt;p&gt;Авторское право (c) 2012-2013, Yann Collet&lt;/p&gt;&lt;p&gt;Все права защищены.&lt;/p&gt;&lt;p&gt; Распространение и использование в исходной и двоичной формах, с модификацией или без нее, допускаются при соблюдении следующих условий:&lt;/p&gt;&lt;p&gt; 1. При распространении исходного кода должно сохраняться вышеуказанное уведомление об авторских правах, этот список условий и следующий отказ от ответственности. &lt;/p&gt;&lt;p&gt;2. Распространение в двоичной форме должно воспроизводить вышеуказанное уведомление об авторских правах, этот список условий и следующий отказ от ответственности в документации и/или других материалах, предоставляемых с распространением.&lt;/p&gt;&lt;p&gt;3. Ни имя владельца авторских прав, ни имена его авторов не могут использоваться для одобрения или продвижения продуктов, полученных из этого программного обеспечения, без специального предварительного письменного разрешения.&lt;/p&gt;&lt;p&gt;ЭТО ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ ПРАВООБЛАДАТЕЛЯМИ И АВТОРАМИ „КАК ЕСТЬ“, И ЛЮБЫЕ ЯВНЫЕ ИЛИ ПОДРАЗУМЕВАЕМЫЕ ГАРАНТИИ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ПОДРАЗУМЕВАЕМЫМИ ГАРАНТИЯМИ ТОВАРНОЙ ПРИГОДНОСТИ И ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ, ОТВЕРГАЮТСЯ. НИ В КОЕМ СЛУЧАЕ ВЛАДЕЛЕЦ АВТОРСКИХ ПРАВ ИЛИ АВТОРЫ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО ПРЯМЫЕ, КОСВЕННЫЕ, СЛУЧАЙНЫЕ, ОСОБЫЕ, ПРИМЕРНЫЕ ИЛИ КОСВЕННЫЕ УБЫТКИ (ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ЗАКУПКОЙ ЗАМЕНЯЮЩИХ ТОВАРОВ ИЛИ УСЛУГ; ПОТЕРЕЙ ИСПОЛЬЗОВАНИЯ, ДАННЫХ ИЛИ ПРИБЫЛИ; ИЛИ ПРЕРЫВАНИЕ БИЗНЕСА), ОДНАКО ВЫЗВАНО И ПО ЛЮБОЙ ТЕОРИИ ОТВЕТСТВЕННОСТИ, БУДЬ ТО В КОНТРАКТЕ, СТРОГОЙ ОТВЕТСТВЕННОСТИ ИЛИ ПРАВОНАРУШЕНИИ (ВКЛЮЧАЯ ХАЛАТНОСТЬ ИЛИ ИНОЕ), ВОЗНИКАЮЩЕМ КАКИМ-ЛИБО ОБРАЗОМ В РЕЗУЛЬТАТЕ ИСПОЛЬЗОВАНИЯ ЭТОГО ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ, ДАЖЕ ЕСЛИ БЫЛО СООБЩЕНО О ВОЗМОЖНОСТИ ТАКОГО УЩЕРБА. &lt;/p&gt;&lt;h2&gt;Лицензии – Agg&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;agg v2.3&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Anti-Grain Geometry – Версия 2.3&lt;/h2&gt;&lt;br&gt;&lt;p&gt;Авторское право (C) 2002-2005 Maxim Shemanarev&lt;/p&gt;&lt;p&gt;Публичная лицензия Anti-Grain Geometry&lt;/p&gt;&lt;p&gt;(http://www.antigrain.com).&lt;/p&gt;&lt;p&gt;Разрешение на копирование, использование, изменение, продажу и распространение данного программного обеспечения предоставляется при условии, что это уведомление об авторских правах присутствует во всех копиях. Это программное обеспечение предоставляется „как есть“ без явных или подразумеваемых гарантий и без каких-либо претензий в отношении его пригодности для каких-либо целей.&lt;/p&gt;&lt;h2&gt;Лицензии – FreeType2(2.9)&lt;/h2&gt;&lt;p&gt;то программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;FreeType2(2.9)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;FreeType2(2.9), авторские 1996-2002, 2006 David Turner, Robert Wilhelm и Werner Lemberg.&lt;/p&gt;&lt;p&gt;(http://git.savannah.gnu.org/cgit/freetype/freetype2.git/tree/docs/FTL.TXT)&lt;/p&gt;&lt;br&gt;&lt;p&gt;Настоящим предоставляется разрешение на использование, копирование, изменение, распространение и продажу данного программного обеспечения и его документации в любых целях без взимания платы, при условии, что (i) вышеуказанные уведомления об авторских правах и это уведомление о разрешении появляются во всех копиях программного обеспечения и соответствующей документации, и (ii) имена Sam Leffler и Silicon Graphics не могут использоваться в какой-либо рекламе или рекламе, связанной с программным обеспечением, без специального предварительного письменного разрешения Sam Leffler и Silicon Graphics.&lt;/p&gt;&lt;p&gt;ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ „КАК ЕСТЬ“ И БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ, ПОДРАЗУМЕВАЕМЫХ ИЛИ ИНЫХ, ВКЛЮЧАЯ, ПОМИМО ПРОЧЕГО, ЛЮБЫЕ ГАРАНТИИ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ. НИ В КОЕМ СЛУЧАЕ SAM LEFFLER ИЛИ SILICON GRAPHICS НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО ОСОБЫЕ, СЛУЧАЙНЫЕ, КОСВЕННЫЕ ИЛИ КОСВЕННЫЕ УБЫТКИ ЛЮБОГО РОДА ИЛИ ЛЮБЫЕ УБЫТКИ,ВОЗНИКШИЕ В РЕЗУЛЬТАТЕ ПОТЕРИ ИСПОЛЬЗОВАНИЯ, ДАННЫХ ИЛИ ПРИБЫЛИ,НЕЗАВИСИМО ОТ ТОГО, ПРЕДУПРЕЖДЕНЫ ЛИ ОНИ О ВОЗМОЖНОСТИ УЩЕРБА ИЛИ НЕТ, И ПО ЛЮБОЙ ТЕОРИИ ОТВЕТСТВЕННОСТИ, ВЫТЕКАЮЩЕЙ ИЗ ИЛИ В СВЯЗИ С ИСПОЛЬЗОВАНИЕМ ИЛИ ПРОИЗВОДИТЕЛЬНОСТЬЮ ЭТОГО ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ.&lt;/p&gt;&lt;h2&gt;Лицензии – zlib&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;zlib 1.2.8&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;ZLib (zlib 1.2.8)&lt;/h2&gt;&lt;p&gt;ZLib (zlib 1.2.8), авторские (C) 1995-2003 Jean-loup Gailly и Mark Adler. (1.2.5/1.2.8)&lt;/p&gt;&lt;p&gt;(http://www.zlib.net/zlib_license.html)&lt;/p&gt;&lt;p&gt;Авторские права (C) 1995-2013 Jean-loup Gailly и Mark Adler. Это программное обеспечение предоставляется „как есть“, без каких-либо явных или подразумеваемых гарантий. Авторы ни в коем случае не будут нести ответственность за любые убытки, возникшие в результате использования данного программного обеспечения. Любому лицу предоставляется разрешение на использование этого программного обеспечения в любых целях,включая коммерческие приложения, а также на его свободное изменение и распространение при соблюдении следующих ограничений:&lt;/p&gt;&lt;p&gt;1. Происхождение этого программного обеспечения не должно быть искажено; вы не должны утверждать, что написали оригинальное программное обеспечение. Если вы используете это программное обеспечение в продукте, подтверждение в документации по продукту будет приветствоваться, но не требуется.&lt;/p&gt;&lt;p&gt;2. Измененные исходные версии должны быть четко обозначены как таковые и не должны быть неверно представлены как исходное программное обеспечение.&lt;/p&gt;&lt;p&gt;3. Это уведомление не может быть удалено или изменено из любого исходного дистрибутива.&lt;/p&gt;&lt;p&gt;Jean-loup Gailly Mark Adler&lt;/p&gt;&lt;p&gt;jloup@gzip.org madler@alumni.caltech.edu&lt;/p&gt;&lt;h2&gt;Лицензии – Little CMS&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Little CMS(2.6)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Little CMS(2.6)&lt;/h2&gt;&lt;p&gt;Little CMS(2.6), авторское право (c) 1998-2010 Marti Maria Saguer.(2.0)&lt;/p&gt;&lt;p&gt;(http://www.littlecms.com/)&lt;/p&gt;&lt;h2&gt;Лицензии – libpng&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;libpng v1.63&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;PNG(1.63)&lt;/h2&gt;&lt;p&gt;PNG(1.63), авторское право (C) 1998-2009 Glenn Randers-Pehrson. (1.2.35/1.2.45)&lt;/p&gt;&lt;p&gt;лицензия libpng&lt;/p&gt;&lt;p&gt;http://libpng.org/pub/png/libpng.html&lt;/p&gt;&lt;h2&gt;Лицензии – LibTIFF&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;LibTIFF(4.03)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;LibTIFF(4.03)&lt;/h2&gt;&lt;p&gt;LibTIFF(4.03), авторское право (C) 1988-1997 Sam Leffler и авторское право (C) 1991-1997 Silicon Graphics, Inc.(3.8.2)&lt;/p&gt;&lt;p&gt;лицензия BSD-like&lt;/p&gt;&lt;p&gt;http://www.remotesensing.org/libtiff/&lt;p&gt;&lt;h2&gt;Лицензии – ZXing&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;ZXing(2.2)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;ZXing(2.2) (Zebra Crossing)&lt;/h2&gt;&lt;p&gt;ZXing(2.2) (Zebra Crossing), авторские 2007 ZXing авторы Apache 2.0(1.4/2.2)&lt;/p&gt;&lt;h2&gt;Лицензии – libjpeg-turbo&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;libjpeg-turbo(1.31)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;libjpeg-turbo(1.31)&lt;/h2&gt;&lt;p&gt;libjpeg-turbo(1.31), авторское право (C)2011 D. R. Commander. Все права защищены.&lt;/p&gt;&lt;p&gt; Разрешение на копирование, использование, изменение, продажу и распространение данного программного обеспечения предоставляется при условии, что это уведомление об авторских правах присутствует во всех копиях. Это программное обеспечение предоставляется „как есть“ без явной или дополнительной гарантии и без каких-либо претензий в отношении его пригодности для каких-либо целей.&lt;/p&gt;&lt;h2&gt;Лицензии – jbig2enc&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;jbig2enc(0.27)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;jbig2enc(0.27)&lt;/h2&gt;&lt;p&gt;Авторские права (C) 2006 Google Inc.&lt;/p&gt;&lt;p&gt;Лицензия под лицензией Apache&lt;/p&gt;&lt;h2&gt;Лицензии – Leptonlib&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Leptonlib(1.63)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Leptonlib(1.63)&lt;/h2&gt;&lt;p&gt;Авторское право (C) 2001 Leptonica.&lt;/p&gt;&lt;p&gt;Лицензия под лицензией Apache-ish&lt;/p&gt;&lt;h2&gt;Лицензии – Fontforge&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Fontforge(20120731-b)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fontforge(20120731-b)&lt;/h2&gt;&lt;p&gt;пересмотренная лицензия BSD&lt;/p&gt;&lt;p&gt;http://www.fontforge.org/&lt;/p&gt;&lt;h2&gt;Лицензии – Sqlite&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Sqlite3&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Sqlite3&lt;/h2&gt;&lt;p&gt;http://www.sqlite.org/copyright.html&lt;/p&gt;&lt;br&gt;&lt;p&gt;## SQLite (https://www.sqlite.org/)&lt;/p&gt;&lt;p&gt;Весь исходный код в SQLite был выделен авторами в общественное достояние. Все авторы кода и представители компаний, в которых они работают, подписали письменные заявления, посвящающие их вклад в общественное достояние, и оригиналы этих подписанных письменных заявлений хранятся в безопасном месте в главных офисах Hwaci. Любой может свободно копировать, изменять, публиковать, использовать, компилировать, продавать или распространять исходный код SQLite в форме исходного кода или в виде скомпилированного двоичного файла для любых целей, коммерческих или некоммерческих, и любыми средствами.&lt;/p&gt;&lt;h2&gt;Лицензии – Cropper&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Cropper&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Cropper&lt;/h2&gt;&lt;p&gt;https://github.com/edmodo/cropper&lt;/p&gt;&lt;p&gt;Лицензировано по лицензии Apache версии 2.0 („Лицензия“); вы не можете использовать этот файл, кроме как в соответствии с Лицензией. Вы можете получить копию Лицензии по адресу &lt;/p&gt;&lt;p&gt;http://www.apache.org/licenses/LICENSE-2.0&lt;/p&gt;&lt;p&gt; Если это не требуется применимым законодательством или не согласовано в письменной форме, программное обеспечение, распространяемое по Лицензии, распространяется на УСЛОВИЯХ „КАК ЕСТЬ“, БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ ИЛИ УСЛОВИЙ, явных или подразумеваемых. Смотрите Лицензию для конкретного языка, регулирующего разрешения и ограничения в соответствии с Лицензией.&lt;/p&gt;&lt;h2&gt;Лицензии – CURL&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;CURL&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;CURL&lt;/h2&gt;&lt;p&gt;УВЕДОМЛЕНИЕ ОБ АВТОРСКИХ ПРАВАХ И РАЗРЕШЕНИЯХ &lt;/p&gt;&lt;p&gt;Авторские права (c) 1996-2018, Daniel Stenberg, daniel@haxx.se и многие участники, см. файл БЛАГОДАРНОСТИ.&lt;/p&gt;&lt;p&gt;Все права защищены.&lt;/p&gt;&lt;p&gt;Настоящим предоставляется разрешение на использование, копирование, изменение и распространение этого программного обеспечения в любых целях с или без оплаты при условии, что вышеуказанное уведомление об авторских правах и это уведомление о разрешении присутствуют во всех копиях.&lt;/p&gt;&lt;p&gt;ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ „КАК ЕСТЬ“, БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ ГАРАНТИЯМИ ТОВАРНОЙ ПРИГОДНОСТИ, ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ И НЕНАРУШЕНИЯ ПРАВ ТРЕТЬИХ ЛИЦ. НИ В КОЕМ СЛУЧАЕ АВТОРЫ ИЛИ ПРАВООБЛАДАТЕЛИ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО ПРЕТЕНЗИИ, УБЫТКИ ИЛИ ИНУЮ ОТВЕТСТВЕННОСТЬ, БУДЬ ТО В РЕЗУЛЬТАТЕ ДЕЙСТВИЯ ДОГОВОРА, ДЕЛИКТА ИЛИ ИНЫМ ОБРАЗОМ, ВЫТЕКАЮЩИЕ ИЗ, ИЗ ИЛИ В СВЯЗИ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ ИЛИ ИСПОЛЬЗОВАНИЕМ ИЛИ ДРУГИМИ СДЕЛКАМИ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ.&lt;/p&gt;&lt;p&gt;За исключением случаев, указанных в настоящем уведомлении, имя правообладателя не должно использоваться в рекламе или иным образом для продвижения продажи, использования или других сделок с этим Программным обеспечением без предварительного письменного разрешения правообладателя.&lt;/p&gt;&lt;br&gt;</translation>
+        <translation>&lt;h2&gt;Лицензии – dtoa&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями, указанными ниже:&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;dtoa&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;dtoa&lt;/h2&gt;&lt;p&gt;Автором этого программного обеспечения является David M. Gay.&lt;/p&gt;&lt;p&gt;Авторское право (C) 1991, 2000, 2001 Lucent Technologies.&lt;/p&gt;&lt;p&gt;Настоящим предоставляется разрешение на использование, копирование, изменение и распространение этого программного обеспечения для любых целей без оплаты при условии, что это уведомление полностью включено во все копии любого программного обеспечения, которое является копией или модификацией этого программного обеспечения или включает его, а также во всех копиях. сопроводительной документации для такого программного обеспечения.&lt;/p&gt;&lt;p&gt;ДАННОЕ ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ „КАК ЕСТЬ“, , БЕЗ КАКИХ-ЛИБО ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ ГАРАНТИЙ. В ЧАСТНОСТИ, НИ АВТОР, НИ ЛУЦЕНТ НЕ ДАЕТ КАКИХ-ЛИБО ЗАЯВЛЕНИЙ ИЛИ ГАРАНТИЙ В ОТНОШЕНИИ КОММЕРЧЕСКОЙ ЦЕННОСТИ ЭТОГО ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ ИЛИ ЕГО ПРИГОДНОСТИ ДЛЯ ЛЮБЫХ КОНКРЕТНЫХ ЦЕЛЕЙ.&lt;/p&gt;&lt;h2&gt;Лицензии – libTomCrypt+libTomMathlibffi&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с приведенными ниже лицензиями:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;libTomCrypt+libTomMath&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;libTomCrypt+libTomMath&lt;/h2&gt;&lt;p&gt;ДЕЛАЙТЕ ТО, ЧТО **** ВЫ ХОТИТЕ ПОЛУЧИТЬ ПУБЛИЧНУЮ ЛИЦЕНЗИЮ&lt;/p&gt;&lt;p&gt;Версия 2, Декабрь 2004&lt;/p&gt;&lt;p&gt;Авторское право (C) 2004 Sam Hocevar &lt;sam@hocevar.net&gt;&lt;/p&gt;&lt;p&gt;Всем разрешается копировать и распространять дословные или измененные копии этого лицензионного документа, и изменение его допускается до тех пор, пока имя не будет изменено.&lt;/p&gt;&lt;p&gt;ДЕЛАЙТЕ ТО, ЧТО **** ВЫ ХОТИТЕ ПУБЛИЧНО ЛИЦЕНЗИРОВАТЬ&lt;/p&gt;&lt;p&gt;УСЛОВИЯ И ПОЛОЖЕНИЯ ДЛЯ КОПИРОВАНИЯ, РАСПРОСТРАНЕНИЯ И МОДИФИКАЦИИ&lt;/p&gt;&lt;p&gt;0. Вы просто ДЕЛАЕТЕ ТО, ЧТО **** ВЫ ХОТИТЕ.&lt;/p&gt;&lt;h2&gt;Лицензии – Miniz&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;miniz&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;miniz&lt;/h2&gt;&lt;p&gt;Это бесплатное и необременённое программное обеспечение, выпущенное в общественное достояние.&lt;/p&gt;&lt;p&gt;Любой может свободно копировать, изменять, публиковать, использовать, компилировать, продавать или распространять это программное обеспечение, либо в форме исходного кода, либо в виде скомпилированного двоичного файла, для любых целей, коммерческих или некоммерческих.коммерческим и любым способом.&lt;/p&gt;&lt;p&gt;В юрисдикциях, признающих законы об авторском праве, автор или авторы этого программного обеспечения передают все авторские права на программное обеспечение в общественное достояние. Мы делаем это посвящение на благо широкой общественности и в ущерб нашим наследникам и преемникам. Мы намерены, чтобы это посвящение было открытым актом отказа на вечный срок от всех нынешних и будущих прав на это программное обеспечение в соответствии с законом об авторском праве. &lt;/p&gt;&lt;p&gt;ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ „КАК ЕСТЬ“, БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ ГАРАНТИЯМИ ТОВАРНОЙ ПРИГОДНОСТИ, ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЁННОЙ ЦЕЛИ И НЕНАРУШЕНИЯ. НИ В КОЕМ СЛУЧАЕ АВТОРЫ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО ПРЕТЕНЗИИ, УБЫТКИ ИЛИ ИНУЮ ОТВЕТСТВЕННОСТЬ, БУДЬ ТО В РЕЗУЛЬТАТЕ ДЕЙСТВИЯ ДОГОВОРА, ДЕЛИКТА ИЛИ ИНЫМ ОБРАЗОМ, ВЫТЕКАЮЩИЕ ИЗ, ИЗ ИЛИ В СВЯЗИ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ ИЛИ ИСПОЛЬЗОВАНИЕМ ИЛИ ДРУГИМИ ОПЕРАЦИЯМИ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ.&lt;/p&gt;&lt;p&gt;Для получения дополнительной информации, пожалуйста, обратитесь на &amp;lt;http://unlicense.org/&amp;gt;&lt;/p&gt;&lt;h2&gt;Лицензии – xxhash&lt;/h2&gt;&lt;p&gt; Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;xxhash&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;xxhash&lt;/h2&gt;&lt;p&gt;Авторское право (c) 2012-2013, Yann Collet&lt;/p&gt;&lt;p&gt;Все права защищены.&lt;/p&gt;&lt;p&gt; Распространение и использование в исходной и двоичной формах, с модификацией или без нее, допускаются при соблюдении следующих условий:&lt;/p&gt;&lt;p&gt; 1. При распространении исходного кода должно сохраняться вышеуказанное уведомление об авторских правах, этот список условий и следующий отказ от ответственности. &lt;/p&gt;&lt;p&gt;2. Распространение в двоичной форме должно воспроизводить вышеуказанное уведомление об авторских правах, этот список условий и следующий отказ от ответственности в документации и/или других материалах, предоставляемых с распространением.&lt;/p&gt;&lt;p&gt;3. Ни имя владельца авторских прав, ни имена его авторов не могут использоваться для одобрения или продвижения продуктов, полученных из этого программного обеспечения, без специального предварительного письменного разрешения.&lt;/p&gt;&lt;p&gt;ЭТО ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ ПРАВООБЛАДАТЕЛЯМИ И АВТОРАМИ „КАК ЕСТЬ“, И ЛЮБЫЕ ЯВНЫЕ ИЛИ ПОДРАЗУМЕВАЕМЫЕ ГАРАНТИИ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ПОДРАЗУМЕВАЕМЫМИ ГАРАНТИЯМИ ТОВАРНОЙ ПРИГОДНОСТИ И ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЁННОЙ ЦЕЛИ, ОТВЕРГАЮТСЯ. НИ В КОЕМ СЛУЧАЕ ВЛАДЕЛЕЦ АВТОРСКИХ ПРАВ ИЛИ АВТОРЫ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО ПРЯМЫЕ, КОСВЕННЫЕ, СЛУЧАЙНЫЕ, ОСОБЫЕ, ПРИМЕРНЫЕ ИЛИ КОСВЕННЫЕ УБЫТКИ (ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ЗАКУПКОЙ ЗАМЕНЯЮЩИХ ТОВАРОВ ИЛИ УСЛУГ; ПОТЕРЕЙ ИСПОЛЬЗОВАНИЯ, ДАННЫХ ИЛИ ПРИБЫЛИ; ИЛИ ПРЕРЫВАНИЕ БИЗНЕСА), ОДНАКО ВЫЗВАНО И ПО ЛЮБОЙ ТЕОРИИ ОТВЕТСТВЕННОСТИ, БУДЬ ТО В КОНТРАКТЕ, СТРОГОЙ ОТВЕТСТВЕННОСТИ ИЛИ ПРАВОНАРУШЕНИИ (ВКЛЮЧАЯ ХАЛАТНОСТЬ ИЛИ ИНОЕ), ВОЗНИКАЮЩЕМ КАКИМ-ЛИБО ОБРАЗОМ В РЕЗУЛЬТАТЕ ИСПОЛЬЗОВАНИЯ ЭТОГО ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ, ДАЖЕ ЕСЛИ БЫЛО СООБЩЕНО О ВОЗМОЖНОСТИ ТАКОГО УЩЕРБА. &lt;/p&gt;&lt;h2&gt;Лицензии – Agg&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;agg v2.3&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Anti-Grain Geometry – Версия 2.3&lt;/h2&gt;&lt;br&gt;&lt;p&gt;Авторское право (C) 2002-2005 Maxim Shemanarev&lt;/p&gt;&lt;p&gt;Публичная лицензия Anti-Grain Geometry&lt;/p&gt;&lt;p&gt;(http://www.antigrain.com).&lt;/p&gt;&lt;p&gt;Разрешение на копирование, использование, изменение, продажу и распространение данного программного обеспечения предоставляется при условии, что это уведомление об авторских правах присутствует во всех копиях. Это программное обеспечение предоставляется „как есть“ без явных или подразумеваемых гарантий и без каких-либо претензий в отношении его пригодности для каких-либо целей.&lt;/p&gt;&lt;h2&gt;Лицензии – FreeType2(2.9)&lt;/h2&gt;&lt;p&gt;то программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;FreeType2(2.9)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;FreeType2(2.9), авторские 1996-2002, 2006 David Turner, Robert Wilhelm и Werner Lemberg.&lt;/p&gt;&lt;p&gt;(http://git.savannah.gnu.org/cgit/freetype/freetype2.git/tree/docs/FTL.TXT)&lt;/p&gt;&lt;br&gt;&lt;p&gt;Настоящим предоставляется разрешение на использование, копирование, изменение, распространение и продажу данного программного обеспечения и его документации в любых целях без взимания платы, при условии, что (i) вышеуказанные уведомления об авторских правах и это уведомление о разрешении появляются во всех копиях программного обеспечения и соответствующей документации, и (ii) имена Sam Leffler и Silicon Graphics не могут использоваться в какой-либо рекламе или рекламе, связанной с программным обеспечением, без специального предварительного письменного разрешения Sam Leffler и Silicon Graphics.&lt;/p&gt;&lt;p&gt;ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ „КАК ЕСТЬ“ И БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ, ПОДРАЗУМЕВАЕМЫХ ИЛИ ИНЫХ, ВКЛЮЧАЯ, ПОМИМО ПРОЧЕГО, ЛЮБЫЕ ГАРАНТИИ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЁННОЙ ЦЕЛИ. НИ В КОЕМ СЛУЧАЕ SAM LEFFLER ИЛИ SILICON GRAPHICS НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО ОСОБЫЕ, СЛУЧАЙНЫЕ, КОСВЕННЫЕ ИЛИ КОСВЕННЫЕ УБЫТКИ ЛЮБОГО РОДА ИЛИ ЛЮБЫЕ УБЫТКИ,ВОЗНИКШИЕ В РЕЗУЛЬТАТЕ ПОТЕРИ ИСПОЛЬЗОВАНИЯ, ДАННЫХ ИЛИ ПРИБЫЛИ,НЕЗАВИСИМО ОТ ТОГО, ПРЕДУПРЕЖДЕНЫ ЛИ ОНИ О ВОЗМОЖНОСТИ УЩЕРБА ИЛИ НЕТ, И ПО ЛЮБОЙ ТЕОРИИ ОТВЕТСТВЕННОСТИ, ВЫТЕКАЮЩЕЙ ИЗ ИЛИ В СВЯЗИ С ИСПОЛЬЗОВАНИЕМ ИЛИ ПРОИЗВОДИТЕЛЬНОСТЬЮ ЭТОГО ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ.&lt;/p&gt;&lt;h2&gt;Лицензии – zlib&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;zlib 1.2.8&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;ZLib (zlib 1.2.8)&lt;/h2&gt;&lt;p&gt;ZLib (zlib 1.2.8), авторские (C) 1995-2003 Jean-loup Gailly и Mark Adler. (1.2.5/1.2.8)&lt;/p&gt;&lt;p&gt;(http://www.zlib.net/zlib_license.html)&lt;/p&gt;&lt;p&gt;Авторские права (C) 1995-2013 Jean-loup Gailly и Mark Adler. Это программное обеспечение предоставляется „как есть“, без каких-либо явных или подразумеваемых гарантий. Авторы ни в коем случае не будут нести ответственность за любые убытки, возникшие в результате использования данного программного обеспечения. Любому лицу предоставляется разрешение на использование этого программного обеспечения в любых целях,включая коммерческие приложения, а также на его свободное изменение и распространение при соблюдении следующих ограничений:&lt;/p&gt;&lt;p&gt;1. Происхождение этого программного обеспечения не должно быть искажено; вы не должны утверждать, что написали оригинальное программное обеспечение. Если вы используете это программное обеспечение в продукте, подтверждение в документации по продукту будет приветствоваться, но не требуется.&lt;/p&gt;&lt;p&gt;2. Измененные исходные версии должны быть чётко обозначены как таковые и не должны быть неверно представлены как исходное программное обеспечение.&lt;/p&gt;&lt;p&gt;3. Это уведомление не может быть удалено или изменено из любого исходного дистрибутива.&lt;/p&gt;&lt;p&gt;Jean-loup Gailly Mark Adler&lt;/p&gt;&lt;p&gt;jloup@gzip.org madler@alumni.caltech.edu&lt;/p&gt;&lt;h2&gt;Лицензии – Little CMS&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Little CMS(2.6)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Little CMS(2.6)&lt;/h2&gt;&lt;p&gt;Little CMS(2.6), авторское право (c) 1998-2010 Marti Maria Saguer.(2.0)&lt;/p&gt;&lt;p&gt;(http://www.littlecms.com/)&lt;/p&gt;&lt;h2&gt;Лицензии – libpng&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;libpng v1.63&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;PNG(1.63)&lt;/h2&gt;&lt;p&gt;PNG(1.63), авторское право (C) 1998-2009 Glenn Randers-Pehrson. (1.2.35/1.2.45)&lt;/p&gt;&lt;p&gt;лицензия libpng&lt;/p&gt;&lt;p&gt;http://libpng.org/pub/png/libpng.html&lt;/p&gt;&lt;h2&gt;Лицензии – LibTIFF&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;LibTIFF(4.03)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;LibTIFF(4.03)&lt;/h2&gt;&lt;p&gt;LibTIFF(4.03), авторское право (C) 1988-1997 Sam Leffler и авторское право (C) 1991-1997 Silicon Graphics, Inc.(3.8.2)&lt;/p&gt;&lt;p&gt;лицензия BSD-like&lt;/p&gt;&lt;p&gt;http://www.remotesensing.org/libtiff/&lt;p&gt;&lt;h2&gt;Лицензии – ZXing&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;ZXing(2.2)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;ZXing(2.2) (Zebra Crossing)&lt;/h2&gt;&lt;p&gt;ZXing(2.2) (Zebra Crossing), авторские 2007 ZXing авторы Apache 2.0(1.4/2.2)&lt;/p&gt;&lt;h2&gt;Лицензии – libjpeg-turbo&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;libjpeg-turbo(1.31)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;libjpeg-turbo(1.31)&lt;/h2&gt;&lt;p&gt;libjpeg-turbo(1.31), авторское право (C)2011 D. R. Commander. Все права защищены.&lt;/p&gt;&lt;p&gt; Разрешение на копирование, использование, изменение, продажу и распространение данного программного обеспечения предоставляется при условии, что это уведомление об авторских правах присутствует во всех копиях. Это программное обеспечение предоставляется „как есть“ без явной или дополнительной гарантии и без каких-либо претензий в отношении его пригодности для каких-либо целей.&lt;/p&gt;&lt;h2&gt;Лицензии – jbig2enc&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;jbig2enc(0.27)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;jbig2enc(0.27)&lt;/h2&gt;&lt;p&gt;Авторские права (C) 2006 Google Inc.&lt;/p&gt;&lt;p&gt;Лицензия под лицензией Apache&lt;/p&gt;&lt;h2&gt;Лицензии – Leptonlib&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Leptonlib(1.63)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Leptonlib(1.63)&lt;/h2&gt;&lt;p&gt;Авторское право (C) 2001 Leptonica.&lt;/p&gt;&lt;p&gt;Лицензия под лицензией Apache-ish&lt;/p&gt;&lt;h2&gt;Лицензии – Fontforge&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Fontforge(20120731-b)&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Fontforge(20120731-b)&lt;/h2&gt;&lt;p&gt;пересмотренная лицензия BSD&lt;/p&gt;&lt;p&gt;http://www.fontforge.org/&lt;/p&gt;&lt;h2&gt;Лицензии – Sqlite&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Sqlite3&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Sqlite3&lt;/h2&gt;&lt;p&gt;http://www.sqlite.org/copyright.html&lt;/p&gt;&lt;br&gt;&lt;p&gt;## SQLite (https://www.sqlite.org/)&lt;/p&gt;&lt;p&gt;Весь исходный код в SQLite был выделен авторами в общественное достояние. Все авторы кода и представители компаний, в которых они работают, подписали письменные заявления, посвящающие их вклад в общественное достояние, и оригиналы этих подписанных письменных заявлений хранятся в безопасном месте в главных офисах Hwaci. Любой может свободно копировать, изменять, публиковать, использовать, компилировать, продавать или распространять исходный код SQLite в форме исходного кода или в виде скомпилированного двоичного файла для любых целей, коммерческих или некоммерческих, и любыми средствами.&lt;/p&gt;&lt;h2&gt;Лицензии – Cropper&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;Cropper&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Cropper&lt;/h2&gt;&lt;p&gt;https://github.com/edmodo/cropper&lt;/p&gt;&lt;p&gt;Лицензировано по лицензии Apache версии 2.0 („Лицензия“); вы не можете использовать этот файл, кроме как в соответствии с Лицензией. Вы можете получить копию Лицензии по адресу &lt;/p&gt;&lt;p&gt;http://www.apache.org/licenses/LICENSE-2.0&lt;/p&gt;&lt;p&gt; Если это не требуется применимым законодательством или не согласовано в письменной форме, программное обеспечение, распространяемое по Лицензии, распространяется на УСЛОВИЯХ „КАК ЕСТЬ“, БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ ИЛИ УСЛОВИЙ, явных или подразумеваемых. Смотрите Лицензию для конкретного языка, регулирующего разрешения и ограничения в соответствии с Лицензией.&lt;/p&gt;&lt;h2&gt;Лицензии – CURL&lt;/h2&gt;&lt;p&gt;Это программное обеспечение было создано с использованием следующих инструментов в соответствии с лицензиями ниже:&lt;/span&gt;&lt;/p&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;CURL&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;CURL&lt;/h2&gt;&lt;p&gt;УВЕДОМЛЕНИЕ ОБ АВТОРСКИХ ПРАВАХ И РАЗРЕШЕНИЯХ &lt;/p&gt;&lt;p&gt;Авторские права (c) 1996-2018, Daniel Stenberg, daniel@haxx.se и многие участники, см. файл БЛАГОДАРНОСТИ.&lt;/p&gt;&lt;p&gt;Все права защищены.&lt;/p&gt;&lt;p&gt;Настоящим предоставляется разрешение на использование, копирование, изменение и распространение этого программного обеспечения в любых целях с или без оплаты при условии, что вышеуказанное уведомление об авторских правах и это уведомление о разрешении присутствуют во всех копиях.&lt;/p&gt;&lt;p&gt;ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ „КАК ЕСТЬ“, БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ ГАРАНТИЯМИ ТОВАРНОЙ ПРИГОДНОСТИ, ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЁННОЙ ЦЕЛИ И НЕНАРУШЕНИЯ ПРАВ ТРЕТЬИХ ЛИЦ. НИ В КОЕМ СЛУЧАЕ АВТОРЫ ИЛИ ПРАВООБЛАДАТЕЛИ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО ПРЕТЕНЗИИ, УБЫТКИ ИЛИ ИНУЮ ОТВЕТСТВЕННОСТЬ, БУДЬ ТО В РЕЗУЛЬТАТЕ ДЕЙСТВИЯ ДОГОВОРА, ДЕЛИКТА ИЛИ ИНЫМ ОБРАЗОМ, ВЫТЕКАЮЩИЕ ИЗ, ИЗ ИЛИ В СВЯЗИ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ ИЛИ ИСПОЛЬЗОВАНИЕМ ИЛИ ДРУГИМИ СДЕЛКАМИ С ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ.&lt;/p&gt;&lt;p&gt;За исключением случаев, указанных в настоящем уведомлении, имя правообладателя не должно использоваться в рекламе или иным образом для продвижения продажи, использования или других сделок с этим Программным обеспечением без предварительного письменного разрешения правообладателя.&lt;/p&gt;&lt;br&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;&lt;span&gt;&lt;br&gt;&lt;/span&gt;&lt;/p&gt;&lt;h1&gt;&lt;span&gt;What&amp;apos;s in this section&lt;/span&gt;&lt;/h1&gt;&lt;ul class=&quot;swlist&quot;&gt;&lt;li&gt;&lt;span&gt;About&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Warranty Information&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Attributions&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Regulatory Information&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h1&gt;&lt;span&gt;About&lt;/span&gt;&lt;/h1&gt;</source>
@@ -7669,11 +7677,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Repairing your Kobo account refreshes all of your books and collections. You should only repair your account if something is missing or not working properly. If you have a lot of books, this may take a while.</source>
-        <translation>Восстановление учетной записи Kobo обновляет все ваши книги и коллекции. Восстанавливать учётную запись следует, только если что-то отсутствует или не работает должным образом. Если у вас много книг, это может занять некоторое время.</translation>
+        <translation>Восстановление учётной записи Kobo обновляет все ваши книги и коллекции. Восстанавливать учётную запись следует, только если что-то отсутствует или не работает должным образом. Если у вас много книг, это может занять некоторое время.</translation>
     </message>
     <message>
         <source>Repairing your account refreshes all of your books and collections. You should only repair your account if something is missing or not working properly. If you have a lot of books, this may take a while.</source>
-        <translation>При восстановлении вашей учетной записи будут обновлены все ваши книги и коллекции. Вам следует восстанавливать свою учетную запись только в том случае, если чего-то не хватает или она не работает должным образом. Если у вас очень много книг, это может занять некоторое время.</translation>
+        <translation>При восстановлении вашей учётной записи будут обновлены все ваши книги и коллекции. Вам следует восстанавливать свою учётную запись только в том случае, если чего-то не хватает или она не работает должным образом. Если у вас очень много книг, это может занять некоторое время.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -7798,7 +7806,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Expand your vocabulary by saving words you&apos;ve looked up in the dictionary. You&apos;ll find words you&apos;ve added in More &gt; Activity.</source>
-        <translation>Расширьте свой словарный запас, сохранив слова, которые вы искали в словаре. Вы найдете слова, которые вы добавили, в Еще &gt; Активность.</translation>
+        <translation>Расширьте словарный запас, сохраняя слова, которые вы искали в словаре. Найдёте их в «Ещё» → «Активность».</translation>
     </message>
     <message>
         <source>Find words in a 4x4 grid.</source>
@@ -7911,7 +7919,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Green</source>
-        <translation>Зеленый</translation>
+        <translation>Зелёный</translation>
     </message>
     <message>
         <source>Red</source>
@@ -8093,7 +8101,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Your email has been updated.</source>
-        <translation>Ваш адрес электронной почты был обновлен.</translation>
+        <translation>Ваш адрес электронной почты был обновлён.</translation>
     </message>
 </context>
 <context>
@@ -8147,11 +8155,11 @@ Please check your connection and try again.</source>
     <name>N3SettingsPinCodeInputController</name>
     <message>
         <source>Please enter a 4-digit PIN&lt;br/&gt;you&apos;ll easily remember.</source>
-        <translation>Введите 4-значный ПИН-код,&lt;br/&gt;который легко запомнить.</translation>
+        <translation>Введите 4-значный ПИН-код,&lt;br/&gt;который лёгко запомнить.</translation>
     </message>
     <message>
         <source>Please enter a new 4-digit PIN&lt;br/&gt;you&apos;ll easily remember.</source>
-        <translation>Введите новый 4-значный ПИН-код,&lt;br/&gt;который легко запомнить.</translation>
+        <translation>Введите новый 4-значный ПИН-код,&lt;br/&gt;который лёгко запомнить.</translation>
     </message>
 </context>
 <context>
@@ -8328,11 +8336,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Choose where you prefer to tap your screen in order to page forward, page back, and bring up the Reading Menu.</source>
-        <translation>Выберите зоны экрана, к которым будете прикасаться, чтобы перейти к следующей странице, вернуться к предыдущей или открыть меню чтения.</translation>
+        <translation>Выберите одну из четырёх схем зон касания для перехода к следующей/предыдущей странице и открытия меню чтения.</translation>
     </message>
     <message>
         <source>Dark Mode:</source>
-        <translation>Темный режим:</translation>
+        <translation>Тёмный режим:</translation>
     </message>
     <message>
         <source>Disabling this feature may allow droplets on your screen to cause unexpected actions while reading.</source>
@@ -8368,7 +8376,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>PAGE APPEARANCE</source>
-        <translation>ВИД СТРАНИЦЫ</translation>
+        <translation>ОФОРМЛЕНИЕ СТРАНИЦЫ</translation>
     </message>
     <message>
         <source>Page forward and back by:</source>
@@ -8392,7 +8400,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Pinch to adjust font size:</source>
-        <translation>Менять размер шрифта двумя пальцами:</translation>
+        <translation>Изменение размера шрифта жестом „щипок“:</translation>
     </message>
     <message>
         <source>Portrait</source>
@@ -8412,7 +8420,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Refresh the screen every:</source>
-        <translation>Частота обновления экрана:</translation>
+        <translation>Обновлять экран каждые:</translation>
     </message>
     <message>
         <source>Show Adobe EPUB page numbers:</source>
@@ -8466,7 +8474,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Automatic sync:</source>
-        <translation>Автосинхронизация:</translation>
+        <translation>Автоматическая синхронизация:</translation>
     </message>
     <message>
         <source>Automatically backup your notes to %1 during sync so you don&apos;t lose them if your device gets lost.</source>
@@ -8514,11 +8522,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>When daily Automatic Sync is on, your books, articles, and software will remain up to date, and you’ll avoid running into Kobo Plus offline reading limits.</source>
-        <translation>Когда включена ежедневная автоматическая синхронизация, ваши книги, статьи и ПО остаются актуальными, а вы не упрётесь в ограничения Kobo Plus на чтение офлайн.</translation>
+        <translation>При включённой ежедневной автосинхронизации ваши книги, статьи и ПО всегда остаются актуальными, и вы не столкнётесь с ограничениями Kobo Plus при чтении офлайн.</translation>
     </message>
     <message>
         <source>When daily Automatic Sync is on, your books, articles, and software will remain up to date.</source>
-        <translation>Когда включена ежедневная автоматическая синхронизация, ваши книги, статьи и ПО остаются актуальными.</translation>
+        <translation>При включённой ежедневной автосинхронизации ваши книги, статьи и ПО всегда остаются актуальными.</translation>
     </message>
 </context>
 <context>
@@ -8594,7 +8602,7 @@ Please check your connection and try again.</source>
     <name>N3SettingsWirelessController</name>
     <message>
         <source>Disabling Wi Fi will cancel the sync currently in progress. Are you sure you want to turn Wi-Fi off?</source>
-        <translation>Отключение Wi-Fi прервет текущую синхронизацию. Вы уверены, что хотите отключить Wi-Fi?</translation>
+        <translation>Отключение Wi-Fi прервёт текущую синхронизацию. Вы уверены, что хотите отключить Wi-Fi?</translation>
     </message>
     <message>
         <source>No</source>
@@ -8614,7 +8622,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Wi Fi is disabled. Would you like to enable it and connect to the internet?</source>
-        <translation>Wi-Fi отключен. Вы хотите включить его и соединиться с интернетом?</translation>
+        <translation>Wi-Fi отключён. Вы хотите включить его и соединиться с интернетом?</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -8629,7 +8637,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Disabling Wi Fi prevents your eReader from connecting to the Internet automatically.</source>
-        <translation>Если отключить Wi-Fi, устройство не будет автоматически подключаться к интернету.</translation>
+        <translation>При выключенном Wi-Fi устройство не будет подключаться к интернету автоматически.</translation>
     </message>
     <message>
         <source>Edit</source>
@@ -8641,7 +8649,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Join a Wi Fi network:</source>
-        <translation>Подключение к сети Wi-Fi:</translation>
+        <translation>Сеть Wi-Fi</translation>
     </message>
     <message>
         <source>NETWORKS</source>
@@ -8661,7 +8669,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Whenever you connect to a network, it becomes a known network. These networks are automatically used to connect to the Internet when they are in range.</source>
-        <translation>Сеть, к которой вы подключались, становится известной. Известные сети используются для автоматического подключения к интернету, когда они в зоне доступа.</translation>
+        <translation>Устройство будет автоматически подключаться к сохранённым сетям, находящимся в зоне действия.</translation>
     </message>
     <message>
         <source>Wi Fi:</source>
@@ -8676,7 +8684,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Cannot complete Sync</source>
-        <translation>Не удается выполнить синхронизацию</translation>
+        <translation>Не удаётся выполнить синхронизацию</translation>
     </message>
     <message>
         <source>Later</source>
@@ -8974,11 +8982,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Your notebooks can now automatically sync and backup to your Kobo account.</source>
-        <translation>Теперь ваши блокноты могут быть автоматически синхронизированы и сохранены в вашей учетной записи Kobo.</translation>
+        <translation>Теперь ваши блокноты могут быть автоматически синхронизированы и сохранены в вашей учётной записи Kobo.</translation>
     </message>
     <message>
         <source>Your notebooks can now automatically sync and backup to your account.</source>
-        <translation>Теперь ваши блокноты могут быть автоматически синхронизированы и сохранены в вашей учетной записи.</translation>
+        <translation>Теперь ваши блокноты могут быть автоматически синхронизированы и сохранены в вашей учётной записи.</translation>
     </message>
 </context>
 <context>
@@ -9001,7 +9009,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Open anyway</source>
-        <translation>Все равно открыть</translation>
+        <translation>Всё равно открыть</translation>
     </message>
     <message>
         <source>This notebook was also edited on another device. Choose which version you want to keep across devices.</source>
@@ -9046,7 +9054,7 @@ Please check your connection and try again.</source>
     <name>NotebookEditPage</name>
     <message>
         <source>Effortless editing</source>
-        <translation>Легкое редактирование</translation>
+        <translation>Лёгкое редактирование</translation>
     </message>
 </context>
 <context>
@@ -9106,7 +9114,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
 </context>
 <context>
@@ -9137,7 +9145,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Effortless editing</source>
-        <translation>Легкое редактирование</translation>
+        <translation>Лёгкое редактирование</translation>
     </message>
     <message>
         <source>Enlarge text with a double tap so that it’s easy to edit with the %1 Stylus.</source>
@@ -9351,7 +9359,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Browse lists of popular titles chosen by your public library. You&apos;ll find them in the Top Picks section.</source>
-        <translation>Просмотрите списки популярных книг, выбранных вашей публичной библиотекой. Вы найдете их в разделе Лучшие предложения.</translation>
+        <translation>Просмотрите списки популярных книг, выбранных вашей публичной библиотекой. Вы найдёте их в разделе Лучшие предложения.</translation>
     </message>
     <message>
         <source>Browse now</source>
@@ -9363,7 +9371,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Don&apos;t worry, we&apos;ve saved your reading progress and any notes or bookmarks you&apos;ve made. You can continue reading where you left off by requesting to borrow it again, or buying your own copy.</source>
-        <translation>Не волнуйтесь, мы сохранили ваш прогресс чтения, а также все сделанные вами заметки или закладки. Вы можете продолжить чтение с того места, на котором остановились, попросив взять его еще раз или купив собственный экземпляр.</translation>
+        <translation>Не волнуйтесь, мы сохранили ваш прогресс чтения, а также все сделанные вами заметки или закладки. Вы можете продолжить чтение с того места, на котором остановились, попросив взять его ещё раз или купив собственный экземпляр.</translation>
     </message>
     <message>
         <source>Don’t worry, we’ve saved your reading progress and any notes or bookmarks you’ve made. You can continue reading where you left off if you borrow it again or buy your own copy.</source>
@@ -9443,7 +9451,7 @@ Please check your connection and try again.</source>
     <name>OverDriveFaqView</name>
     <message>
         <source>&lt;html&gt;&lt;head&gt; &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;/&gt;&lt;/head&gt;&lt;body class=&quot;%2 %3&quot;&gt;&lt;div class=&quot;center %2&quot;&gt;&lt;img class=&quot;overDriveFaqImage %2&quot; src=&quot;%1&quot;/&gt;&lt;/div&gt;&lt;div&gt; &lt;h1 class=&quot;header %2&quot;&gt;Access your public library&amp;rsquo;s digital catalogue directly from your %4 &amp;mdash; any time.&lt;/h1&gt; &lt;p style=&quot;display:none&quot;&gt;&lt;/p&gt; &lt;p class=&quot;%2&quot;&gt;All you need is a Wi Fi connection and a library card.&lt;/p&gt;&lt;/div&gt;&lt;hr class=&quot;%2&quot;/&gt; &lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;What&amp;rsquo;s OverDrive and how does it work?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;OverDrive is a free service offered by public libraries that lets you borrow eBooks from their digital collections. Sign in with a valid library card on your %4. When you search or browse the Kobo catalogue, you&amp;rsquo;ll see the added options to borrow or place a hold on items that are also available from your public library.&lt;/p&gt; &lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;How do I borrow an eBook?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Search Kobo and filter your results to show books available with OverDrive. You&amp;rsquo;ll find the options to borrow or place a hold on your book&amp;rsquo;s item details page.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;What does &amp;ldquo;place a hold&amp;rdquo; mean?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Just like with print books, libraries purchase limited numbers of digital copies from book publishers, so only one person can check out an eBook at a time. By placing a hold on an item that is currently checked out, you are joining the waitlist to borrow it when it becomes available.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;How do I borrow an available hold?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;When a hold is available for you to borrow, you&apos;ll get a notification via email or alert on your device. You&apos;ll have three days to borrow the item before your hold lapses.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;How long can I borrow an eBook for?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Lending periods vary by library and may differ for individual items. For specific information on your library&amp;rsquo;s lending policies, please visit their website.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;How do I return an eBook I borrowed?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;No need to worry about late fees! Items you&amp;rsquo;ve borrowed are automatically returned at the end of their lending period. We&amp;rsquo;ll save any bookmarks or annotations you&amp;rsquo;ve made, so if you&amp;rsquo;d like to continue reading an expired item, you can purchase a copy or borrow it again to pick up where you left off.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;Can I renew eBooks?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Once an item is expired you can borrow it again. You may have to wait to borrow the item again if other readers have placed a hold on it.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;Can I use OverDrive on other devices?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;You can borrow and read library books from a variety of other devices by downloading the Libby app.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;What if I&amp;rsquo;ve forgotten my card number or PIN?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;If you can&amp;rsquo;t remember your card number or PIN, or you&amp;rsquo;re having trouble signing in, please contact your library directly for support.&lt;/p&gt;&lt;/div&gt;&lt;hr class=&quot;%5 %2&quot;/&gt; &lt;div class=&quot;center %5 %2&quot;&gt; &lt;object class=&quot;aboutWidget&quot; type=&quot;application/overdrivefaqwidget&quot;&gt; &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt; &lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/&gt;&lt;/head&gt;&lt;body class="%2 %3"&gt;&lt;div class="center %2"&gt;&lt;img class="overDriveFaqImage %2" src="%1"/&gt;&lt;/div&gt;&lt;div&gt; &lt;h1 class="header %2"&gt;Получите доступ к цифровому каталогу вашей публичной библиотеки непосредственно с вашего %4 – в любое время.&lt;/h1&gt; &lt;p style="display:none"&gt;&lt;/p&gt; &lt;p class="%2"&gt;Вам понадобятся только подключение к Wi-Fi и читательский билет.&lt;/p&gt;&lt;/div&gt;&lt;hr class="%2"/&gt; &lt;div&gt; &lt;h2 class="header %2"&gt;Что такое OverDrive и как он работает?&lt;/h2&gt; &lt;p class="%2"&gt;OverDrive — бесплатный сервис публичных библиотек, с помощью которого можно брать электронные книги из их цифровых коллекций. Войдите на %4, используя читательский билет. При поиске в каталоге Kobo можно будет взять книгу или забронировать её в своей библиотеке.&lt;/p&gt; &lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как взять электронную книгу?&lt;/h2&gt; &lt;p class="%2"&gt;Найдите в Kobo книги, доступные через OverDrive. На странице книги можно взять её или забронировать.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Что значит «забронировать книгу»?&lt;/h2&gt; &lt;p class="%2"&gt;Как и печатные книги, цифровые издания приобретаются библиотеками в ограниченном количестве, поэтому одновременно книгу может взять только один читатель. Забронировав уже выданную книгу, вы встанете в очередь и сможете взять её, когда она освободится.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как получить забронированную книгу, когда она станет доступна?&lt;/h2&gt; &lt;p class="%2"&gt;Когда забронированную книгу можно будет взять, вы получите уведомление по электронной почте или на устройство. На то, чтобы взять книгу, будет три дня, после чего бронирование отменится.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;На какой срок можно взять электронную книгу?&lt;/h2&gt; &lt;p class="%2"&gt;Сроки предоставления зависят от библиотеки и могут отличаться для отдельных материалов. Для получения более подробной информации о правилах получения в вашей библиотеке, пожалуйста, посетите их веб-сайт.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как мне вернуть электронную книгу, которую я получил?&lt;/h2&gt; &lt;p class="%2"&gt;Не нужно беспокоиться о просроченных платежах! Материалы, которые вы получили, автоматически возвращаются по истечении срока доступа. Мы сохраним все сделанные вами закладки или примечания, поэтому, если вы захотите продолжить чтение статьи с истекшим сроком доступа, вы можете приобрести копию или взять ее еще раз, чтобы продолжить с того места, на котором остановились.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Могу ли я продлить срок доступа электронных книг?&lt;/h2&gt; &lt;p class="%2"&gt;Как только срок доступа материала истечет, вы сможете взять его снова. Если книгу уже забронировали другие читатели, возможно, придётся подождать.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Могу ли я использовать OverDrive на других устройствах?&lt;/h2&gt; &lt;p class="%2"&gt;Вы можете брать библиотечные книги и читать их с различных других устройств, загрузив приложение Libby.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Что, если я забыл номер своего билета или PIN-код?&lt;/h2&gt; &lt;p class="%2"&gt;Если вы не можете вспомнить номер своего билета или PIN-код, или у вас возникли проблемы со входом в систему, пожалуйста, обратитесь за поддержкой непосредственно в свою библиотеку.&lt;/p&gt;&lt;/div&gt;&lt;hr class="%5 %2"/&gt; &lt;div class="center %5 %2"&gt; &lt;object class="aboutWidget" type="application/overdrivefaqwidget"&gt; &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head&gt; &lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/&gt;&lt;/head&gt;&lt;body class="%2 %3"&gt;&lt;div class="center %2"&gt;&lt;img class="overDriveFaqImage %2" src="%1"/&gt;&lt;/div&gt;&lt;div&gt; &lt;h1 class="header %2"&gt;Получите доступ к цифровому каталогу вашей публичной библиотеки непосредственно с вашего %4 – в любое время.&lt;/h1&gt; &lt;p style="display:none"&gt;&lt;/p&gt; &lt;p class="%2"&gt;Вам понадобятся только подключение к Wi-Fi и читательский билет.&lt;/p&gt;&lt;/div&gt;&lt;hr class="%2"/&gt; &lt;div&gt; &lt;h2 class="header %2"&gt;Что такое OverDrive и как он работает?&lt;/h2&gt; &lt;p class="%2"&gt;OverDrive — бесплатный сервис публичных библиотек, с помощью которого можно брать электронные книги из их цифровых коллекций. Войдите на %4, используя читательский билет. При поиске в каталоге Kobo можно будет взять книгу или забронировать её в своей библиотеке.&lt;/p&gt; &lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как взять электронную книгу?&lt;/h2&gt; &lt;p class="%2"&gt;Найдите в Kobo книги, доступные через OverDrive. На странице книги можно взять её или забронировать.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Что значит «забронировать книгу»?&lt;/h2&gt; &lt;p class="%2"&gt;Как и печатные книги, цифровые издания приобретаются библиотеками в ограниченном количестве, поэтому одновременно книгу может взять только один читатель. Забронировав уже выданную книгу, вы встанете в очередь и сможете взять её, когда она освободится.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как получить забронированную книгу, когда она станет доступна?&lt;/h2&gt; &lt;p class="%2"&gt;Когда забронированную книгу можно будет взять, вы получите уведомление по электронной почте или на устройство. На то, чтобы взять книгу, будет три дня, после чего бронирование отменится.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;На какой срок можно взять электронную книгу?&lt;/h2&gt; &lt;p class="%2"&gt;Сроки предоставления зависят от библиотеки и могут отличаться для отдельных материалов. Для получения более подробной информации о правилах получения в вашей библиотеке, пожалуйста, посетите их веб-сайт.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как мне вернуть электронную книгу, которую я получил?&lt;/h2&gt; &lt;p class="%2"&gt;Не нужно беспокоиться о просроченных платежах! Материалы, которые вы получили, автоматически возвращаются по истечении срока доступа. Мы сохраним все сделанные вами закладки или примечания, поэтому, если вы захотите продолжить чтение статьи с истекшим сроком доступа, вы можете приобрести копию или взять её ещё раз, чтобы продолжить с того места, на котором остановились.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Могу ли я продлить срок доступа электронных книг?&lt;/h2&gt; &lt;p class="%2"&gt;Как только срок доступа материала истечет, вы сможете взять его снова. Если книгу уже забронировали другие читатели, возможно, придётся подождать.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Могу ли я использовать OverDrive на других устройствах?&lt;/h2&gt; &lt;p class="%2"&gt;Вы можете брать библиотечные книги и читать их с различных других устройств, загрузив приложение Libby.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Что, если я забыл номер своего билета или PIN-код?&lt;/h2&gt; &lt;p class="%2"&gt;Если вы не можете вспомнить номер своего билета или PIN-код, или у вас возникли проблемы со входом в систему, пожалуйста, обратитесь за поддержкой непосредственно в свою библиотеку.&lt;/p&gt;&lt;/div&gt;&lt;hr class="%5 %2"/&gt; &lt;div class="center %5 %2"&gt; &lt;object class="aboutWidget" type="application/overdrivefaqwidget"&gt; &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -9468,7 +9476,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
     <message>
         <source>You don&apos;t have any holds.</source>
@@ -9565,7 +9573,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Estimated wait</source>
-        <translation>Расчетное ожидание</translation>
+        <translation>Расчётное ожидание</translation>
     </message>
     <message>
         <source>Title</source>
@@ -9763,7 +9771,7 @@ Please check your connection and try again.</source>
     <name>ParentalControlPinCodeController</name>
     <message>
         <source>&lt;center&gt;&lt;b&gt;Parental Controls are now turned off.&lt;/b&gt;&lt;/center&gt;</source>
-        <translation>&lt;center&gt;&lt;b&gt;Родительский контроль теперь отключен.&lt;/b&gt;&lt;/center&gt;</translation>
+        <translation>&lt;center&gt;&lt;b&gt;Родительский контроль теперь отключён.&lt;/b&gt;&lt;/center&gt;</translation>
     </message>
     <message>
         <source>Don&apos;t forget to keep your PIN safe. Please note, parental controls won&apos;t prevent your eReader from syncing.</source>
@@ -9786,7 +9794,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Thank you. Please re-enter your Parental Controls PIN to confirm.</source>
-        <translation>Большое спасибо. Введите ПИН-код родительского контроля еще раз для подтверждения.</translation>
+        <translation>Большое спасибо. Введите ПИН-код родительского контроля ещё раз для подтверждения.</translation>
     </message>
 </context>
 <context>
@@ -9960,7 +9968,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Books and dictionaries synced to this Micro SD card will not be available until you reinsert the card.</source>
-        <translation>Книги и словари, синхронизированные с этой картой памяти, не будут доступны до тех пор, пока снова не вставите ее.</translation>
+        <translation>Книги и словари, синхронизированные с этой картой памяти, не будут доступны до тех пор, пока снова не вставите её.</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -9992,7 +10000,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>We couldn&apos;t recognize your Micro SD card. Please format it to FAT32 and try again.</source>
-        <translation>Карта памяти не распознана. Отформатируйте ее в FAT32 и попробуйте снова.</translation>
+        <translation>Карта памяти не распознана. Отформатируйте её в FAT32 и попробуйте снова.</translation>
     </message>
     <message>
         <source>Would you like to connect your eReader to your computer to manage files?</source>
@@ -10181,7 +10189,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Mark as finished</source>
-        <translation>Отметить как прочитанную</translation>
+        <translation>В прочитанные</translation>
     </message>
     <message>
         <source>My Articles</source>
@@ -10197,11 +10205,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>No, Still Listening</source>
-        <translation>Нет, все еще слушаю</translation>
+        <translation>Нет, всё ещё слушаю</translation>
     </message>
     <message>
         <source>No, Still Reading</source>
-        <translation>Нет, все еще читаю</translation>
+        <translation>Нет, всё ещё читаю</translation>
     </message>
     <message>
         <source>OK</source>
@@ -10245,7 +10253,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Saved devices</source>
-        <translation>Сохраненные устройства</translation>
+        <translation>Сохранённые устройства</translation>
     </message>
     <message>
         <source>Shop</source>
@@ -10325,11 +10333,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Would you like to mark this audiobook as finished? When you re-open the audiobook, you’ll start over at the beginning.</source>
-        <translation>Хотите отметить эту аудиокнигу как законченную? Когда вы снова ее откроете, вы опять начнете с самого начала.</translation>
+        <translation>Хотите отметить эту аудиокнигу как законченную? Когда вы снова её откроете, вы опять начнете с самого начала.</translation>
     </message>
     <message>
         <source>Would you like to mark this book as finished? When you re-open the book, you&apos;ll start over at the beginning.</source>
-        <translation>Вы хотите отметить эту книгу как законченную? Когда вы снова ее откроете, вы начнете все сначала.</translation>
+        <translation>Вы хотите отметить эту книгу как законченную? Когда вы снова её откроете, вы начнете всё сначала.</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -10385,7 +10393,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>We&apos;re all done</source>
-        <translation>Все готово</translation>
+        <translation>Всё готово</translation>
     </message>
 </context>
 <context>
@@ -10426,7 +10434,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Exposure to blue light during the day is actually a good thing! It helps to keep you awake, alert, and focused. With the auto setting on, we’ll make sure you get lots of blue light while the sun is up.</source>
-        <translation>Воздействие синего света в течение дня на самом деле хорошо! Это помогает вам оставаться бодрым, бдительным и сосредоточенным. При включенной автоматической настройке мы позаботимся о том, чтобы вы получали много синего света, пока светит солнце.</translation>
+        <translation>Воздействие синего света в течение дня на самом деле хорошо! Это помогает вам оставаться бодрым, бдительным и сосредоточенным. При включённой автоматической настройке мы позаботимся о том, чтобы вы получали много синего света, пока светит солнце.</translation>
     </message>
     <message>
         <source>How does auto brightness work?</source>
@@ -10446,7 +10454,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Reducing your exposure to blue light at night can help you relax and sleep better, but during the day, blue light is actually a good thing! It helps to keep you awake, alert, and focused. With the Auto switch turned on, we’ll make sure you get the perfect amount of blue light no matter the time of day.</source>
-        <translation>Уменьшение воздействия синего света ночью может помочь вам расслабиться и лучше спать, но днем синий свет – это действительно хорошо! Это помогает оставаться бодрым, внимательным и сосредоточенным. Когда переключатель «Авто» включён, мы позаботимся о том, чтобы вы получали идеальное количество синего света независимо от времени суток.</translation>
+        <translation>Уменьшение воздействия синего света ночью может помочь вам расслабиться и лучше спать, но днём синий свет – это действительно хорошо! Это помогает оставаться бодрым, внимательным и сосредоточенным. Когда переключатель «Авто» включён, мы позаботимся о том, чтобы вы получали идеальное количество синего света независимо от времени суток.</translation>
     </message>
     <message>
         <source>Sunlight</source>
@@ -10458,7 +10466,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>The auto brightness setting uses an ambient light sensor to determine how bright your screen should be. You can customize the automatic setting by adjusting the brightness with the auto setting on. We’ll then maintain your preferred level as your surrounding light changes.</source>
-        <translation>Настройка автоматической яркости использует датчик внешней освещенности, чтобы определить, насколько ярким должен быть ваш экран. Вы можете настроить автоматическую настройку, отрегулировав яркость при включенной автоматической настройке. Затем мы будем поддерживать желаемый уровень при изменении окружающего освещения.</translation>
+        <translation>Настройка автоматической яркости использует датчик внешней освещённости, чтобы определить, насколько ярким должен быть ваш экран. Вы можете настроить автоматическую настройку, отрегулировав яркость при включённой автоматической настройке. Затем мы будем поддерживать желаемый уровень при изменении окружающего освещения.</translation>
     </message>
     <message>
         <source>The best way to understand the difference is to start reading and see it how it feels.</source>
@@ -10466,11 +10474,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>The natural light setting controls the colour of the light. It ranges from an orange candlelight for night-time reading to a very white sunlight for daytime reading. As the slider moves towards the candlelight setting, the light contains less blue light. Reducing your exposure to blue light at night can help you relax and sleep better. With the auto setting on, we’ll gradually adjust the light colour based on the time of day. You may not even notice it changing.</source>
-        <translation>Настройка естественного освещения контролирует цвет подсветки. Она варьируется от оранжевого света свечи для чтения в ночное время до очень белого солнечного света для чтения днем. По мере того, как ползунок перемещается к настройке света свечей, подсветка содержит меньше синего света. Уменьшение воздействия синего света ночью может помочь вам расслабиться и лучше спать. При включенной автоматической настройке мы будем постепенно регулировать цвет подсветки в зависимости от времени суток. Вы можете даже не заметить его изменения.</translation>
+        <translation>Настройка естественного освещения контролирует цвет подсветки. Она варьируется от оранжевого света свечи для чтения в ночное время до очень белого солнечного света для чтения днём. По мере того, как ползунок перемещается к настройке света свечей, подсветка содержит меньше синего света. Уменьшение воздействия синего света ночью может помочь вам расслабиться и лучше спать. При включённой автоматической настройке мы будем постепенно регулировать цвет подсветки в зависимости от времени суток. Вы можете даже не заметить его изменения.</translation>
     </message>
     <message>
         <source>What about blue light during the day?</source>
-        <translation>А как насчет синего света днем?</translation>
+        <translation>А как насчёт синего света днём?</translation>
     </message>
     <message>
         <source>What does the Natural Light setting do?</source>
@@ -10535,7 +10543,7 @@ Please check your connection and try again.</source>
     <name>ReadABookAutoSyncPage</name>
     <message>
         <source>Auto syncing</source>
-        <translation>Автосинхронизация</translation>
+        <translation>Автоматическая синхронизация</translation>
     </message>
     <message>
         <source>You can continue reading on any %1 app or device. We&apos;ll automatically sync your progress over your Wi Fi network.</source>
@@ -10591,7 +10599,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Read now</source>
-        <translation>Читать сейчас</translation>
+        <translation>Читать</translation>
     </message>
     <message>
         <source>Read preview</source>
@@ -11008,11 +11016,11 @@ to read</source>
     </message>
     <message>
         <source>%1 has been turned on as a supplementary font for this book.</source>
-        <translation>%1 был включен в качестве дополнительного шрифта для этой книги.</translation>
+        <translation>%1 был включён в качестве дополнительного шрифта для этой книги.</translation>
     </message>
     <message>
         <source>%1 hours to go</source>
-        <translation>Осталось %1 ч</translation>
+        <translation>%1 ЧАСОВ ОСТАЛОСЬ</translation>
     </message>
     <message>
         <source>%1% READ</source>
@@ -11036,7 +11044,7 @@ to read</source>
     </message>
     <message>
         <source>%1&lt;br/&gt;&lt;br/&gt;This is a link to an external web page.  Do you want to open it in our experimental browser?</source>
-        <translation>%1&lt;br/&gt;&lt;br/&gt;Это ссылка на внешнюю веб-страницу. Вы хотите открыть ее в нашем экспериментальном браузере?</translation>
+        <translation>%1&lt;br/&gt;&lt;br/&gt;Это ссылка на внешнюю веб-страницу. Вы хотите открыть её в нашем экспериментальном браузере?</translation>
     </message>
     <message numerus="yes">
         <source>%n min(s) to go</source>
@@ -11422,7 +11430,7 @@ to read</source>
     <name>ReturningReaderDialog</name>
     <message>
         <source>Flip back and forth between pages without losing your place</source>
-        <translation>Перемещайтесь назад и вперед между страницами, не теряя своего места</translation>
+        <translation>Перемещайтесь назад и вперёд между страницами, не теряя своего места</translation>
     </message>
     <message>
         <source>Navigate and see where you are in the book using the progress bar.</source>
@@ -11503,7 +11511,7 @@ to read</source>
     </message>
     <message>
         <source>Your review has been deleted</source>
-        <translation>Ваш отзыв был удален</translation>
+        <translation>Ваш отзыв был удалён</translation>
     </message>
 </context>
 <context>
@@ -11533,15 +11541,15 @@ to read</source>
     </message>
     <message>
         <source>The black block is blocked. Slide the non-black blocks out of the black block&apos;s way to get the black block out of the box of blocks.</source>
-        <translation>Черный блок заблокирован. Сдвигайте другие блоки с пути черного, чтобы освободить черный блок из коробки.</translation>
+        <translation>Чёрный блок заблокирован. Сдвигайте другие блоки с пути чёрного, чтобы освободить чёрный блок из коробки.</translation>
     </message>
     <message>
         <source>Try again</source>
-        <translation>Еще раз</translation>
+        <translation>Ещё раз</translation>
     </message>
     <message>
         <source>Unblock the black block</source>
-        <translation>Разблокируйте черный блок</translation>
+        <translation>Разблокируйте чёрный блок</translation>
     </message>
     <message>
         <source>Unblocked in %1 moves. Not terrible. But when I play, I can do it in %2 moves.</source>
@@ -11564,7 +11572,7 @@ to read</source>
     </message>
     <message>
         <source>Easy</source>
-        <translation>Легко</translation>
+        <translation>Лёгко</translation>
     </message>
     <message>
         <source>I suppose you can give it a shot - just as long as you&apos;ll permit me to chuckle when you fail.</source>
@@ -12024,7 +12032,7 @@ to read</source>
     </message>
     <message>
         <source>Here&apos;s where you&apos;ll find all your Series. Looking for something to read?</source>
-        <translation>Здесь вы найдете все свои серии. Ищете, что почитать?</translation>
+        <translation>Здесь вы найдёте все свои серии. Ищете, что почитать?</translation>
     </message>
     <message>
         <source>Learn more</source>
@@ -12052,11 +12060,11 @@ to read</source>
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
     <message>
         <source>You have no series yet</source>
-        <translation>У вас еще нет серий</translation>
+        <translation>У вас ещё нет серий</translation>
     </message>
 </context>
 <context>
@@ -12290,9 +12298,9 @@ to read</source>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
         <translation>
-            <numerusform>%n час остался</numerusform>
-            <numerusform>%n часа осталось</numerusform>
-            <numerusform>%n часов осталось</numerusform>
+            <numerusform>%n ЧАС ОСТАЛСЯ</numerusform>
+            <numerusform>%n ЧАСА ОСТАЛОСЬ</numerusform>
+            <numerusform>%n ЧАСОВ ОСТАЛОСЬ</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -12351,7 +12359,7 @@ to read</source>
     </message>
     <message>
         <source>It looks like kobo.com or your Internet connection is currently unavailable.&lt;br&gt;&lt;br&gt;You can skip setup, but some features like Store and Sync support will not be available until you sign in. You can sign in later in More &gt; Settings &gt; Accounts.</source>
-        <translation>Похоже, что Kobo.com или ваше подключение к Интернету в настоящее время недоступны.&lt;br&gt;&lt;br&gt;Вы можете пропустить настройку, но некоторые функции, такие как магазин и синхронизация, будут недоступны, пока вы не войдете в систему. Вы можете войти позже, выбрав &apos;Еще&apos; &gt; &apos;Настройки&apos; &gt; &apos;Учетные записи&apos;.</translation>
+        <translation>Похоже, что Kobo.com или ваше подключение к Интернету в настоящее время недоступны.&lt;br&gt;&lt;br&gt;Вы можете пропустить настройку, но некоторые функции, такие как магазин и синхронизация, будут недоступны, пока вы не войдёте в систему. Вы можете войти позже, выбрав &apos;Ещё&apos; &gt; &apos;Настройки&apos; &gt; &apos;Учётные записи&apos;.</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -12592,23 +12600,23 @@ to read</source>
     </message>
     <message>
         <source>Date added</source>
-        <translation>Дата добавления</translation>
+        <translation>Дата</translation>
     </message>
     <message>
         <source>Expiration</source>
-        <translation>Срок действия</translation>
+        <translation>Срок</translation>
     </message>
     <message>
         <source>File size</source>
-        <translation>Размер файла</translation>
+        <translation>Размер</translation>
     </message>
     <message>
         <source>File type</source>
-        <translation>Тип файла</translation>
+        <translation>Тип</translation>
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Открытые</translation>
     </message>
     <message>
         <source>Series</source>
@@ -12635,7 +12643,7 @@ to read</source>
     </message>
     <message>
         <source>The host %1:%2 uses an invalid security certificate. We cannot guarantee that your connection is secure. This may be caused by a server misconfiguration or something more serious like another site trying to impersonate %1.</source>
-        <translation>Хост %1:%2 использует недействительный сертификат безопасности. Нет гарантии, что соединение является безопасным. Возможно это ошибка сервера или что-то посерьезнее, например, другой сайт пытается выдать себя за %1.</translation>
+        <translation>Хост %1:%2 использует недействительный сертификат безопасности. Нет гарантии, что соединение является безопасным. Возможно это ошибка сервера или что-то посерьёзнее, например, другой сайт пытается выдать себя за %1.</translation>
     </message>
 </context>
 <context>
@@ -12841,7 +12849,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
     <message>
         <source>Title: A to Z</source>
@@ -13217,7 +13225,7 @@ to track progress!</source>
     <name>SudokuGameDialog</name>
     <message>
         <source>Easy</source>
-        <translation>Легко</translation>
+        <translation>Лёгко</translation>
     </message>
     <message>
         <source>Frankly, I don&apos;t think you have what it takes. But go ahead and try. I suggest starting with a simple one.</source>
@@ -13419,7 +13427,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Unable to connect to Kobo services.&lt;br&gt;&lt;br&gt;Sync may not currently be available in your region</source>
-        <translation>Не удается подключиться к службам Kobo.&lt;br&gt;&lt;br&gt;В настоящее время синхронизация может быть недоступна в вашем регионе</translation>
+        <translation>Не удаётся подключиться к службам Kobo.&lt;br&gt;&lt;br&gt;В настоящее время синхронизация может быть недоступна в вашем регионе</translation>
     </message>
 </context>
 <context>
@@ -13498,7 +13506,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Repairing account...</source>
-        <translation>Восстановление учетной записи…</translation>
+        <translation>Восстановление учётной записи…</translation>
     </message>
     <message>
         <source>Starting sync...</source>
@@ -13573,7 +13581,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Syncing saves your bookmarks, gets you new recommendations, and keeps your eReader up to date.</source>
-        <translation>Синхронизация сохраняет ваши закладки, дает вам новые рекомендации и обновляет ридер.</translation>
+        <translation>Синхронизация сохраняет ваши закладки, даёт вам новые рекомендации и обновляет ридер.</translation>
     </message>
 </context>
 <context>
@@ -13607,7 +13615,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Underline, circle, or highlight with the %1 Stylus. When an idea sparks, write it down in the margins.</source>
-        <translation>Подчеркивайте, обводите или выделяйте стилусом %1. Если вам в голову придет идея, напишите ее на полях.</translation>
+        <translation>Подчёркивайте, обводите или выделяйте стилусом %1. Если вам в голову придёт идея, напишите её на полях.</translation>
     </message>
 </context>
 <context>
@@ -13642,7 +13650,7 @@ to track progress!</source>
     </message>
     <message>
         <source>What&apos;s your favourite book of all time?</source>
-        <translation>Ваша любимая книга за все время?</translation>
+        <translation>Какая книга ваша любимая за всё время?</translation>
     </message>
     <message>
         <source>Which book would you like to read, but haven&apos;t?</source>
@@ -14084,7 +14092,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Unable to join &quot;%1&quot;. Please try again.</source>
-        <translation>Не удалось подключиться к &apos;%1&apos;. Пожалуйста, попробуйте еще раз.</translation>
+        <translation>Не удалось подключиться к &apos;%1&apos;. Пожалуйста, попробуйте ещё раз.</translation>
     </message>
 </context>
 <context>
@@ -14456,7 +14464,7 @@ Would you like to continue?</source>
     </message>
     <message>
         <source>Sort: %0</source>
-        <translation>Сортировка: %0</translation>
+        <translation>Сорт.: %0</translation>
     </message>
     <message numerus="yes">
         <source>There are %n books in your Wishlist that are included with your Kobo Plus subscription. Add them to your books to get full access.</source>
