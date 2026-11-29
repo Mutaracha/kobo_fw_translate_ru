@@ -1,11 +1,11 @@
 #!/bin/sh
-# Updates only CurrentLocale and ExtraLocales in the ApplicationPreferences section.
-# Runs on Kobo as root and is included in the KoboRoot.tgz installation package.
+# Updates CurrentLocale and ExtraLocales and removes fonts without Cyrillic support.
+# Runs automatically as root through udev when the KoboRoot.tgz patch is installed.
 set -eu
 
 CONFIG='/mnt/onboard/.kobo/Kobo/Kobo eReader.conf'
-BACKUP="${CONFIG}.bak"
 RULE='/etc/udev/rules.d/set_locale.rules'
+FONT_DIR='/usr/local/Qt-5.2.1-arm/lib/fonts'
 
 log() {
     if command -v logger >/dev/null 2>&1; then
@@ -38,7 +38,7 @@ trap cleanup EXIT HUP INT TERM
 if ! awk '
 function flush_missing() {
     if (in_target) {
-        if (!have_current) print "CurrentLocale=ru_RU"
+        if (!have_current) print "CurrentLocale=ru"
         if (!have_extra) print "ExtraLocales=ru_RU"
     }
 }
@@ -50,7 +50,7 @@ function flush_missing() {
     next
 }
 in_target && /^CurrentLocale=/ {
-    if (!have_current) print "CurrentLocale=ru_RU"
+    if (!have_current) print "CurrentLocale=ru"
     have_current = 1
     next
 }
@@ -69,18 +69,14 @@ END {
     exit 1
 fi
 
-# Create a backup once, preserving the original file's permissions and attributes.
-if [ ! -e "$BACKUP" ]; then
-    cp -p "$CONFIG" "$BACKUP" || {
-        log 'ОШИБКА: не удалось создать резервную копию; исходный файл не изменён'
-        exit 1
-    }
-fi
+# Replace the config atomically while preserving its permissions and attributes.
 if ! cp -p "$CONFIG" "$TMP" || ! cat "$TMP_OUT" > "$TMP" || ! mv -f "$TMP" "$CONFIG"; then
-    log 'ОШИБКА: не удалось заменить конфигурацию; резервная копия сохранена'
+    log 'ОШИБКА: не удалось заменить конфигурацию; исходный файл сохранён'
     exit 1
 fi
 
-log 'Локаль обновлена: CurrentLocale=ru_RU, ExtraLocales=ru_RU'
+# Remove the legacy KBJ font family, which does not provide Cyrillic glyphs.
+rm -f "$FONT_DIR"/KBJ*
+log 'Локаль обновлена: CurrentLocale=ru, ExtraLocales=ru_RU; шрифты KBJ удалены'
 # This is a one-shot operation: remove the udev rule and script after success.
 rm -f "$RULE" "$0"

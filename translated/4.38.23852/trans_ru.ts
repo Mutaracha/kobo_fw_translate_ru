@@ -495,7 +495,7 @@
     <name>AdvancedFontSettingsController</name>
     <message>
         <source>Advanced</source>
-        <translation>Дополнительно</translation>
+        <translation>Тонкие настройки</translation>
     </message>
     <message>
         <source>Font Settings</source>
@@ -510,7 +510,7 @@
     </message>
     <message>
         <source>Adjust the weight and sharpness of the currently selected font face.</source>
-        <translation>Настройка насыщенности и контраста выбранного шрифта.</translation>
+        <translation>Регулировка толщины и контрастности выбранного шрифта.</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -534,7 +534,7 @@
     </message>
     <message>
         <source>Off</source>
-        <translation>Откл</translation>
+        <translation>Нет</translation>
     </message>
     <message>
         <source>Revert</source>
@@ -542,11 +542,11 @@
     </message>
     <message>
         <source>TYPEGENIUS</source>
-        <translation>НАЧЕРТАНИЕ</translation>
+        <translation>ПАРАМЕТРЫ</translation>
     </message>
     <message>
         <source>Weight:</source>
-        <translation>Насыщенность:</translation>
+        <translation>Толщина:</translation>
     </message>
 </context>
 <context>
@@ -4743,7 +4743,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Line Spacing</source>
-        <translation>Интерлиньяж</translation>
+        <translation>Высота строк</translation>
     </message>
     <message>
         <source>Refresh page</source>
@@ -8332,7 +8332,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Chapter</source>
-        <translation>Глава</translation>
+        <translation>Главу</translation>
     </message>
     <message>
         <source>Choose where you prefer to tap your screen in order to page forward, page back, and bring up the Reading Menu.</source>
@@ -8360,7 +8360,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Note: some books will not be able to display chapter progress. Book progress will be used instead.</source>
-        <translation>Примечание: Для некоторых книг невозможно отображать прогресс по главам. Вместо этого будет использован прогресс по всей книге.</translation>
+        <translation>Примечание: Если книга не разбита на главы, полоса будет показывать общий прогресс чтения.</translation>
     </message>
     <message>
         <source>ONSCREEN CONTROLS</source>
@@ -8420,7 +8420,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Refresh the screen every:</source>
-        <translation>Обновлять экран каждые:</translation>
+        <translation>Обновлять экран через:</translation>
     </message>
     <message>
         <source>Show Adobe EPUB page numbers:</source>
@@ -8428,7 +8428,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Show book progress bar:</source>
-        <translation>Показывать шкалу прогресса книги:</translation>
+        <translation>Показывать полосу прогресса:</translation>
     </message>
     <message>
         <source>Swipe left edge to adjust brightness:</source>
@@ -10657,7 +10657,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Back to %1</source>
-        <translation>Обратно в &apos;%1&apos;</translation>
+        <translation>Назад</translation>
     </message>
     <message>
         <source>Back to Home</source>
@@ -10704,7 +10704,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>If a character cannot be rendered by the main font selected for the book, we try to render it using the supplemental font.&lt;br&gt;&lt;br&gt;If you are seeing some blank characters in your book, try a different font.</source>
-        <translation>Если в основном шрифте книги нет нужного символа, ридер возьмёт его из дополнительного шрифта.&lt;br&gt;&lt;br&gt;Если вместо букв видны пропуски, попробуйте другой шрифт.</translation>
+        <translation>Если в шрифте книги отсутствует какой-либо символ, устройство подставит его из дополнительного шрифта.&lt;br&gt;&lt;br&gt;Если вместо некоторых букв отображаются пустые квадратики, попробуйте выбрать другой шрифт.</translation>
     </message>
     <message>
         <source>KBJ-TsukuMin Pr6N RB</source>
@@ -10731,7 +10731,7 @@ Please check your connection and try again.</source>
     <name>ReadingMenuFontSettingsView</name>
     <message>
         <source>Advanced</source>
-        <translation>Дополнительно</translation>
+        <translation>Настройка</translation>
     </message>
     <message>
         <source>Font Face:</source>
@@ -10747,7 +10747,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Line Spacing:</source>
-        <translation>Интерлиньяж:</translation>
+        <translation>Высота строк:</translation>
     </message>
     <message>
         <source>Margins:</source>
@@ -10759,11 +10759,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Off</source>
-        <translation>Откл</translation>
+        <translation>Нет</translation>
     </message>
     <message>
         <source>Supplemental:</source>
-        <translation>Дополнительно:</translation>
+        <translation>Дополнительный:</translation>
     </message>
 </context>
 <context>
@@ -13998,7 +13998,7 @@ to track progress!</source>
     </message>
     <message>
         <source>View Details</source>
-        <translation>Подробнее</translation>
+        <translation>Подробности</translation>
     </message>
 </context>
 <context>
