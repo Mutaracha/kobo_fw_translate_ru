@@ -1651,11 +1651,11 @@ to go</source>
     </message>
     <message>
         <source>DISABLED</source>
-        <translation>ОТКЛЮЧЕН</translation>
+        <translation>отключен</translation>
     </message>
     <message>
         <source>ENABLED</source>
-        <translation>ВКЛЮЧЕН</translation>
+        <translation>включен</translation>
     </message>
 </context>
 <context>
@@ -7345,8 +7345,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Turn on Bluetooth to connect to nearby devices.</source>
-        <translation>Включите Bluetooth,
-чтобы подключаться к устройствам поблизости.</translation>
+        <translation>Включите Bluetooth для поиска ближайших устройств.</translation>
     </message>
 </context>
 <context>
@@ -14261,11 +14260,11 @@ to track progress!</source>
     <name>WirelessQuickSettingsPopup</name>
     <message>
         <source>DISABLED</source>
-        <translation>ОТКЛЮЧЕН</translation>
+        <translation>отключен</translation>
     </message>
     <message>
         <source>ENABLED</source>
-        <translation>ВКЛЮЧЕН</translation>
+        <translation>включен</translation>
     </message>
     <message>
         <source>WI FI: %1</source>
