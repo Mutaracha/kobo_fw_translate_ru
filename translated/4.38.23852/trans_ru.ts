@@ -1620,7 +1620,7 @@ to go</source>
     </message>
     <message>
         <source>Can’t connect to your Bluetooth device?</source>
-        <translation>Не удаётся подключиться к вашему устройству Bluetooth?</translation>
+        <translation>Не удается подключить устройство Bluetooth?</translation>
     </message>
     <message>
         <source>Check that the device is nearby, turned on, and fully charged.</source>
@@ -1628,15 +1628,15 @@ to go</source>
     </message>
     <message>
         <source>If your Bluetooth device was previously connected with another device, for example your laptop or phone, try disconnecting it from those other devices. </source>
-        <translation>Если ваше устройство Bluetooth ранее было подключено к другому устройству, например, к ноутбуку или смартфону, попробуйте отключить его от этих устройств. </translation>
+        <translation>Отключите устройство от других гаджетов (например, от смартфона или ноутбука), с которыми оно было сопряжено.</translation>
     </message>
     <message>
         <source>Make sure Wi Fi is enabled on your eReader under Settings &gt; Wi Fi connection.</source>
-        <translation>Откройте «Настройки» → «Подключение Wi-Fi» и проверьте, включён ли Wi-Fi на ридере.</translation>
+        <translation>Откройте «Настройки» → «Подключение Wi-Fi» и проверьте, включен ли Wi-Fi на устройстве.</translation>
     </message>
     <message>
         <source>Put your device into pairing mode. For support on how to set your device to pairing mode, follow the instructions that came with that device.</source>
-        <translation>Переведите устройство в режим сопряжения. Как это сделать, смотрите в инструкции к этому устройству.</translation>
+        <translation>Переведите устройство в режим сопряжения. Подробности см. в инструкции к устройству.</translation>
     </message>
 </context>
 <context>
@@ -1948,7 +1948,7 @@ to go</source>
     </message>
     <message>
         <source>%1 MB</source>
-        <translation>%1 MB</translation>
+        <translation>%1 МБ</translation>
     </message>
     <message>
         <source>%1 PB</source>
@@ -6691,7 +6691,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Your Kobo eReader has no known networks.</source>
-        <translation>На устройстве Kobo нет сохранённых сетей.</translation>
+        <translation>Нет сохранённых сетей.</translation>
     </message>
 </context>
 <context>
@@ -7215,7 +7215,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Not authorized with Adobe Digital Editions</source>
-        <translation>Не авторизовано Adobe Digital Editions</translation>
+        <translation>Нет авторизации в Adobe Digital Editions</translation>
     </message>
     <message>
         <source>Not signed in to Facebook</source>
@@ -7267,7 +7267,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>To view or change your account settings or payment info, please sign in to www.kobo.com and select My Account.</source>
-        <translation>Чтобы просмотреть или изменить настройки учётной записи и платёжные данные, войдите на www.kobo.com и выберите «Моя учётная запись».</translation>
+        <translation>Чтобы просмотреть или изменить настройки учётной записи и платёжные данные, перейдите на сайт www.kobo.com и выберите «Моя учётная запись».</translation>
     </message>
     <message>
         <source>USER</source>
@@ -7584,7 +7584,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>We&apos;ll set your date and time automatically whenever you connect to a Wi Fi network. You can change your time zone by entering a nearby major city.</source>
-        <translation>Дата и время устанавливаются автоматически при подключёнии к сети Wi-Fi. Вы можете изменить часовой пояс, введя название ближайшего крупного города.</translation>
+        <translation>Дата и время обновляются автоматически при подключении к Wi-Fi. Чтобы изменить часовой пояс, введите название ближайшего крупного города.</translation>
     </message>
 </context>
 <context>
@@ -8007,9 +8007,9 @@ Please check your connection and try again.</source>
     <message numerus="yes">
         <source>%n ITEM(S)</source>
         <translation>
-            <numerusform>%n ОБЪЕКТ</numerusform>
-            <numerusform>%n ОБЪЕКТА</numerusform>
-            <numerusform>%n ОБЪЕКТОВ</numerusform>
+            <numerusform>%n КНИГА</numerusform>
+            <numerusform>%n КНИГИ</numerusform>
+            <numerusform>%n КНИГ</numerusform>
         </translation>
     </message>
     <message>
@@ -8038,11 +8038,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Downloaded Kobo books</source>
-        <translation>Загруженные Kobo-книги</translation>
+        <translation>Книги Kobo</translation>
     </message>
     <message>
         <source>Downloaded previews</source>
-        <translation>Загруженные превью</translation>
+        <translation>Загруженные фрагменты</translation>
     </message>
     <message>
         <source>Form</source>
@@ -8050,7 +8050,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Imported items</source>
-        <translation>Импортированные объекты</translation>
+        <translation>Импортированные книги</translation>
     </message>
     <message>
         <source>On</source>
@@ -8058,11 +8058,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Once you’ve marked a %1 book as finished, remove the download from your eReader to free up space:</source>
-        <translation>Удалять загруженную копию книги %1, когда вы отмечаете её как прочитанную, чтобы освободить место на ридере:</translation>
+        <translation>Удалять копию книги %1 с ридера после прочтения, чтобы освободить память:</translation>
     </message>
     <message>
         <source>Once you’ve marked a Kobo book as finished, remove the download from your eReader to free up space:</source>
-        <translation>Удалять загруженную копию книги Kobo, когда вы отмечаете её как прочитанную, чтобы освободить место на ридере:</translation>
+        <translation>Удалять копию с ридера после прочтения, чтобы освободить память:</translation>
     </message>
     <message>
         <source>Remove Instapaper articles from this eReader when you archive them:</source>
@@ -8194,23 +8194,23 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Ask for PIN on wake up or power on:</source>
-        <translation>Запрашивать ПИН при выходе из сна или включении:</translation>
+        <translation>Запрашивать ПИН-код при пробуждении и включении:</translation>
     </message>
     <message>
         <source>Automatically go to sleep after:</source>
-        <translation>Засыпать после:</translation>
+        <translation>Переход в сон:</translation>
     </message>
     <message>
         <source>Automatically power off after:</source>
-        <translation>Выключаться после:</translation>
+        <translation>Автовыключение:</translation>
     </message>
     <message>
         <source>Automatically share data about the features you use:</source>
-        <translation>Автоматически отправлять данные об используемых функциях:</translation>
+        <translation>Автоматически отправлять статистику использования:</translation>
     </message>
     <message>
         <source>Automatically sleep and wake up:</source>
-        <translation>Автоматический сон и пробуждение:</translation>
+        <translation>Автосон и пробуждение:</translation>
     </message>
     <message>
         <source>Automatically turn off light in bright sunlight:</source>
@@ -8238,11 +8238,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>HELP IMPROVE OUR APP</source>
-        <translation>ПОМОГИТЕ УЛУЧШИТЬ НАШЕ ПРИЛОЖЕНИЕ</translation>
+        <translation>УЛУЧШЕНИЕ ПРОДУКТА</translation>
     </message>
     <message>
         <source>Indicator light while charging:</source>
-        <translation>Световой индикатор во время зарядки:</translation>
+        <translation>Световой индикатор зарядки:</translation>
     </message>
     <message>
         <source>Never</source>
@@ -8274,15 +8274,15 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Show book covers full screen:</source>
-        <translation>Показывать обложку в полный экран:</translation>
+        <translation>Обложка на весь экран:</translation>
     </message>
     <message>
         <source>Show current read:</source>
-        <translation>Показывать текущее чтение:</translation>
+        <translation>Показывать текущую книгу:</translation>
     </message>
     <message>
         <source>Show info panel on full screen covers:</source>
-        <translation>Информация на полноэкранных обложках:</translation>
+        <translation>Информация на обложке:</translation>
     </message>
     <message>
         <source>Show list of recently viewed ebooks:</source>
@@ -8294,7 +8294,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>The Kobo SleepCover (sold separately) automatically puts your eReader to sleep when you close it and wakes it up when you open it.</source>
-        <translation>Kobo SleepCover (продаётся отдельно) переводит ридер в спящий режим при закрытии и пробуждает при открытии.</translation>
+        <translation>Kobo SleepCover переводит устройство в спящий режим при закрытии и будит при открытии.</translation>
     </message>
     <message>
         <source>To access your privacy settings, please visit: %1</source>
@@ -8313,7 +8313,7 @@ Please check your connection and try again.</source>
     <message numerus="yes">
         <source>%n page(s)</source>
         <translation>
-            <numerusform>%n страница</numerusform>
+            <numerusform>%n страницу</numerusform>
             <numerusform>%n страницы</numerusform>
             <numerusform>%n страниц</numerusform>
         </translation>
@@ -9823,7 +9823,7 @@ Please check your connection and try again.</source>
     <name>ParentalControlSettingsWidget</name>
     <message>
         <source>Block store, web browser, and external sources</source>
-        <translation>Блокировать магазин, веб-браузер и внешние источники</translation>
+        <translation>Блокировать магазин, веб-браузер и сторонние источники</translation>
     </message>
     <message>
         <source>Learn more about parental controls</source>
@@ -9847,7 +9847,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>This feature will hide the store and web browser, prevent sideloading, and block access to Instapaper, OverDrive, Dropbox, and Google Drive. You can activate parental controls by setting a 4-digit PIN.</source>
-        <translation>Эта функция скроет магазин и веб-браузер, запретит загрузку книг с компьютера и заблокирует доступ к Instapaper, OverDrive, Dropbox и Google Диску. Вы можете активировать родительский контроль, введя 4-значный PIN-код.</translation>
+        <translation>Эта функция скроет магазин и веб-браузер, запретит загрузку книг с компьютера и заблокирует доступ к сервисам Instapaper, OverDrive, Dropbox и Google Диск. Для активации родительского контроля потребуется ввести 4-значный PIN-код.</translation>
     </message>
 </context>
 <context>
@@ -10325,11 +10325,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Visit %1 if you need more help, or contact %2 Customer Care.</source>
-        <translation>Посетите %1, если вам нужна дополнительная помощь, или обратитесь в службу поддержки %2.</translation>
+        <translation>Дополнительную помощь можно получить на сайте %1 или в службе поддержки %2.</translation>
     </message>
     <message>
         <source>Visit %1 if you need more help, or contact Customer Care.</source>
-        <translation>Посетите %1, если вам нужна дополнительная помощь, или обратитесь в службу поддержки.</translation>
+        <translation>Дополнительную помощь можно получить на сайте %1 или в службе поддержки Kobo.</translation>
     </message>
     <message>
         <source>Would you like to mark this audiobook as finished? When you re-open the audiobook, you’ll start over at the beginning.</source>
@@ -10657,7 +10657,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Back to %1</source>
-        <translation>Назад</translation>
+        <translation>Назад к «%1»</translation>
     </message>
     <message>
         <source>Back to Home</source>

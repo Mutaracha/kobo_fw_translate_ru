@@ -1,5 +1,5 @@
 #!/bin/sh
-# Set Kobo's Russian locale and remove the legacy KBJ font family.
+# Set Kobo's Russian locale with a backup and automatic rollback on failure.
 # udev runs this one-shot installer as root when the KoboRoot.tgz patch is applied.
 set -u
 
@@ -8,7 +8,6 @@ CONFIG_DIR=${CONFIG%/*}
 BACKUP="${CONFIG}.bak"
 BACKUP_TMP="${BACKUP}.tmp.$$"
 RULE='/etc/udev/rules.d/set_locale.rules'
-FONT_DIR='/usr/local/Qt-5.2.1-arm/lib/fonts'
 LOG='/mnt/onboard/set_locale.log'
 
 TMP=''
@@ -170,22 +169,6 @@ if ! cat "$TMP_OUT" > "$TMP"; then
     fail 'could not write the updated configuration to the temporary file.'
 fi
 
-STAGE='remove legacy fonts'
-font_count=0
-for font in "$FONT_DIR"/KBJ*; do
-    [ -e "$font" ] || [ -L "$font" ] || continue
-    font_count=$((font_count + 1))
-    if ! rm -f "$font"; then
-        fail "could not remove legacy font: $font."
-    fi
-    record "Removed legacy font: $font."
-done
-if [ "$font_count" -eq 0 ]; then
-    record "No matching KBJ* fonts found in $FONT_DIR; treating this as already completed."
-else
-    record "Removed $font_count legacy KBJ* font file(s)."
-fi
-
 STAGE='install updated configuration'
 if ! mv -f "$TMP" "$CONFIG"; then
     fail 'could not atomically replace the configuration file.'
@@ -207,6 +190,5 @@ if ! rm -f "$BACKUP"; then
     fail "installation completed but could not remove the backup: $BACKUP."
 fi
 BACKUP_READY=0
-SUCCESS=1
 cleanup_temps
 exit 0
