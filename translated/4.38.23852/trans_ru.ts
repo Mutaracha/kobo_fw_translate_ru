@@ -1647,15 +1647,15 @@ to go</source>
     </message>
     <message>
         <source>Bluetooth ® %1</source>
-        <translation>Bluetooth® %1</translation>
+        <translation>Bluetooth: %1</translation>
     </message>
     <message>
         <source>DISABLED</source>
-        <translation>ОТКЛЮЧЕНО</translation>
+        <translation>ОТКЛЮЧЕН</translation>
     </message>
     <message>
         <source>ENABLED</source>
-        <translation>ВКЛЮЧЕНО</translation>
+        <translation>ВКЛЮЧЕН</translation>
     </message>
 </context>
 <context>
@@ -7345,7 +7345,8 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Turn on Bluetooth to connect to nearby devices.</source>
-        <translation>Включите Bluetooth, чтобы подключаться к устройствам поблизости.</translation>
+        <translation>Включите Bluetooth,
+чтобы подключаться к устройствам поблизости.</translation>
     </message>
 </context>
 <context>
