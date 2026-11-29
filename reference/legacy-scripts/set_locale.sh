@@ -1,40 +1,134 @@
 #!/bin/sh
-# Updates CurrentLocale and ExtraLocales and removes fonts without Cyrillic support.
-# Runs automatically as root through udev when the KoboRoot.tgz patch is installed.
-set -eu
+# Set Kobo's Russian locale and remove the legacy KBJ font family.
+# udev runs this one-shot installer as root when the KoboRoot.tgz patch is applied.
+set -u
 
 CONFIG='/mnt/onboard/.kobo/Kobo/Kobo eReader.conf'
+CONFIG_DIR=${CONFIG%/*}
+BACKUP="${CONFIG}.bak"
+BACKUP_TMP="${BACKUP}.tmp.$$"
 RULE='/etc/udev/rules.d/set_locale.rules'
 FONT_DIR='/usr/local/Qt-5.2.1-arm/lib/fonts'
+LOG='/mnt/onboard/set_locale.log'
 
-log() {
-    if command -v logger >/dev/null 2>&1; then
-        logger -t set_locale "$1"
+TMP=''
+TMP_OUT=''
+RESTORE_TMP=''
+EVENTS=$(mktemp /tmp/set_locale.events.XXXXXX 2>/dev/null) || EVENTS='/dev/null'
+BACKUP_READY=0
+FAIL_HANDLED=0
+STAGE='initialization'
+
+record() {
+    printf '%s | %s\n' "$(date '+%Y-%m-%d %H:%M:%S' 2>/dev/null || echo 'time unavailable')" "$1" >> "$EVENTS" 2>/dev/null || :
+}
+
+cleanup_temps() {
+    [ -z "$TMP" ] || rm -f "$TMP"
+    [ -z "$TMP_OUT" ] || rm -f "$TMP_OUT"
+    [ -z "$BACKUP_TMP" ] || rm -f "$BACKUP_TMP"
+    [ -z "$RESTORE_TMP" ] || rm -f "$RESTORE_TMP"
+    [ "$EVENTS" = '/dev/null' ] || rm -f "$EVENTS"
+}
+
+write_failure_log() {
+    reason=$1
+    if [ -d /mnt/onboard ] && [ -w /mnt/onboard ]; then
+        {
+            cat "$EVENTS" 2>/dev/null || :
+            printf '%s | ERROR at stage "%s": %s\n' \
+                "$(date '+%Y-%m-%d %H:%M:%S' 2>/dev/null || echo 'time unavailable')" \
+                "$STAGE" "$reason"
+        } >> "$LOG" 2>/dev/null || echo "set_locale: unable to write failure log to $LOG" >&2
     else
-        echo "set_locale: $1" >&2
+        echo "set_locale: failed at stage '$STAGE': $reason; /mnt/onboard is unavailable for logging" >&2
     fi
 }
 
-if [ "$(id -u)" -ne 0 ]; then
-    log 'ОШИБКА: скрипт должен запускаться от root'
-    exit 1
-fi
-if [ ! -f "$CONFIG" ] || [ ! -r "$CONFIG" ] || [ ! -w "$CONFIG" ]; then
-    log "ОШИБКА: конфигурационный файл отсутствует или недоступен для чтения/записи: $CONFIG"
-    exit 1
-fi
+restore_config() {
+    [ "$BACKUP_READY" -eq 1 ] || return 0
+    STAGE='restore original configuration'
+    RESTORE_TMP=$(mktemp "$CONFIG_DIR/.Kobo-eReader.restore.XXXXXX" 2>/dev/null) || {
+        record 'ERROR: could not create a temporary file for configuration recovery.'
+        return 1
+    }
+    if ! cp -p "$BACKUP" "$RESTORE_TMP"; then
+        record 'ERROR: could not copy the configuration backup for recovery.'
+        return 1
+    fi
+    if ! mv -f "$RESTORE_TMP" "$CONFIG"; then
+        record 'ERROR: could not put the original configuration back in place.'
+        return 1
+    fi
+    RESTORE_TMP=''
+    record 'Original configuration was restored from the backup.'
+    return 0
+}
 
-DIR=${CONFIG%/*}
-TMP=$(mktemp "$DIR/.Kobo-eReader.conf.XXXXXX") || {
-    log 'ОШИБКА: не удалось создать временный файл'
+fail() {
+    reason=$1
+    [ "$FAIL_HANDLED" -eq 1 ] && exit 1
+    FAIL_HANDLED=1
+    failed_stage=$STAGE
+    record "Failure reason: $reason"
+    if [ "$BACKUP_READY" -eq 1 ]; then
+        if ! restore_config; then
+            record "Recovery failed; the backup remains at $BACKUP."
+        fi
+    fi
+    STAGE=$failed_stage
+    write_failure_log "$reason"
+    cleanup_temps
     exit 1
 }
-TMP_OUT="${TMP}.out"
-cleanup() { rm -f "$TMP" "$TMP_OUT"; }
-trap cleanup EXIT HUP INT TERM
 
-# Process exactly one target section, remove duplicate keys within it,
-# update existing values, and add missing keys before the next section header.
+handle_exit() {
+    status=$1
+    if [ "$status" -ne 0 ] && [ "$FAIL_HANDLED" -eq 0 ]; then
+        fail "unexpected command or signal exit (status $status)"
+    fi
+    cleanup_temps
+}
+
+trap 'handle_exit $?' EXIT
+trap 'fail "received HUP signal"' HUP
+trap 'fail "received INT signal"' INT
+trap 'fail "received TERM signal"' TERM
+
+record 'Installer started.'
+STAGE='check execution permissions'
+if ! uid=$(id -u 2>/dev/null); then
+    fail 'could not determine the effective user ID.'
+fi
+if [ "$uid" != 0 ]; then
+    fail 'installer is not running as root; udev should invoke it with system privileges.'
+fi
+
+STAGE='check mounted storage and configuration file'
+if [ ! -d /mnt/onboard ] || [ ! -w /mnt/onboard ]; then
+    fail 'onboard storage is not mounted or is not writable.'
+fi
+if [ ! -f "$CONFIG" ] || [ ! -r "$CONFIG" ] || [ ! -w "$CONFIG" ]; then
+    fail "configuration file is missing or is not readable/writable: $CONFIG."
+fi
+
+STAGE='create configuration backup'
+if ! cp -p "$CONFIG" "$BACKUP_TMP"; then
+    fail "could not create temporary backup $BACKUP_TMP."
+fi
+if ! mv -f "$BACKUP_TMP" "$BACKUP"; then
+    fail "could not install configuration backup at $BACKUP."
+fi
+BACKUP_TMP=''
+BACKUP_READY=1
+record "Configuration backup created at $BACKUP."
+
+STAGE='create temporary configuration files'
+TMP=$(mktemp "$CONFIG_DIR/.Kobo-eReader.conf.XXXXXX" 2>/dev/null) || \
+    fail "could not create a temporary file in $CONFIG_DIR."
+TMP_OUT="${TMP}.out"
+
+STAGE='update ApplicationPreferences'
 if ! awk '
 function flush_missing() {
     if (in_target) {
@@ -65,18 +159,54 @@ END {
     if (sections != 1) exit 2
 }
 ' "$CONFIG" > "$TMP_OUT"; then
-    log 'ОШИБКА: должна существовать ровно одна секция [ApplicationPreferences]; исходный файл не изменён'
-    exit 1
+    fail 'could not parse the configuration or found a missing/duplicate [ApplicationPreferences] section.'
 fi
 
-# Replace the config atomically while preserving its permissions and attributes.
-if ! cp -p "$CONFIG" "$TMP" || ! cat "$TMP_OUT" > "$TMP" || ! mv -f "$TMP" "$CONFIG"; then
-    log 'ОШИБКА: не удалось заменить конфигурацию; исходный файл сохранён'
-    exit 1
+STAGE='preserve configuration file attributes'
+if ! cp -p "$CONFIG" "$TMP"; then
+    fail 'could not copy the original configuration attributes to the temporary file.'
+fi
+if ! cat "$TMP_OUT" > "$TMP"; then
+    fail 'could not write the updated configuration to the temporary file.'
 fi
 
-# Remove the legacy KBJ font family, which does not provide Cyrillic glyphs.
-rm -f "$FONT_DIR"/KBJ*
-log 'Локаль обновлена: CurrentLocale=ru, ExtraLocales=ru_RU; шрифты KBJ удалены'
-# This is a one-shot operation: remove the udev rule and script after success.
-rm -f "$RULE" "$0"
+STAGE='remove legacy fonts'
+font_count=0
+for font in "$FONT_DIR"/KBJ*; do
+    [ -e "$font" ] || [ -L "$font" ] || continue
+    font_count=$((font_count + 1))
+    if ! rm -f "$font"; then
+        fail "could not remove legacy font: $font."
+    fi
+    record "Removed legacy font: $font."
+done
+if [ "$font_count" -eq 0 ]; then
+    record "No matching KBJ* fonts found in $FONT_DIR; treating this as already completed."
+else
+    record "Removed $font_count legacy KBJ* font file(s)."
+fi
+
+STAGE='install updated configuration'
+if ! mv -f "$TMP" "$CONFIG"; then
+    fail 'could not atomically replace the configuration file.'
+fi
+TMP=''
+record 'Updated CurrentLocale=ru and ExtraLocales=ru_RU.'
+
+STAGE='remove one-shot udev rule'
+if [ -e "$RULE" ] && ! rm -f "$RULE"; then
+    fail "could not remove the one-shot udev rule: $RULE."
+fi
+STAGE='remove one-shot installer'
+if [ -e "$0" ] && ! rm -f "$0"; then
+    fail "could not remove the one-shot installer: $0."
+fi
+
+STAGE='remove configuration backup after successful installation'
+if ! rm -f "$BACKUP"; then
+    fail "installation completed but could not remove the backup: $BACKUP."
+fi
+BACKUP_READY=0
+SUCCESS=1
+cleanup_temps
+exit 0
