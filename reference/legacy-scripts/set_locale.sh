@@ -8,6 +8,7 @@ CONFIG_DIR=${CONFIG%/*}
 BACKUP="${CONFIG}.bak"
 BACKUP_TMP="${BACKUP}.tmp.$$"
 RULE='/etc/udev/rules.d/set_locale.rules'
+FONT_DIR='/usr/local/Qt-5.2.1-arm/lib/fonts'
 LOG='/mnt/onboard/set_locale.log'
 
 TMP=''
@@ -167,6 +168,22 @@ if ! cp -p "$CONFIG" "$TMP"; then
 fi
 if ! cat "$TMP_OUT" > "$TMP"; then
     fail 'could not write the updated configuration to the temporary file.'
+fi
+
+STAGE='remove selected non-Cyrillic CJK fonts'
+font_count=0
+for font in "$FONT_DIR"/KBJ* "$FONT_DIR/ub_arudjingxihei.ttf"; do
+    [ -e "$font" ] || [ -L "$font" ] || continue
+    font_count=$((font_count + 1))
+    if ! rm -f "$font"; then
+        fail "could not remove font file: $font."
+    fi
+    record "Removed font file: $font."
+done
+if [ "$font_count" -eq 0 ]; then
+    record "No matching KBJ* or ub_arudjingxihei.ttf files found in $FONT_DIR; treating this as already completed."
+else
+    record "Removed $font_count selected CJK font file(s)."
 fi
 
 STAGE='install updated configuration'
