@@ -1984,7 +1984,7 @@ to go</source>
     </message>
     <message>
         <source>Finished</source>
-        <translation>Завершено</translation>
+        <translation>Прочитано</translation>
     </message>
     <message>
         <source>IN DOWNLOAD QUEUE</source>
@@ -2049,7 +2049,7 @@ to go</source>
     </message>
     <message>
         <source>Most Popular</source>
-        <translation>Наиболее популярные</translation>
+        <translation>Самые популярные</translation>
     </message>
     <message>
         <source>What&apos;s New</source>
@@ -2079,7 +2079,7 @@ to go</source>
     <name>BorrowActionProxyWorker</name>
     <message>
         <source>Please contact %1 directly for more details.</source>
-        <translation>Пожалуйста, свяжитесь с %1 для более подробной информации.</translation>
+        <translation>Свяжитесь с %1 для получения деталей.</translation>
     </message>
     <message>
         <source>Sorry, you can&apos;t borrow any more books right now</source>
@@ -2087,11 +2087,11 @@ to go</source>
     </message>
     <message>
         <source>There seems to be a problem with your library card</source>
-        <translation>Кажется, проблема с вашим читательским билетом</translation>
+        <translation>Похоже, проблема с читательским билетом</translation>
     </message>
     <message>
         <source>This book is not currently available from your library</source>
-        <translation>Эта книга в настоящее время недоступна из вашей библиотеки</translation>
+        <translation>Эта книга в настоящее время недоступна в вашей библиотеке</translation>
     </message>
     <message>
         <source>You currently have this book checked out from %1.</source>
@@ -2128,7 +2128,7 @@ to go</source>
     </message>
     <message>
         <source>Find your next great read</source>
-        <translation>Выберите интересную книгу для чтения</translation>
+        <translation>Найдите интересную книгу для чтения</translation>
     </message>
 </context>
 <context>
@@ -2250,7 +2250,7 @@ to go</source>
     </message>
     <message>
         <source>Try again</source>
-        <translation>Попробуйте ещё раз</translation>
+        <translation>Ещё раз</translation>
     </message>
 </context>
 <context>
@@ -2310,7 +2310,7 @@ to go</source>
     </message>
     <message>
         <source>There might be a problem with the file.</source>
-        <translation>Возможно проблема с файлом.</translation>
+        <translation>Возможно, проблема с файлом.</translation>
     </message>
 </context>
 <context>
@@ -2660,7 +2660,7 @@ to go</source>
     </message>
     <message>
         <source>You don&apos;t have the %1 dictionary installed. To add one to your eReader, tap Manage Dictionaries.</source>
-        <translation>Словарь %1 не установлен. Чтобы добавить его на ридер, нажмите «Управление словарями».</translation>
+        <translation>Словарь %1 не установлен. Чтобы добавить его, нажмите «Управление словарями».</translation>
     </message>
 </context>
 <context>
@@ -2965,9 +2965,9 @@ to go</source>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
         <translation>
-            <numerusform>%n ЧАС ОСТАЛСЯ</numerusform>
-            <numerusform>%n ЧАСА ОСТАЛОСЬ</numerusform>
-            <numerusform>%n ЧАСОВ ОСТАЛОСЬ</numerusform>
+            <numerusform>%n час остался</numerusform>
+            <numerusform>%n часа осталось</numerusform>
+            <numerusform>%n часов осталось</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3035,9 +3035,9 @@ to go</source>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
         <translation>
-            <numerusform>%n ЧАС ОСТАЛСЯ</numerusform>
-            <numerusform>%n ЧАСА ОСТАЛОСЬ</numerusform>
-            <numerusform>%n ЧАСОВ ОСТАЛОСЬ</numerusform>
+            <numerusform>%n час остался</numerusform>
+            <numerusform>%n часа осталось</numerusform>
+            <numerusform>%n часов осталось</numerusform>
         </translation>
     </message>
     <message>
@@ -3081,7 +3081,7 @@ to go</source>
     </message>
     <message>
         <source>Use the USB cable, that was included in the box, to connect your eReader to your computer.</source>
-        <translation>Подключите ридер к компьютеру USB-кабелем из комплекта.</translation>
+        <translation>Подключите устройство к компьютеру USB-кабелем из комплекта.</translation>
     </message>
 </context>
 <context>
@@ -3092,7 +3092,7 @@ to go</source>
     </message>
     <message>
         <source>Included with Kobo Plus</source>
-        <translation>Включено в Kobo Plus</translation>
+        <translation>В комплекте с Kobo Plus</translation>
     </message>
     <message>
         <source>Renew</source>
@@ -3135,7 +3135,7 @@ to go</source>
     </message>
     <message>
         <source>Related Reads</source>
-        <translation>Подобные книги</translation>
+        <translation>Похожие книги</translation>
     </message>
     <message>
         <source>Shop Kobo</source>
@@ -3176,7 +3176,7 @@ to go</source>
     <name>DropboxLoginCompleteController</name>
     <message>
         <source>Device Registration Success | Rakuten Kobo</source>
-        <translation>Регистрация устройства прошла успешно | Rakuten Kobo</translation>
+        <translation>Успешная регистрация устройства | Rakuten Kobo</translation>
     </message>
 </context>
 <context>
@@ -3739,7 +3739,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Reading this on my %1.</source>
-        <translation>Читается на %1.</translation>
+        <translation>Читается на моем %1.</translation>
     </message>
 </context>
 <context>
@@ -3771,7 +3771,7 @@ was successful!</source>
     </message>
     <message>
         <source>No Network Connection</source>
-        <translation>Нет сетевого подключения</translation>
+        <translation>Нет сетевого соединения</translation>
     </message>
     <message>
         <source>Sorry, but there&apos;s a limit to how many
@@ -3865,7 +3865,7 @@ You can check version history and download previous versions on Google Drive.</s
     </message>
     <message>
         <source>Ok, got it</source>
-        <translation>Ok, понятно</translation>
+        <translation>Понятно</translation>
     </message>
     <message>
         <source>To get your discount, your first eBook must be worth more than %1.</source>
@@ -3944,7 +3944,7 @@ You can check version history and download previous versions on Google Drive.</s
     </message>
     <message>
         <source>Your access to this book has expired</source>
-        <translation>Ваш доступ к этой книге истек</translation>
+        <translation>Срок доступа к этой книге истек</translation>
     </message>
     <message>
         <source>Your eReader is not authorized to open this book</source>
@@ -4306,7 +4306,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>OverDrive FAQ</source>
-        <translation>Вопросы и ответы по OverDrive</translation>
+        <translation>Вопросы по OverDrive</translation>
     </message>
     <message>
         <source>Reading a book</source>
@@ -4427,7 +4427,7 @@ Please check your connection and try again.</source>
     <name>HoldActionProxyWorker</name>
     <message>
         <source>Please contact %1 directly for more details.</source>
-        <translation>Пожалуйста, свяжитесь с %1 для более подробной информации.</translation>
+        <translation>Свяжитесь с %1 для получения деталей.</translation>
     </message>
     <message>
         <source>Sorry, you can&apos;t place any more holds right now</source>
@@ -4878,7 +4878,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sorry. A filename cannot use any of the following characters: &lt; &gt; : ? &quot; * \ | / ! . ( ) $</source>
-        <translation>Простите. Имя файла не может содержать следующие символы: &lt; &gt; : ? &quot; * \ | / ! . ( ) $</translation>
+        <translation>Простите. Имя файла не может содержать следующие символы: &lt; &gt; : ? &quot;*  \ | / ! . ( ) $</translation>
     </message>
     <message>
         <source>Sorry. A folder cannot use any of the following characters: &lt; &gt; : ? &quot; * \ | / ! . ( ) $</source>
@@ -5071,7 +5071,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sorry. A filename cannot use any of the following characters: &lt; &gt; : ? &quot; * \ | / ! . ( ) $</source>
-        <translation>Извините. Имя файла не может содержать ни один из следующих символов: &lt; &gt; : ? &quot; * \ | / ! . ( ) $</translation>
+        <translation>Простите. Имя файла не может содержать следующие символы: &lt; &gt; : ? &quot;*  \ | / ! . ( ) $</translation>
     </message>
     <message>
         <source>Sorry. A notebook with this name already exists.</source>
@@ -5184,7 +5184,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Read now</source>
-        <translation>Читать сейчас</translation>
+        <translation>Читать</translation>
     </message>
 </context>
 <context>
@@ -5326,7 +5326,7 @@ Please check your connection and try again.</source>
     <name>InvertButtonsOptionWidget</name>
     <message>
         <source>Default</source>
-        <translation>Обычный порядок</translation>
+        <translation>По умолчанию</translation>
     </message>
     <message>
         <source>Inverted</source>
@@ -5518,7 +5518,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Learn more</source>
-        <translation>Узнать больше</translation>
+        <translation>Подробнее</translation>
     </message>
     <message>
         <source>See Publisher Price</source>
@@ -5558,7 +5558,7 @@ Please check your connection and try again.</source>
     <name>LibraryFinderResultsView</name>
     <message>
         <source>0 results found.&lt;br&gt;Please try a different search term.</source>
-        <translation>Ничего не найдено.&lt;br&gt;Попробуйте другой запрос.</translation>
+        <translation>Ничего не найдено. Попробуйте другой запрос.</translation>
     </message>
     <message>
         <source>City, region, or library</source>
@@ -5663,7 +5663,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>eBooks</source>
-        <translation>Файлы</translation>
+        <translation>Книги</translation>
     </message>
 </context>
 <context>
@@ -5728,7 +5728,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>No synopsis available for this item.</source>
-        <translation>Синопсис не доступен для этого объекта.</translation>
+        <translation>Нет обзора.</translation>
     </message>
     <message>
         <source>WAS &lt;a style=&apos;text-decoration:line-through;&apos;&gt;%1&lt;/a&gt;</source>
@@ -6212,7 +6212,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sync now</source>
-        <translation>Синхронизировать сейчас</translation>
+        <translation>Синхронизировать</translation>
     </message>
     <message>
         <source>The first step in troubleshooting missing books is to sync. This will download any new purchases or books you’ve recently restored from your Archive on kobo.com.</source>
@@ -6458,7 +6458,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>No synopsis available for this item.</source>
-        <translation>Нет синопсиса для этого объекта.</translation>
+        <translation>Нет обзора.</translation>
     </message>
     <message>
         <source>Path: %1</source>
@@ -6730,7 +6730,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Remove from My Books</source>
-        <translation>Удалить из &apos;Мои книги&apos;</translation>
+        <translation>Удалить из 'Мои книги'</translation>
     </message>
     <message>
         <source>Remove from apps and devices</source>
@@ -7080,7 +7080,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Learn more</source>
-        <translation>Узнать больше</translation>
+        <translation>Подробнее</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -7183,11 +7183,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Add eBooks and documents to your eReader with a free Dropbox account.</source>
-        <translation>Добавляйте электронные книги и документы в ваш ридер с помощью бесплатной учётной записи Dropbox.</translation>
+        <translation>Добавляйте книги и документы на ридер через бесплатную учётную запись Dropbox.</translation>
     </message>
     <message>
         <source>Add eBooks and documents to your eReader with a free Google Drive account.</source>
-        <translation>Добавьте электронные книги и документы в ваш ридер с помощью бесплатной учётной записи Google Диска.</translation>
+        <translation>Добавляйте книги и документы на ридер через бесплатную учётную запись Google Диска.</translation>
     </message>
     <message>
         <source>DROPBOX</source>
@@ -8791,11 +8791,11 @@ Please check your connection and try again.</source>
     <name>NewN3EndOfBookView</name>
     <message>
         <source>Avg. minutes per session</source>
-        <translation>В среднем минут за сессию</translation>
+        <translation>Минут за сеанс</translation>
     </message>
     <message>
         <source>Avg. pages per minute</source>
-        <translation>В среднем страниц в минуту</translation>
+        <translation>Страниц в минуту</translation>
     </message>
     <message>
         <source>Hours of reading</source>
@@ -8818,7 +8818,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Ok, got it</source>
-        <translation>Хорошо, понятно</translation>
+        <translation>Понятно</translation>
     </message>
     <message>
         <source>Please recharge the stylus battery soon.</source>
@@ -9663,7 +9663,7 @@ Please check your connection and try again.</source>
     <name>OverDriveSetupCompleteView</name>
     <message>
         <source>Browse</source>
-        <translation>Обзор</translation>
+        <translation>Просмотреть</translation>
     </message>
     <message>
         <source>Learn more about OverDrive</source>
@@ -9710,7 +9710,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Later</source>
-        <translation>Позднее</translation>
+        <translation>Потом</translation>
     </message>
     <message>
         <source>Please try again. If the problem persists, please try using your public library’s website instead, and then sync your eReader.</source>
@@ -9718,7 +9718,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sync now</source>
-        <translation>Синхронизировать сейчас</translation>
+        <translation>Синхронизировать</translation>
     </message>
     <message>
         <source>Sync required</source>
@@ -9805,7 +9805,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Forgot your PIN?</source>
-        <translation>Забыли свой ПИН-код?</translation>
+        <translation>Забыли ПИН-код?</translation>
     </message>
     <message>
         <source>Sign Out</source>
@@ -9953,7 +9953,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Please enter your current &lt;br/&gt; 4-digit PIN.</source>
-        <translation>Пожалуйста, введите ваш текущий &lt;br/&gt; 4-значный ПИН-код.</translation>
+        <translation>Пожалуйста, введите текущий &lt;br/&gt; 4-значный ПИН-код.</translation>
     </message>
 </context>
 <context>
@@ -10669,7 +10669,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Back to My Books</source>
-        <translation>Обратно в &apos;Мои книги&apos;</translation>
+        <translation>Вернуться к 'Мои книги'</translation>
     </message>
     <message>
         <source>Hints and Tips</source>
@@ -10980,7 +10980,7 @@ to read</source>
     </message>
     <message>
         <source>Back to My Books</source>
-        <translation>Вернуться к &apos;Мои книги&apos;</translation>
+        <translation>Вернуться к 'Мои книги'</translation>
     </message>
 </context>
 <context>
@@ -11078,7 +11078,7 @@ to read</source>
     </message>
     <message>
         <source>Later</source>
-        <translation>Позднее</translation>
+        <translation>Потом</translation>
     </message>
     <message>
         <source>Loading</source>
@@ -11300,7 +11300,7 @@ to read</source>
     </message>
     <message>
         <source>Remove from My Books</source>
-        <translation>Удалить из раздела «Мои книги»</translation>
+        <translation>Удалить из 'Мои книги'</translation>
     </message>
     <message>
         <source>You can re-download these items any time.</source>
@@ -11371,11 +11371,11 @@ to read</source>
     <name>RemoveHoldActionProxyWorker</name>
     <message>
         <source>Please contact %1 directly for more details.</source>
-        <translation>Пожалуйста, свяжитесь с %1 напрямую для получения более подробной информации.</translation>
+        <translation>Свяжитесь с %1 для получения деталей.</translation>
     </message>
     <message>
         <source>There seems to be a problem with your library card</source>
-        <translation>Кажется, проблема с вашим читательским билетом</translation>
+        <translation>Похоже, проблема с читательским билетом</translation>
     </message>
     <message>
         <source>This book is not currently available from your library</source>
@@ -11413,7 +11413,7 @@ to read</source>
     </message>
     <message>
         <source>Please contact %1 directly for more details.</source>
-        <translation>Пожалуйста, свяжитесь напрямую с %1 для получения более подробной информации.</translation>
+        <translation>Свяжитесь с %1 для получения деталей.</translation>
     </message>
     <message>
         <source>There seems to be a problem with your library card</source>
@@ -11590,7 +11590,7 @@ to read</source>
     </message>
     <message>
         <source>Let&apos;s play</source>
-        <translation>Давайте играть</translation>
+        <translation>Играть</translation>
     </message>
     <message>
         <source>Level:</source>
@@ -11716,7 +11716,7 @@ to read</source>
     </message>
     <message>
         <source>Undo</source>
-        <translation>Отменить</translation>
+        <translation>Отмена</translation>
     </message>
 </context>
 <context>
@@ -11806,7 +11806,7 @@ to read</source>
     <name>SearchKeyboardController</name>
     <message>
         <source>Go</source>
-        <translation>ENTER</translation>
+        <translation>Поиск</translation>
     </message>
 </context>
 <context>
@@ -11891,7 +11891,7 @@ to read</source>
     <name>SearchResultsView</name>
     <message>
         <source>0 results found.&lt;br&gt;Please try a different search term.</source>
-        <translation>0 результатов найдено.&lt;br&gt;Пожалуйста, попробуйте другой критерий поиска.</translation>
+        <translation>Ничего не найдено. Попробуйте другой запрос.</translation>
     </message>
     <message>
         <source>OTHER SUGGESTIONS</source>
@@ -12111,7 +12111,7 @@ to read</source>
     </message>
     <message>
         <source>Reading this on my %1.</source>
-        <translation>Читаю это на моем %1.</translation>
+        <translation>Читается на моем %1.</translation>
     </message>
     <message>
         <source>Try Kobo</source>
@@ -12126,7 +12126,7 @@ to read</source>
     </message>
     <message>
         <source>Reading this on my %1.</source>
-        <translation>Читаю это на моем %1.</translation>
+        <translation>Читается на моем %1.</translation>
     </message>
     <message>
         <source>Try %1</source>
@@ -12141,7 +12141,7 @@ to read</source>
     </message>
     <message>
         <source>Reading this on my %1.</source>
-        <translation>Читаю это на моем %1.</translation>
+        <translation>Читается на моем %1.</translation>
     </message>
     <message>
         <source>Try %1</source>
@@ -12300,9 +12300,9 @@ to read</source>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
         <translation>
-            <numerusform>%n ЧАС ОСТАЛСЯ</numerusform>
-            <numerusform>%n ЧАСА ОСТАЛОСЬ</numerusform>
-            <numerusform>%n ЧАСОВ ОСТАЛОСЬ</numerusform>
+            <numerusform>%n час остался</numerusform>
+            <numerusform>%n часа осталось</numerusform>
+            <numerusform>%n часов осталось</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -12330,7 +12330,7 @@ to read</source>
     <name>SingleBookStoreWidget</name>
     <message>
         <source>&lt;i&gt;Read more&lt;/i&gt;</source>
-        <translation>&lt;i&gt;Читать далее&lt;/i&gt;</translation>
+        <translation>&lt;i&gt;Читать дальше&lt;/i&gt;</translation>
     </message>
     <message>
         <source>Form</source>
@@ -12342,7 +12342,7 @@ to read</source>
     </message>
     <message>
         <source>No synopsis available for this item.</source>
-        <translation>Нет обзора для этого объекта.</translation>
+        <translation>Нет обзора.</translation>
     </message>
     <message>
         <source>WAS &lt;a style=&apos;text-decoration:line-through;&apos;&gt;%1&lt;/a&gt;</source>
@@ -12396,7 +12396,7 @@ to read</source>
     </message>
     <message>
         <source>Borrow eBooks from your public library</source>
-        <translation>Получить книги из вашей публичной библиотеки</translation>
+        <translation>Взять книги в вашей публичной библиотеке</translation>
     </message>
     <message>
         <source>Browse Kobo Plus books</source>
@@ -12626,7 +12626,7 @@ to read</source>
     </message>
     <message>
         <source>Title</source>
-        <translation> Название</translation>
+        <translation>Название</translation>
     </message>
 </context>
 <context>
@@ -12793,7 +12793,7 @@ to track progress!</source>
     </message>
     <message>
         <source>eBooks</source>
-        <translation>Электронные книги</translation>
+        <translation>Книги</translation>
     </message>
 </context>
 <context>
@@ -13579,7 +13579,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Sync now</source>
-        <translation>Синхронизировать сейчас</translation>
+        <translation>Синхронизировать</translation>
     </message>
     <message>
         <source>Syncing saves your bookmarks, gets you new recommendations, and keeps your eReader up to date.</source>
@@ -13821,7 +13821,7 @@ to track progress!</source>
     <name>TouchScrollBar</name>
     <message>
         <source>Page %1 of %2</source>
-        <translation>&lt;span style=&apos;font-size: 32px;&apos;&gt;Страница %1 из %2&lt;/span&gt;</translation>
+        <translation>Страница %1 из %2</translation>
     </message>
 </context>
 <context>
