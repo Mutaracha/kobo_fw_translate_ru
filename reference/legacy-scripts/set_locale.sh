@@ -8,6 +8,7 @@ CONFIG_DIR=${CONFIG%/*}
 BACKUP="${CONFIG}.bak"
 BACKUP_TMP="${BACKUP}.tmp.$$"
 RULE='/etc/udev/rules.d/set_locale.rules'
+ONBOARD_SCRIPT='/mnt/onboard/.kobo/set_locale.sh'
 FONT_DIR='/usr/local/Qt-5.2.1-arm/lib/fonts'
 LOG='/mnt/onboard/set_locale.log'
 
@@ -196,6 +197,10 @@ record 'Updated CurrentLocale=ru and ExtraLocales=ru_RU.'
 STAGE='remove one-shot udev rule'
 if [ -e "$RULE" ] && ! rm -f "$RULE"; then
     fail "could not remove the one-shot udev rule: $RULE."
+fi
+STAGE='remove installer copy from onboard storage'
+if [ -e "$ONBOARD_SCRIPT" ] && ! rm -f "$ONBOARD_SCRIPT"; then
+    fail "could not remove the installer copy from onboard storage: $ONBOARD_SCRIPT."
 fi
 STAGE='remove one-shot installer'
 if [ -e "$0" ] && ! rm -f "$0"; then
