@@ -864,7 +864,7 @@
     </message>
     <message>
         <source>Manage downloads</source>
-        <translation>Управление загрузками</translation>
+        <translation>Управление файлами</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -5713,7 +5713,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Manage downloads</source>
-        <translation>Управление загрузками</translation>
+        <translation>Управление файлами</translation>
     </message>
 </context>
 <context>
@@ -7999,7 +7999,7 @@ Please check your connection and try again.</source>
     <name>N3SettingsLibraryController</name>
     <message>
         <source>Manage downloads</source>
-        <translation>Управление загрузками</translation>
+        <translation>Управление файлами</translation>
     </message>
 </context>
 <context>
@@ -8050,7 +8050,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Imported items</source>
-        <translation>Импортированные книги</translation>
+        <translation>Сторонние книги</translation>
     </message>
     <message>
         <source>On</source>
@@ -8557,7 +8557,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Manage downloads</source>
-        <translation>Управление загрузками</translation>
+        <translation>Управление файлами</translation>
     </message>
     <message>
         <source>OverDrive</source>
@@ -13894,7 +13894,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Manage downloads</source>
-        <translation>Управление загрузками</translation>
+        <translation>Управление файлами</translation>
     </message>
     <message>
         <source>Not enough storage</source>
