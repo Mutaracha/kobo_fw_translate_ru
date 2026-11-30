@@ -1964,7 +1964,7 @@ to go</source>
     </message>
     <message>
         <source>%1% Read</source>
-        <translation>%1% прочли</translation>
+        <translation>Чтение: %1%</translation>
     </message>
     <message numerus="yes">
         <source>%n MIN READ</source>
@@ -1984,7 +1984,7 @@ to go</source>
     </message>
     <message>
         <source>Finished</source>
-        <translation>Прочитано</translation>
+        <translation>Закончена</translation>
     </message>
     <message>
         <source>IN DOWNLOAD QUEUE</source>
@@ -2008,7 +2008,7 @@ to go</source>
     </message>
     <message>
         <source>Unread</source>
-        <translation>Не прочитано</translation>
+        <translation>Не начата</translation>
     </message>
 </context>
 <context>
@@ -5619,7 +5619,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Finished</source>
-        <translation>Прочитано</translation>
+        <translation>Закончена</translation>
     </message>
     <message>
         <source>Google Drive</source>
@@ -5627,7 +5627,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Imported</source>
-        <translation>Импортированные</translation>
+        <translation>Свои файлы</translation>
     </message>
     <message>
         <source>Liked</source>
@@ -5659,7 +5659,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Unread</source>
-        <translation>Непрочитано</translation>
+        <translation>Не начата</translation>
     </message>
     <message>
         <source>eBooks</source>
@@ -12295,7 +12295,7 @@ to read</source>
     </message>
     <message>
         <source>%1% Read</source>
-        <translation>%1% прочли</translation>
+        <translation>Чтение: %1%</translation>
     </message>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
