@@ -2,7 +2,7 @@
 
 Здесь перечислены только группы, в которых одинаковая исходная строка по-прежнему имеет разные переводы. Контексты помогают оценить, оправдано ли различие грамматикой или назначением элемента. Согласованные варианты синхронизированы и здесь больше не повторяются.
 
-Всего групп для проверки: **14**. Автоматически переводы не менялись.
+Всего групп для проверки: **17**. Автоматически переводы не менялись.
 
 ## 1. `Added %1`
 
@@ -68,7 +68,20 @@
 - **EditShelfController** → Управление коллекцией
 - **LibraryViewMenuController** → Управление коллекциями
 
-## 10. `Name`
+## 10. `Mark as finished`
+
+- **BulkMarkAsDialog** → Законченную
+- **MarkAsFinishedActionProxy** → В прочитанные
+- **MarkAsFinishedDialogController** → В прочитанные
+- **QObject** → В прочитанные
+
+## 11. `Mark as unread`
+
+- **BulkMarkAsDialog** → Не начатую
+- **MarkAsUnreadActionProxy** → В непрочитанные
+- **MarkAsUnreadDialogController** → В непрочитанные
+
+## 12. `Name`
 
 - **AuthorsListSortMenuController** → Имя
 - **AuthorsListView** → Имя
@@ -79,7 +92,7 @@
 - **GDriveSortMenuController** → Название
 - **GDriveView** → Название
 
-## 11. `Off`
+## 13. `Off`
 
 - **AdvancedFontSettingsView** → Нет
 - **N3SettingsReadingView** → Откл
@@ -88,7 +101,7 @@
 - **ReadingMenuFontSettingsView** → Нет
 - **SettingItemWithToggleSwitch** → Откл
 
-## 12. `Save`
+## 14. `Save`
 
 - **AddToShelfView** → Сохранить
 - **AnnotationInputController** → Сохр.
@@ -106,12 +119,21 @@
 - **ScribbleFooter** → Сохранить
 - **StoreSearchViewMenuController** → Сохранить
 
-## 13. `Series`
+## 15. `Series`
 
 - **LibrarySubNavView** → Серии
 - **SortMenuController** →  Серия
 
-## 14. `You can restore these items on kobo.com from your Archive.`
+## 16. `Sync now`
+
+- **MissingBooksSyncPage** → Синхронизировать
+- **N3ReaderOpener** → Синхронизировать
+- **OverDriveWorkflowManager** → Синхронизировать
+- **SubscriptionWorkflowManager** → Синхронизировать
+- **SyncMenuView** → Выполнить
+- **SyncReminderDialog** → Синхронизировать
+
+## 17. `You can restore these items on kobo.com from your Archive.`
 
 - **RemoveDialog** → Эти объекты можно восстановить из архива на kobo.com.
 - **RemoveDialog** → Этот объект можно восстановить из архива на kobo.com. | Эти объекты можно восстановить из архива на kobo.com. | Эти объекты можно восстановить из архива на kobo.com.

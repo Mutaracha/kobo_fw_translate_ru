@@ -510,7 +510,7 @@
     </message>
     <message>
         <source>Adjust the weight and sharpness of the currently selected font face.</source>
-        <translation>Регулировка толщины и контрастности выбранного шрифта.</translation>
+        <translation>Настройка размера и толщины выбранного шрифта.</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -2143,15 +2143,15 @@ to go</source>
     </message>
     <message>
         <source>Mark as finished</source>
-        <translation>В прочитанные</translation>
+        <translation>Законченную</translation>
     </message>
     <message>
         <source>Mark as unread</source>
-        <translation>В непрочитанные</translation>
+        <translation>Не начатую</translation>
     </message>
     <message>
         <source>You haven&apos;t read the book and want to remove the current bookmark.</source>
-        <translation>Вы не читали эту книгу и хотите удалить текущую закладку.</translation>
+        <translation>Прогресс чтения и все закладки будут удалены.</translation>
     </message>
     <message>
         <source>You&apos;ve completed this book.</source>
@@ -5861,7 +5861,7 @@ Please check your connection and try again.</source>
     <name>ManageBooksView</name>
     <message>
         <source>%1 SELECTED</source>
-        <translation>%1 ВЫБРАНО</translation>
+        <translation>Выбрано: %1</translation>
     </message>
     <message>
         <source>Add to...</source>
@@ -5881,7 +5881,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>SELECT BOOKS TO MANAGE</source>
-        <translation>ВЫБЕРИТЕ КНИГИ ДЛЯ УПРАВЛЕНИЯ</translation>
+        <translation>Выберите книги для действий</translation>
     </message>
     <message>
         <source>Sort: %0</source>
@@ -13421,11 +13421,11 @@ to track progress!</source>
     </message>
     <message>
         <source>Sync now</source>
-        <translation>Синхронизировать</translation>
+        <translation>Выполнить</translation>
     </message>
     <message>
         <source>Sync to download new items and software updates.</source>
-        <translation>Загрузите новые материалы и обновления ПО.</translation>
+        <translation>Синхронизация книг и обновлений системы.</translation>
     </message>
     <message>
         <source>Unable to connect to Kobo services.&lt;br&gt;&lt;br&gt;Sync may not currently be available in your region</source>
