@@ -172,7 +172,7 @@ fi
 
 STAGE='remove selected non-Cyrillic CJK fonts'
 font_count=0
-for font in "$FONT_DIR"/KBJ* "$FONT_DIR/ub_arudjingxihei.ttf"; do
+for font in "$FONT_DIR"/KBJ*; do
     [ -e "$font" ] || [ -L "$font" ] || continue
     font_count=$((font_count + 1))
     if ! rm -f "$font"; then
@@ -181,7 +181,7 @@ for font in "$FONT_DIR"/KBJ* "$FONT_DIR/ub_arudjingxihei.ttf"; do
     record "Removed font file: $font."
 done
 if [ "$font_count" -eq 0 ]; then
-    record "No matching KBJ* or ub_arudjingxihei.ttf files found in $FONT_DIR; treating this as already completed."
+    record "No matching KBJ* files found in $FONT_DIR; treating this as already completed."
 else
     record "Removed $font_count selected CJK font file(s)."
 fi

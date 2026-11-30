@@ -700,7 +700,7 @@
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Недавние</translation>
     </message>
 </context>
 <context>
@@ -715,7 +715,7 @@
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Недавние</translation>
     </message>
 </context>
 <context>
@@ -944,7 +944,7 @@ to go</source>
     </message>
     <message>
         <source>Connecting...</source>
-        <translation>Соединение…</translation>
+        <translation>Подключение</translation>
     </message>
     <message>
         <source>Enable</source>
@@ -1001,7 +1001,7 @@ to go</source>
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Недавние</translation>
     </message>
 </context>
 <context>
@@ -1044,7 +1044,7 @@ to go</source>
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Недавние</translation>
     </message>
     <message>
         <source>Sort: %0</source>
@@ -1407,7 +1407,7 @@ to go</source>
     </message>
     <message>
         <source>OK</source>
-        <translation>OK</translation>
+        <translation>Ок</translation>
     </message>
     <message>
         <source>Please confirm that %0 is the code shown on &quot;%1&quot;.</source>
@@ -1471,7 +1471,7 @@ to go</source>
     </message>
     <message>
         <source>Connect</source>
-        <translation>Подключиться</translation>
+        <translation>Подключить</translation>
     </message>
     <message>
         <source>Disable Software Volume</source>
@@ -1534,7 +1534,7 @@ to go</source>
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Недавние</translation>
     </message>
     <message>
         <source>Scanning...&lt;br/&gt;&lt;br/&gt;Please ensure your bluetooth device is in pairing mode.</source>
@@ -1569,7 +1569,7 @@ to go</source>
     </message>
     <message>
         <source>Connecting...</source>
-        <translation>Соединение…</translation>
+        <translation>Подключение</translation>
     </message>
     <message>
         <source>Connection Failed</source>
@@ -1964,7 +1964,7 @@ to go</source>
     </message>
     <message>
         <source>%1% Read</source>
-        <translation>%1% прочитано</translation>
+        <translation>%1% прочли</translation>
     </message>
     <message numerus="yes">
         <source>%n MIN READ</source>
@@ -1992,7 +1992,7 @@ to go</source>
     </message>
     <message>
         <source>Reading</source>
-        <translation>Читается</translation>
+        <translation>Начатые</translation>
     </message>
     <message>
         <source>TAP TO DOWNLOAD</source>
@@ -2117,7 +2117,7 @@ to go</source>
     <name>BrowseAndRecosMenuController</name>
     <message>
         <source>Recommended</source>
-        <translation>Рекомендуемые</translation>
+        <translation>Рекомендуемое</translation>
     </message>
 </context>
 <context>
@@ -2414,7 +2414,7 @@ to go</source>
     <name>ConvertToPreviewActionProxyWorker</name>
     <message>
         <source>OK</source>
-        <translation>OK</translation>
+        <translation>Ок</translation>
     </message>
     <message>
         <source>Please try again. Error:</source>
@@ -2973,9 +2973,9 @@ to go</source>
     <message numerus="yes">
         <source>%n min(s) to go</source>
         <translation>
-            <numerusform>%n мин. до конца</numerusform>
-            <numerusform>%n мин. до конца</numerusform>
-            <numerusform>%n мин. до конца</numerusform>
+            <numerusform>Ещё %n мин</numerusform>
+            <numerusform>Ещё %n мин</numerusform>
+            <numerusform>Ещё %n мин</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3115,7 +3115,7 @@ to go</source>
     <name>DragonSimilarLibraryView</name>
     <message>
         <source>Connect</source>
-        <translation>Подключиться</translation>
+        <translation>Подключить</translation>
     </message>
     <message>
         <source>Here&apos;s where you&apos;ll find recommendations based on books you&apos;re reading. Looking for something to read?</source>
@@ -3627,7 +3627,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Connecting...</source>
-        <translation>Соединение…</translation>
+        <translation>Подключение</translation>
     </message>
     <message>
         <source>Downloading update</source>
@@ -3917,7 +3917,7 @@ You can check version history and download previous versions on Google Drive.</s
     <name>FoxitPanningMapWidget</name>
     <message>
         <source>Page: %1 of %2</source>
-        <translation>Страница: %1 из %2</translation>
+        <translation>Страница %1 из %2</translation>
     </message>
     <message>
         <source>Zoom: %1%</source>
@@ -4552,7 +4552,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Edit</source>
-        <translation>Редактировать</translation>
+        <translation>Изменить</translation>
     </message>
     <message>
         <source>Finish</source>
@@ -4933,7 +4933,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>OK</source>
-        <translation>OK</translation>
+        <translation>Ок</translation>
     </message>
 </context>
 <context>
@@ -5235,7 +5235,7 @@ Please check your connection and try again.</source>
     <name>InstapaperFinishedMenuController</name>
     <message>
         <source>Archived</source>
-        <translation>Архивировано</translation>
+        <translation>В архиве</translation>
     </message>
     <message>
         <source>Re-added to list</source>
@@ -5701,7 +5701,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>List view</source>
-        <translation>В виде списка</translation>
+        <translation>Список</translation>
     </message>
     <message>
         <source>Manage books</source>
@@ -5765,7 +5765,7 @@ Please check your connection and try again.</source>
     <name>MP3Reader</name>
     <message>
         <source>OK</source>
-        <translation>OK</translation>
+        <translation>Ок</translation>
     </message>
     <message>
         <source>Oops! This document couldn&apos;t be opened.</source>
@@ -6603,7 +6603,7 @@ Please check your connection and try again.</source>
     <name>N3ConfirmationTextEditField</name>
     <message>
         <source> Show password</source>
-        <translation> Показать пароль</translation>
+        <translation>Показать пароль</translation>
     </message>
     <message>
         <source>Show password</source>
@@ -7092,7 +7092,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>OK</source>
-        <translation>OK</translation>
+        <translation>Ок</translation>
     </message>
     <message>
         <source>Redeem a Digital Card</source>
@@ -8120,7 +8120,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Edit</source>
-        <translation>Редактировать</translation>
+        <translation>Изменить</translation>
     </message>
     <message>
         <source>Get started</source>
@@ -8633,7 +8633,7 @@ Please check your connection and try again.</source>
     <name>N3SettingsWirelessView</name>
     <message>
         <source>Connect</source>
-        <translation>Подключиться</translation>
+        <translation>Подключить</translation>
     </message>
     <message>
         <source>Disabling Wi Fi prevents your eReader from connecting to the Internet automatically.</source>
@@ -8716,7 +8716,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>OK</source>
-        <translation>ОК</translation>
+        <translation>Ок</translation>
     </message>
     <message>
         <source>Please reinsert the Micro SD card and tap Sync to continue downloading your items.</source>
@@ -8936,7 +8936,7 @@ Please check your connection and try again.</source>
     <name>NotePreviewWidget</name>
     <message>
         <source>Edit</source>
-        <translation>Редактировать</translation>
+        <translation>Изменить</translation>
     </message>
     <message>
         <source>Note</source>
@@ -9212,7 +9212,7 @@ Please check your connection and try again.</source>
     <name>NotebookSortMenuController</name>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Недавние</translation>
     </message>
     <message>
         <source>Title</source>
@@ -9554,7 +9554,7 @@ Please check your connection and try again.</source>
     <name>OverDriveHoldsCarouselWidget</name>
     <message>
         <source>%0 BOOKS</source>
-        <translation>КНИГ: %0</translation>
+        <translation>%0 КНИГ</translation>
     </message>
     <message>
         <source>Your holds</source>
@@ -9584,7 +9584,7 @@ Please check your connection and try again.</source>
     <name>OverDriveHoldsStoreWidget</name>
     <message>
         <source>Form</source>
-        <translation>Формат</translation>
+        <translation>Форма</translation>
     </message>
 </context>
 <context>
@@ -10213,7 +10213,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>OK</source>
-        <translation>ОК</translation>
+        <translation>Ок</translation>
     </message>
     <message>
         <source>Older</source>
@@ -11051,9 +11051,9 @@ to read</source>
     <message numerus="yes">
         <source>%n min(s) to go</source>
         <translation>
-            <numerusform>%n мин. до конца</numerusform>
-            <numerusform>%n мин. до конца</numerusform>
-            <numerusform>%n мин. до конца</numerusform>
+            <numerusform>Ещё %n мин</numerusform>
+            <numerusform>Ещё %n мин</numerusform>
+            <numerusform>Ещё %n мин</numerusform>
         </translation>
     </message>
     <message>
@@ -11102,7 +11102,7 @@ to read</source>
     </message>
     <message>
         <source>Reading</source>
-        <translation>Чтение</translation>
+        <translation>Начатые</translation>
     </message>
     <message>
         <source>Save to Instapaper</source>
@@ -11149,7 +11149,7 @@ to read</source>
     </message>
     <message>
         <source>Recommended</source>
-        <translation>Рекомендуемые</translation>
+        <translation>Рекомендуемое</translation>
     </message>
 </context>
 <context>
@@ -11168,7 +11168,7 @@ to read</source>
     </message>
     <message>
         <source>Recommended</source>
-        <translation>Рекомендуемые</translation>
+        <translation>Рекомендуемое</translation>
     </message>
     <message>
         <source>Shop Kobo</source>
@@ -11206,7 +11206,7 @@ to read</source>
     </message>
     <message>
         <source>Recommended</source>
-        <translation>Рекомендуемые</translation>
+        <translation>Рекомендуемое</translation>
     </message>
 </context>
 <context>
@@ -11262,7 +11262,7 @@ to read</source>
     </message>
     <message>
         <source>Recommended</source>
-        <translation>Рекомендуемые</translation>
+        <translation>Рекомендуемое</translation>
     </message>
     <message>
         <source>Related Reads</source>
@@ -11479,7 +11479,7 @@ to read</source>
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последний</translation>
+        <translation>Недавние</translation>
     </message>
 </context>
 <context>
@@ -11981,7 +11981,7 @@ to read</source>
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Недавние</translation>
     </message>
     <message>
         <source>Title</source>
@@ -12019,7 +12019,7 @@ to read</source>
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Недавние</translation>
     </message>
     <message>
         <source>Series Title</source>
@@ -12054,7 +12054,7 @@ to read</source>
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Недавние</translation>
     </message>
     <message>
         <source>Series Title</source>
@@ -12598,7 +12598,7 @@ to read</source>
     <name>SortMenuController</name>
     <message>
         <source>Author</source>
-        <translation> Автор</translation>
+        <translation>Автор</translation>
     </message>
     <message>
         <source>Date added</source>
@@ -12618,7 +12618,7 @@ to read</source>
     </message>
     <message>
         <source>Recent</source>
-        <translation> Открытые</translation>
+        <translation>Недавние</translation>
     </message>
     <message>
         <source>Series</source>
@@ -12661,9 +12661,9 @@ to read</source>
     <message numerus="yes">
         <source>%n min(s) to go</source>
         <translation>
-            <numerusform>%n минута осталась</numerusform>
-            <numerusform>%n минуты осталось</numerusform>
-            <numerusform>%n минут осталось</numerusform>
+            <numerusform>Ещё %n мин</numerusform>
+            <numerusform>Ещё %n мин</numerusform>
+            <numerusform>Ещё %n мин</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -12808,7 +12808,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Audiobook</source>
-        <translation>Аудиокниги</translation>
+        <translation>Аудиокнига</translation>
     </message>
     <message>
         <source>Eligible for promo code</source>
@@ -13346,7 +13346,7 @@ to track progress!</source>
     </message>
     <message>
         <source>OK</source>
-        <translation>OK</translation>
+        <translation>Ок</translation>
     </message>
     <message>
         <source>Repair complete</source>
@@ -13452,7 +13452,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Connecting...</source>
-        <translation>Соединение…</translation>
+        <translation>Подключение</translation>
     </message>
     <message>
         <source>Downloading Dropbox files</source>
@@ -13663,7 +13663,7 @@ to track progress!</source>
     <name>TasteProfileDoneController</name>
     <message>
         <source>Recommended</source>
-        <translation>Рекомендуемые</translation>
+        <translation>Рекомендуемое</translation>
     </message>
 </context>
 <context>
@@ -14101,7 +14101,7 @@ to track progress!</source>
     <name>WirelessAddNetworkView</name>
     <message>
         <source> Show password</source>
-        <translation> Показывать пароль</translation>
+        <translation>Показать пароль</translation>
     </message>
     <message>
         <source>%1 password</source>
@@ -14136,7 +14136,7 @@ to track progress!</source>
     <name>WirelessDialogController</name>
     <message>
         <source>Connecting...</source>
-        <translation>Соединение…</translation>
+        <translation>Подключение</translation>
     </message>
     <message>
         <source>Locating known networks</source>
@@ -14237,7 +14237,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Connecting...</source>
-        <translation>Подключение…</translation>
+        <translation>Подключение</translation>
     </message>
     <message>
         <source>No Wi Fi networks found.</source>
@@ -14291,7 +14291,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Connect</source>
-        <translation>Подключиться</translation>
+        <translation>Подключить</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -14412,7 +14412,7 @@ Would you like to continue?</source>
     </message>
     <message>
         <source>Recent</source>
-        <translation>Последние</translation>
+        <translation>Недавние</translation>
     </message>
 </context>
 <context>
@@ -14450,7 +14450,7 @@ Would you like to continue?</source>
     </message>
     <message>
         <source>OK</source>
-        <translation>OK</translation>
+        <translation>Ок</translation>
     </message>
     <message>
         <source>On Sale</source>
