@@ -7806,7 +7806,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Expand your vocabulary by saving words you&apos;ve looked up in the dictionary. You&apos;ll find words you&apos;ve added in More &gt; Activity.</source>
-        <translation>Расширьте словарный запас, сохраняя слова, которые вы искали в словаре. Найдёте их в «Ещё» → «Активность».</translation>
+        <translation>Расширяйте словарный запас, сохраняя слова, которые искали в словаре. Найти их можно в «Ещё» &gt; «Активность».</translation>
     </message>
     <message>
         <source>Find words in a 4x4 grid.</source>
@@ -8058,11 +8058,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Once you’ve marked a %1 book as finished, remove the download from your eReader to free up space:</source>
-        <translation>Удалять копию книги %1 с ридера после прочтения, чтобы освободить память:</translation>
+        <translation>Удалять книги %1 после прочтения для экономии места:</translation>
     </message>
     <message>
         <source>Once you’ve marked a Kobo book as finished, remove the download from your eReader to free up space:</source>
-        <translation>Удалять копию с ридера после прочтения, чтобы освободить память:</translation>
+        <translation>Удалять книги Kobo после прочтения для экономии места:</translation>
     </message>
     <message>
         <source>Remove Instapaper articles from this eReader when you archive them:</source>
@@ -11696,7 +11696,7 @@ to read</source>
     <name>ScribbleFooter</name>
     <message>
         <source>Clear</source>
-        <translation>Очистить</translation>
+        <translation>Очист.</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -11704,15 +11704,15 @@ to read</source>
     </message>
     <message>
         <source>Redo</source>
-        <translation>Повторить</translation>
+        <translation>Повтор</translation>
     </message>
     <message>
         <source>Refresh</source>
-        <translation>Обновить</translation>
+        <translation>Обнов.</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation>Сохранить</translation>
+        <translation>Сохр.</translation>
     </message>
     <message>
         <source>Undo</source>

@@ -2,7 +2,7 @@
 
 Здесь перечислены только группы, в которых одинаковая исходная строка по-прежнему имеет разные переводы. Контексты помогают оценить, оправдано ли различие грамматикой или назначением элемента. Согласованные варианты синхронизированы и здесь больше не повторяются.
 
-Всего групп для проверки: **17**. Автоматически переводы не менялись.
+Всего групп для проверки: **19**. Автоматически переводы не менялись.
 
 ## 1. `Added %1`
 
@@ -14,7 +14,12 @@
 - **AdvancedFontSettingsController** → Тонкие настройки
 - **ReadingMenuFontSettingsView** → Настройка
 
-## 3. `Date added`
+## 3. `Clear`
+
+- **ScribbleFooter** → Очист.
+- **StoreSearchViewMenuController** → Очистить
+
+## 4. `Date added`
 
 - **DropboxSortMenuController** → Дата добавления
 - **DropboxView** → Дата добавления
@@ -24,7 +29,7 @@
 - **SeriesBooksSortMenuController** → Дата добавления
 - **SortMenuController** →  Дата
 
-## 4. `Edit`
+## 5. `Edit`
 
 - **IInkBlockMenuController** → Изменить
 - **N3SettingsBluetoothView** → Изменить
@@ -34,13 +39,13 @@
 - **NotePreviewWidget** → Изменить
 - **ThisBookMenuController** → Правка
 
-## 5. `Factory reset`
+## 6. `Factory reset`
 
 - **DemoModeManager** → Сброс до заводских настроек
 - **MissingBooksFactoryResetPage** → Сброс до заводских настроек
 - **N3SettingsDeviceInformationView** → Сброс
 
-## 6. `File size`
+## 7. `File size`
 
 - **DropboxSortMenuController** → Размер файла
 - **DropboxView** → Размер файла
@@ -49,7 +54,7 @@
 - **SeriesBooksSortMenuController** → Размер файла
 - **SortMenuController** →  Размер
 
-## 7. `File type`
+## 8. `File type`
 
 - **DropboxSortMenuController** → Тип файла
 - **DropboxView** → Тип файла
@@ -58,30 +63,30 @@
 - **SeriesBooksSortMenuController** → Тип файла
 - **SortMenuController** →  Тип
 
-## 8. `Go`
+## 9. `Go`
 
 - **N3BrowserController** → Перейти
 - **SearchKeyboardController** → Поиск
 
-## 9. `Manage collection`
+## 10. `Manage collection`
 
 - **EditShelfController** → Управление коллекцией
 - **LibraryViewMenuController** → Управление коллекциями
 
-## 10. `Mark as finished`
+## 11. `Mark as finished`
 
 - **BulkMarkAsDialog** → Законченную
 - **MarkAsFinishedActionProxy** → В прочитанные
 - **MarkAsFinishedDialogController** → В прочитанные
 - **QObject** → В прочитанные
 
-## 11. `Mark as unread`
+## 12. `Mark as unread`
 
 - **BulkMarkAsDialog** → Не начатую
 - **MarkAsUnreadActionProxy** → В непрочитанные
 - **MarkAsUnreadDialogController** → В непрочитанные
 
-## 12. `Name`
+## 13. `Name`
 
 - **AuthorsListSortMenuController** → Имя
 - **AuthorsListView** → Имя
@@ -92,7 +97,7 @@
 - **GDriveSortMenuController** → Название
 - **GDriveView** → Название
 
-## 13. `Off`
+## 14. `Off`
 
 - **AdvancedFontSettingsView** → Нет
 - **N3SettingsReadingView** → Откл
@@ -101,7 +106,16 @@
 - **ReadingMenuFontSettingsView** → Нет
 - **SettingItemWithToggleSwitch** → Откл
 
-## 14. `Save`
+## 15. `Refresh`
+
+- **ArticlesViewMenuController** → Обновить
+- **DropboxView** → Обновить
+- **DropboxViewMenuController** → Обновить
+- **GDriveView** → Обновить
+- **GDriveViewMenuController** → Обновить
+- **ScribbleFooter** → Обнов.
+
+## 16. `Save`
 
 - **AddToShelfView** → Сохранить
 - **AnnotationInputController** → Сохр.
@@ -116,15 +130,15 @@
 - **IInkRenameNoteController** → Сохранить
 - **ManageDictionariesView** → Сохранить
 - **OverDriveEmailController** → Сохранить
-- **ScribbleFooter** → Сохранить
+- **ScribbleFooter** → Сохр.
 - **StoreSearchViewMenuController** → Сохранить
 
-## 15. `Series`
+## 17. `Series`
 
 - **LibrarySubNavView** → Серии
 - **SortMenuController** →  Серия
 
-## 16. `Sync now`
+## 18. `Sync now`
 
 - **MissingBooksSyncPage** → Синхронизировать
 - **N3ReaderOpener** → Синхронизировать
@@ -133,7 +147,7 @@
 - **SyncMenuView** → Выполнить
 - **SyncReminderDialog** → Синхронизировать
 
-## 17. `You can restore these items on kobo.com from your Archive.`
+## 19. `You can restore these items on kobo.com from your Archive.`
 
 - **RemoveDialog** → Эти объекты можно восстановить из архива на kobo.com.
 - **RemoveDialog** → Этот объект можно восстановить из архива на kobo.com. | Эти объекты можно восстановить из архива на kobo.com. | Эти объекты можно восстановить из архива на kobo.com.
