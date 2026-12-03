@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'translated/*/trans_ru.qm'
+      - 'translated/*/trans_ru.ts'
+      - 'py_script/ts2qm.py'
+      - 'py_script/qmwrite.py'
       - 'patch/fonts/*.ttf'
       - 'patch/font_hook/**'
       - 'scripts/build_font_hook.sh'
@@ -30,15 +33,19 @@ jobs:
         run: |
           version=$(find translated -mindepth 1 -maxdepth 1 -type d -printf '%f\n' |
             grep -Ex '[0-9]+(\.[0-9]+)+' | sort -V | tail -n 1)
-          test -s "translated/$version/trans_ru.qm" || { echo "Missing trans_ru.qm for $version" >&2; exit 1; }
+          test -s "translated/$version/trans_ru.ts" || { echo "Missing trans_ru.ts for $version" >&2; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Compile latest TS translation to QM
+        env:
+          VERSION: ${{ steps.latest.outputs.version }}
+        run: python3 py_script/ts2qm.py "translated/$VERSION/trans_ru.ts" "$RUNNER_TEMP/trans_ru.qm"
       - name: Build NickelHook eight-font diagnostic plugin
         run: ./scripts/build_font_hook.sh
       - name: Package translation, hyphenation dictionary, fonts and plugin
         env:
           VERSION: ${{ steps.latest.outputs.version }}
           FONT_HOOK_LIB: ${{ github.workspace }}/patch/font_hook/librufont.so
-        run: ./scripts/build_patch.sh "translated/$VERSION/trans_ru.qm" "$RUNNER_TEMP/KoboRoot.tgz"
+        run: ./scripts/build_patch.sh "$RUNNER_TEMP/trans_ru.qm" "$RUNNER_TEMP/KoboRoot.tgz"
       - uses: actions/upload-artifact@v6
         with:
           name: KoboRoot-${{ steps.latest.outputs.version }}

@@ -2143,11 +2143,11 @@ to go</source>
     </message>
     <message>
         <source>Mark as finished</source>
-        <translation>К законченным</translation>
+        <translation>Законченную</translation>
     </message>
     <message>
         <source>Mark as unread</source>
-        <translation>К неначатым</translation>
+        <translation>Не начатую</translation>
     </message>
     <message>
         <source>You haven&apos;t read the book and want to remove the current bookmark.</source>
@@ -5611,7 +5611,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Downloaded</source>
-        <translation>Загруженные</translation>
+        <translation>Загружено</translation>
     </message>
     <message>
         <source>Filter: %0</source>
