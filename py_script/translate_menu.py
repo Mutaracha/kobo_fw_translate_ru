@@ -212,8 +212,6 @@ def action(choice):
         print(f'{lines[-1]}\nОтчёт: {report}')
     elif choice == '6':
         plugin = Path('patch/font_hook/librufont.so')
-        if not plugin.is_file():
-            subprocess.run([Path('scripts/build_font_hook.sh')], check=True)
         output = Path('build') / f'KoboRoot-{version}.tgz'
         subprocess.run([sys.executable, Path('scripts/build_patch.py'),
                         Path('translated') / version / 'trans_ru.qm', output,

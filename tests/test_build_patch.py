@@ -39,6 +39,8 @@ class LocalPatchBuildTests(unittest.TestCase):
                                  b'test-plugin')
                 font_entries = [n for n in names if n.startswith('./root/fonts/')]
                 self.assertEqual(len(font_entries), 8)
+                self.assertEqual(archive.extractfile('./root/fonts/georgia.ttf').read(),
+                                 (ROOT / 'patch/fonts/literata_as_georgia/georgia.ttf').read_bytes())
                 self.assertFalse(any('/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts/' in n for n in names))
                 script = archive.getmember('./root/set_locale.sh')
                 rule = archive.getmember('./etc/udev/rules.d/set_locale.rules')

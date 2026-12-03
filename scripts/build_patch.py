@@ -6,9 +6,16 @@ from pathlib import Path
 import tarfile
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT_NAMES = ('Avenir.ttf', 'Avenir-Bold.ttf', 'Avenir-Italic.ttf',
-              'Avenir-BoldItalic.ttf', 'georgia.ttf', 'georgiab.ttf',
-              'georgiai.ttf', 'georgiaz.ttf')
+FONT_FILES = (
+    ('Avenir.ttf', 'Avenir.ttf'),
+    ('Avenir-Bold.ttf', 'Avenir-Bold.ttf'),
+    ('Avenir-Italic.ttf', 'Avenir-Italic.ttf'),
+    ('Avenir-BoldItalic.ttf', 'Avenir-BoldItalic.ttf'),
+    ('literata_as_georgia/georgia.ttf', 'georgia.ttf'),
+    ('literata_as_georgia/georgiab.ttf', 'georgiab.ttf'),
+    ('literata_as_georgia/georgiai.ttf', 'georgiai.ttf'),
+    ('literata_as_georgia/georgiaz.ttf', 'georgiaz.ttf'),
+)
 STAGED_FONTS = 'root/fonts'
 
 
@@ -18,11 +25,12 @@ def build(qm, output, font_hook):
     if not qm.is_file():
         raise FileNotFoundError(qm)
     if not font_hook.is_file():
-        raise FileNotFoundError(f'NickelHook plugin not built: {font_hook}; run scripts/build_font_hook.sh first')
+        raise FileNotFoundError(f'Prebuilt NickelHook plugin is missing: {font_hook}; restore the tracked binary or build it with scripts/build_font_hook.sh')
     files = [(qm, 'usr/local/Kobo/translations/trans_ru.qm'),
              (font_hook, 'usr/local/Kobo/imageformats/librufont.so'),
              (ROOT / 'patch/hyphenDicts/hyph_ru.dic', 'usr/local/Kobo/hyphenDicts/hyph_ru.dic')]
-    files += [(ROOT / 'patch/fonts' / name, f'{STAGED_FONTS}/{name}') for name in FONT_NAMES]
+    files += [(ROOT / 'patch/fonts' / source, f'{STAGED_FONTS}/{destination}')
+              for source, destination in FONT_FILES]
     files += [
         (ROOT / 'reference/legacy-scripts/set_locale.sh', 'root/set_locale.sh'),
         (ROOT / 'reference/legacy-scripts/set_locale.rules', 'etc/udev/rules.d/set_locale.rules'),

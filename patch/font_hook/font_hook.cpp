@@ -138,15 +138,17 @@ static int register_custom_fonts() {
     file_log("registration finished: %d/%u files", registered, font_count);
     if (registered != static_cast<int>(font_count))
         g_registration_failed = true;
+
     if (g_registration_failed)
         write_error_log();
-    nh_log("custom application-font registration finished: %d/%u files", registered, font_count);
+    nh_log("custom application-font registration finished: %d/%u files",
+           registered, font_count);
     return 0;
 }
 
 static struct nh_info font_hook_info = {
     .name = "ru-font-runtime",
-    .desc = "Registers eight user fonts; writes /mnt/onboard/ru-font-hook.log only on failure",
+    .desc = "Registers Avenir and Literata glyphs under Georgia; logs failures only",
     .uninstall_flag = "/mnt/onboard/.kobo/disable_ru_georgia_hook",
     .uninstall_xflag = nullptr,
     .failsafe_delay = 15,
