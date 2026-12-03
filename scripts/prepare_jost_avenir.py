@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build Avenir Next-named NV Jost faces, borrowing only Cyrillic и/й outlines.
 
-The borrowed Avenir Next outlines are fitted to each NV Jost и's bounds; NV
-Jost advances, side bearings, weights, and every other glyph remain unchanged.
+The borrowed Avenir Next outlines are fitted to NV Jost bounds; the breve on й
+is fitted independently to retain NV Jost's total glyph height. NV Jost advances,
+side bearings, weights, and every other glyph remain unchanged.
 Requires fontTools only for this development-time generation step.
 """
 from copy import deepcopy
@@ -48,9 +49,16 @@ def replace_i_and_short_i(target, source):
     target_glyf = target['glyf']
     source_glyf = source['glyf']
     target_i = target_glyf['uni0438']
+    target_short_i = target_glyf['uni0439']
     source_i = source_glyf['uni0438']
     target_bounds = (target_i.xMin, target_i.yMin, target_i.xMax, target_i.yMax)
     source_bounds = (source_i.xMin, source_i.yMin, source_i.xMax, source_i.yMax)
+    target_y_coords, target_y_ends, _ = target_short_i.getCoordinates(target_glyf)
+    if len(target_y_ends) < 2:
+        raise ValueError('NV Jost й must have a separate breve contour')
+    target_breve_points = target_y_coords[target_y_ends[-2] + 1:target_y_ends[-1] + 1]
+    target_breve_min = min(y for _, y in target_breve_points)
+    target_breve_max = max(y for _, y in target_breve_points)
     target_width = target_bounds[2] - target_bounds[0]
     source_width = source_bounds[2] - source_bounds[0]
     target_height = target_bounds[3] - target_bounds[1]
@@ -62,7 +70,12 @@ def replace_i_and_short_i(target, source):
         coords, end_points, flags = get_expanded(source, glyph_name)
         if glyph_name == 'uni0439' and len(end_points) < 2:
             raise ValueError('Avenir Next й must have a separate breve contour')
-        body_contours = len(end_points) if glyph_name == 'uni0438' else len(end_points) - 1
+        body_contours = len(source_glyf['uni0438'].getCoordinates(source_glyf)[1])
+        if glyph_name == 'uni0439' and len(end_points) <= body_contours:
+            raise ValueError('Avenir Next й must have a separate breve contour')
+        source_breve_points = coords[end_points[body_contours - 1] + 1:end_points[body_contours] + 1] if glyph_name == 'uni0439' else []
+        source_breve_min = min(y for _, y in source_breve_points) if source_breve_points else 0
+        source_breve_max = max(y for _, y in source_breve_points) if source_breve_points else 0
         result = Glyph()
         result.numberOfContours = len(end_points)
         result.coordinates = deepcopy(coords)
@@ -75,11 +88,15 @@ def replace_i_and_short_i(target, source):
             for point_index in range(point_start, point_end + 1):
                 x, y = coords[point_index]
                 x = target_bounds[0] + round((x - source_bounds[0]) * target_width / source_width)
-                if contour_index < body_contours:
+                if contour_index < body_contours or y <= source_bounds[3]:
                     y = target_bounds[1] + round((y - source_bounds[1]) * target_height / source_height)
                 else:
-                    # Position breve relative to the top of и, retaining Avenir's gap.
-                    y = target_bounds[3] + round((y - source_bounds[3]) * target_height / source_height)
+                    # Fit the breve independently so й keeps NV Jost's total height.
+                    breve_height = source_breve_max - source_breve_min
+                    target_breve_height = target_breve_max - target_breve_min
+                    if breve_height <= 0:
+                        raise ValueError('Avenir Next й breve has invalid height')
+                    y = target_breve_min + round((y - source_breve_min) * target_breve_height / breve_height)
                 result.coordinates[point_index] = (x, y)
             point_start = point_end + 1
         result.recalcBounds(target_glyf)
