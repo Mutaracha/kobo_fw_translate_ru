@@ -27,55 +27,73 @@ static const char *const kFontPaths[] = {
     "/mnt/onboard/.kobo/fonts/georgiaz.ttf",
 };
 
-static void file_log(const char *format, ...) {
-    const int fd = open(kLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
-    if (fd < 0) {
-        nh_log("cannot open debug log %s: %s", kLogPath, strerror(errno));
-        return;
-    }
+static char g_log_buffer[16384];
+static size_t g_log_used = 0;
+static bool g_registration_failed = false;
 
-    char line[1024];
+static void file_log(const char *format, ...) {
+    if (g_log_used >= sizeof(g_log_buffer) - 2)
+        return;
+
     const time_t now = time(nullptr);
     struct tm tm_now;
     char timestamp[32] = "unknown-time";
     if (localtime_r(&now, &tm_now))
         strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", &tm_now);
 
-    int used = snprintf(line, sizeof(line), "%s ", timestamp);
-    if (used < 0 || static_cast<size_t>(used) >= sizeof(line)) {
-        close(fd);
+    const int prefix = snprintf(g_log_buffer + g_log_used,
+                                sizeof(g_log_buffer) - g_log_used,
+                                "%s ", timestamp);
+    if (prefix < 0 || static_cast<size_t>(prefix) >= sizeof(g_log_buffer) - g_log_used)
         return;
-    }
+    g_log_used += static_cast<size_t>(prefix);
 
     va_list args;
     va_start(args, format);
-    const int message_len = vsnprintf(line + used, sizeof(line) - used - 1, format, args);
+    const int message_len = vsnprintf(g_log_buffer + g_log_used,
+                                      sizeof(g_log_buffer) - g_log_used - 1,
+                                      format, args);
     va_end(args);
-    if (message_len >= 0) {
-        size_t len = static_cast<size_t>(used) + static_cast<size_t>(message_len);
-        if (len >= sizeof(line) - 1)
-            len = sizeof(line) - 2;
-        line[len++] = '\n';
-        size_t written = 0;
-        while (written < len) {
-            const ssize_t result = write(fd, line + written, len - written);
-            if (result < 0 && errno == EINTR)
-                continue;
-            if (result <= 0)
-                break;
-            written += static_cast<size_t>(result);
+    if (message_len < 0)
+        return;
+
+    size_t len = static_cast<size_t>(message_len);
+    if (len >= sizeof(g_log_buffer) - g_log_used - 1)
+        len = sizeof(g_log_buffer) - g_log_used - 2;
+    g_log_used += len;
+    g_log_buffer[g_log_used++] = '\n';
+    g_log_buffer[g_log_used] = '\0';
+}
+
+static void write_error_log() {
+    const int fd = open(kLogPath, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd < 0) {
+        nh_log("cannot open error log %s: %s", kLogPath, strerror(errno));
+        return;
+    }
+
+    size_t written = 0;
+    while (written < g_log_used) {
+        const ssize_t result = write(fd, g_log_buffer + written, g_log_used - written);
+        if (result < 0 && errno == EINTR)
+            continue;
+        if (result <= 0) {
+            nh_log("cannot finish writing error log %s: %s", kLogPath, strerror(errno));
+            break;
         }
+        written += static_cast<size_t>(result);
     }
     close(fd);
 }
 
-static int register_custom_georgia() {
+static int register_custom_fonts() {
     file_log("plugin init entered; pid=%ld", static_cast<long>(getpid()));
-    nh_log("ru-georgia debug init entered; file log: %s", kLogPath);
+    nh_log("ru-font init entered; error log path: %s", kLogPath);
 
     if (!QCoreApplication::instance()) {
-        file_log("Qt application is not ready; registration skipped");
-        nh_log("Qt application is not ready; skipping Georgia font registration");
+        file_log("ERROR: Qt application is not ready; registration skipped");
+        write_error_log();
+        nh_log("Qt application is not ready; skipping font registration");
         return 0;
     }
     file_log("Qt application instance=%p", static_cast<void *>(QCoreApplication::instance()));
@@ -86,7 +104,8 @@ static int register_custom_georgia() {
         const QString path = QString::fromUtf8(kFontPaths[i]);
         const QFileInfo info(path);
         if (!info.exists() || !info.isFile() || !info.isReadable()) {
-            file_log("font unavailable: path=%s exists=%d file=%d readable=%d",
+            g_registration_failed = true;
+            file_log("ERROR: font unavailable: path=%s exists=%d file=%d readable=%d",
                      kFontPaths[i], info.exists(), info.isFile(), info.isReadable());
             nh_log("custom font is missing or unreadable: %s", kFontPaths[i]);
             continue;
@@ -96,8 +115,9 @@ static int register_custom_georgia() {
                  static_cast<long long>(info.size()));
         const int id = QFontDatabase::addApplicationFont(path);
         if (id < 0) {
-            file_log("Qt registration failed: path=%s id=%d", kFontPaths[i], id);
-            nh_log("Qt could not register custom Georgia file: %s", kFontPaths[i]);
+            g_registration_failed = true;
+            file_log("ERROR: Qt registration failed: path=%s id=%d", kFontPaths[i], id);
+            nh_log("Qt could not register custom font file: %s", kFontPaths[i]);
             continue;
         }
 
@@ -107,19 +127,26 @@ static int register_custom_georgia() {
             file_log("registered: path=%s id=%d family[%d]=%s", kFontPaths[i], id,
                      family_index, family_utf8.constData());
         }
-        if (families.isEmpty())
-            file_log("registered: path=%s id=%d but Qt returned no family", kFontPaths[i], id);
-        ++registered;
+        if (families.isEmpty()) {
+            g_registration_failed = true;
+            file_log("ERROR: Qt returned no family: path=%s id=%d", kFontPaths[i], id);
+        } else {
+            ++registered;
+        }
     }
 
     file_log("registration finished: %d/%u files", registered, font_count);
+    if (registered != static_cast<int>(font_count))
+        g_registration_failed = true;
+    if (g_registration_failed)
+        write_error_log();
     nh_log("custom application-font registration finished: %d/%u files", registered, font_count);
     return 0;
 }
 
 static struct nh_info font_hook_info = {
     .name = "ru-font-runtime",
-    .desc = "Debug build: logs registration of eight user fonts to /mnt/onboard/ru-font-hook.log",
+    .desc = "Registers eight user fonts; writes /mnt/onboard/ru-font-hook.log only on failure",
     .uninstall_flag = "/mnt/onboard/.kobo/disable_ru_georgia_hook",
     .uninstall_xflag = nullptr,
     .failsafe_delay = 15,
@@ -129,7 +156,7 @@ static struct nh_hook font_hook_hooks[] = {{0}};
 static struct nh_dlsym font_hook_dlsym[] = {{0}};
 
 NickelHook(
-    .init = &register_custom_georgia,
+    .init = &register_custom_fonts,
     .info = &font_hook_info,
     .hook = font_hook_hooks,
     .dlsym = font_hook_dlsym,

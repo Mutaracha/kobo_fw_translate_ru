@@ -16,7 +16,8 @@ class LocalPatchBuildTests(unittest.TestCase):
         self.assertIn('./etc/udev/rules.d/set_locale.rules', names)
         script = archive.extractfile('./root/set_locale.sh').read().decode()
         self.assertIn('ExtraLocales=ru_RU', script)
-        self.assertIn('/usr/local/Kobo/imageformats/librugeorgia.so', script)
+        self.assertIn('/mnt/onboard/ru-font-hook.log', script)
+        self.assertNotIn('/usr/local/Kobo/imageformats/librugeorgia.so', script)
         self.assertEqual(archive.extractfile('./etc/udev/rules.d/set_locale.rules').read().decode().strip(),
                          'KERNEL=="loop0", RUN+="/root/set_locale.sh"')
 
@@ -73,14 +74,12 @@ class LocalPatchBuildTests(unittest.TestCase):
             stage_fonts = root / 'root/fonts'
             installer = root / 'root/set_locale.sh'
             system_font_dir = root / 'system/fonts'
-            old_plugin_dir = root / 'system/imageformats'
-            old_plugin = old_plugin_dir / 'librugeorgia.so'
+            old_debug_log = onboard / 'ru-font-hook.log'
             config.parent.mkdir(parents=True)
             rules.parent.mkdir(parents=True)
             stage_fonts.mkdir(parents=True)
             system_font_dir.mkdir(parents=True)
-            old_plugin_dir.mkdir(parents=True)
-            old_plugin.write_bytes(b'obsolete-hook')
+            old_debug_log.write_text('temporary debug output', encoding='utf-8')
             config.write_text('[ApplicationPreferences]\nCurrentLocale=en\nExtraLocales=en\n', encoding='utf-8')
             rules.write_text('rule\n', encoding='utf-8')
             original_system_font = system_font_dir / 'georgia.ttf'
@@ -95,7 +94,6 @@ class LocalPatchBuildTests(unittest.TestCase):
             script = script.replace('/mnt/onboard', str(onboard))
             script = script.replace('/etc/udev/rules.d/set_locale.rules', str(rules))
             script = script.replace('/root/fonts', str(stage_fonts))
-            script = script.replace('/usr/local/Kobo/imageformats/librugeorgia.so', str(old_plugin))
             script = script.replace('/root/set_locale.sh', str(installer))
             installer.write_text(script, encoding='utf-8')
             installer.chmod(0o755)
@@ -110,7 +108,7 @@ class LocalPatchBuildTests(unittest.TestCase):
                 self.assertEqual((user_fonts / name).read_bytes(), ('custom-' + name).encode())
             self.assertEqual(original_system_font.read_bytes(), b'firmware-font')
             self.assertFalse(stage_fonts.exists())
-            self.assertFalse(old_plugin.exists())
+            self.assertFalse(old_debug_log.exists())
             self.assertFalse(installer.exists())
             self.assertFalse(rules.exists())
             self.assertFalse(Path(str(config) + '.bak').exists())
