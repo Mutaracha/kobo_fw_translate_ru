@@ -14,6 +14,13 @@ extracted-qm/
 
 # Local patch builds and per-version translation diagnostics.
 /build/
+/patch/font_hook/librugeorgia.so
+/patch/font_hook/font_hook.o
+/patch/font_hook/NickelHook/nh.o
+/patch/font_hook/NickelHook/nhplugin.json
+/patch/font_hook/NickelHook/nhplugin.moc
+/patch/font_hook/NickelHook/nhplugin.moc.o
+/patch/font_hook/font_hook_KoboRoot.tgz
 
 # Length diagnosis reports.
 /reports/

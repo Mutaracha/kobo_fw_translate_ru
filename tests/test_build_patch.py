@@ -21,13 +21,19 @@ class LocalPatchBuildTests(unittest.TestCase):
     def test_builder_packages_translation_dictionary_and_all_fonts(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'KoboRoot.tgz'
+            hook = Path(tmp) / 'librugeorgia.so'
+            hook.write_bytes(b'test-plugin')
             subprocess.run([sys.executable, ROOT / 'scripts/build_patch.py',
-                            ROOT / 'translated/4.38.23852/trans_ru.qm', output], check=True)
+                            ROOT / 'translated/4.38.23852/trans_ru.qm', output,
+                            '--font-hook', hook], check=True)
             with tarfile.open(output, 'r:gz') as archive:
                 names = archive.getnames()
-                self.assertEqual(len(names), 12)
+                self.assertEqual(len(names), 13)
                 self.assertIn('./usr/local/Kobo/translations/trans_ru.qm', names)
                 self.assertIn('./usr/local/Kobo/hyphenDicts/hyph_ru.dic', names)
+                self.assertIn('./usr/local/Kobo/imageformats/librugeorgia.so', names)
+                self.assertEqual(archive.extractfile('./usr/local/Kobo/imageformats/librugeorgia.so').read(),
+                                 b'test-plugin')
                 font_entries = [n for n in names if n.startswith('./root/fonts/')]
                 self.assertEqual(len(font_entries), 8)
                 self.assertFalse(any('/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts/' in n for n in names))
@@ -43,11 +49,16 @@ class LocalPatchBuildTests(unittest.TestCase):
     def test_ci_shell_builder_includes_locale_hook(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'KoboRoot.tgz'
+            hook = Path(tmp) / 'librugeorgia.so'
+            hook.write_bytes(b'test-plugin')
+            env = dict(__import__('os').environ, FONT_HOOK_LIB=str(hook))
             subprocess.run([ROOT / 'scripts/build_patch.sh',
-                            ROOT / 'translated/4.38.23852/trans_ru.qm', output], check=True)
+                            ROOT / 'translated/4.38.23852/trans_ru.qm', output],
+                           check=True, env=env)
             with tarfile.open(output, 'r:gz') as archive:
                 self.assert_locale_payload(archive)
                 self.assertEqual(sum(n.startswith('./root/fonts/') for n in archive.getnames()), 8)
+                self.assertIn('./usr/local/Kobo/imageformats/librugeorgia.so', archive.getnames())
                 self.assertFalse(any('/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts/' in n
                                      for n in archive.getnames()))
 
