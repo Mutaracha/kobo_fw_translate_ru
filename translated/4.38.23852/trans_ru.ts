@@ -1992,7 +1992,7 @@ to go</source>
     </message>
     <message>
         <source>Reading</source>
-        <translation>Начатые</translation>
+        <translation>Читаемая</translation>
     </message>
     <message>
         <source>TAP TO DOWNLOAD</source>
@@ -5611,7 +5611,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Downloaded</source>
-        <translation>Загружено</translation>
+        <translation>Загруженные</translation>
     </message>
     <message>
         <source>Filter: %0</source>
@@ -5655,7 +5655,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Reading</source>
-        <translation>Начатые</translation>
+        <translation>Читаемая</translation>
     </message>
     <message>
         <source>Unread</source>
@@ -5944,7 +5944,7 @@ Please check your connection and try again.</source>
     <name>MarkAsFinishedActionProxy</name>
     <message>
         <source>Mark as finished</source>
-        <translation>В прочитанные</translation>
+        <translation>К законченным</translation>
     </message>
     <message>
         <source>Marked as finished</source>
@@ -5986,7 +5986,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Mark as unread</source>
-        <translation>В непрочитанные</translation>
+        <translation>К неначатым</translation>
     </message>
     <message>
         <source>Marked as unplayed</source>
@@ -7806,7 +7806,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Expand your vocabulary by saving words you&apos;ve looked up in the dictionary. You&apos;ll find words you&apos;ve added in More &gt; Activity.</source>
-        <translation>Расширяйте словарный запас, сохраняя слова, которые искали в словаре. Найти их можно в «Ещё» &gt; «Активность».</translation>
+        <translation>Сохраняйте историю поиска по словарям. Она доступна в меню «Ещё» &gt; «Активность».</translation>
     </message>
     <message>
         <source>Find words in a 4x4 grid.</source>
@@ -11102,7 +11102,7 @@ to read</source>
     </message>
     <message>
         <source>Reading</source>
-        <translation>Начатые</translation>
+        <translation>Читаемая</translation>
     </message>
     <message>
         <source>Save to Instapaper</source>
