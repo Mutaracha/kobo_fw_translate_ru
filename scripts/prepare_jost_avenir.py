@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build Avenir Next-named NV Jost faces, borrowing only Cyrillic и/й outlines.
 
-The borrowed Avenir Next outlines are fitted to NV Jost bounds; the breve on й
-is fitted independently to retain NV Jost's total glyph height. NV Jost advances,
-side bearings, weights, and every other glyph remain unchanged.
+The borrowed Avenir Next outlines are fitted to NV Jost's lowercase baseline and
+x-height; the breve on й keeps its NV Jost gap and height relative to that x-height.
+NV Jost advances, side bearings, weights, and every other glyph remain unchanged.
 Requires fontTools only for this development-time generation step.
 """
 from copy import deepcopy
@@ -16,6 +16,8 @@ from fontTools.ttLib.tables.ttProgram import Program
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_DIR = ROOT / 'patch/fonts'
 OUTPUT_DIR = SOURCE_DIR / 'jost_as_avenir'
+LOWERCASE_BASELINE = 0
+LOWERCASE_X_HEIGHT = 460
 FACES = (
     ('NV_Jost-Regular.ttf', 'Avenir.ttf', 'Avenir.ttf'),
     ('NV_Jost-Bold.ttf', 'Avenir-Bold.ttf', 'Avenir-Bold.ttf'),
@@ -89,14 +91,17 @@ def replace_i_and_short_i(target, source):
                 x, y = coords[point_index]
                 x = target_bounds[0] + round((x - source_bounds[0]) * target_width / source_width)
                 if contour_index < body_contours or y <= source_bounds[3]:
-                    y = target_bounds[1] + round((y - source_bounds[1]) * target_height / source_height)
+                    # Match the body to NV Jost's ordinary lowercase baseline/x-height
+                    # (0..460), rather than the taller overshoot bounds of и itself.
+                    y = LOWERCASE_BASELINE + round((y - source_bounds[1]) * LOWERCASE_X_HEIGHT / source_height)
                 else:
-                    # Fit the breve independently so й keeps NV Jost's total height.
+                    # Keep the NV Jost breve's gap and height relative to the x-height.
                     breve_height = source_breve_max - source_breve_min
                     target_breve_height = target_breve_max - target_breve_min
                     if breve_height <= 0:
                         raise ValueError('Avenir Next й breve has invalid height')
-                    y = target_breve_min + round((y - source_breve_min) * target_breve_height / breve_height)
+                    normalized_breve_min = LOWERCASE_X_HEIGHT + (target_breve_min - target_bounds[3])
+                    y = normalized_breve_min + round((y - source_breve_min) * target_breve_height / breve_height)
                 result.coordinates[point_index] = (x, y)
             point_start = point_end + 1
         result.recalcBounds(target_glyf)
