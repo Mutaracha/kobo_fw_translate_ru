@@ -20,7 +20,7 @@ def build(qm, output, font_hook):
     if not font_hook.is_file():
         raise FileNotFoundError(f'NickelHook plugin not built: {font_hook}; run scripts/build_font_hook.sh first')
     files = [(qm, 'usr/local/Kobo/translations/trans_ru.qm'),
-             (font_hook, 'usr/local/Kobo/imageformats/librugeorgia.so'),
+             (font_hook, 'usr/local/Kobo/imageformats/librufont.so'),
              (ROOT / 'patch/hyphenDicts/hyph_ru.dic', 'usr/local/Kobo/hyphenDicts/hyph_ru.dic')]
     files += [(ROOT / 'patch/fonts' / name, f'{STAGED_FONTS}/{name}') for name in FONT_NAMES]
     files += [
@@ -50,7 +50,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('qm', help='Russian trans_ru.qm file')
     parser.add_argument('output', help='destination KoboRoot.tgz')
-    parser.add_argument('--font-hook', default=ROOT / 'patch/font_hook/librugeorgia.so',
+    parser.add_argument('--font-hook', default=ROOT / 'patch/font_hook/librufont.so',
                         help='compiled NickelHook plugin (build with scripts/build_font_hook.sh)')
     args = parser.parse_args()
     print(f'Created {build(args.qm, args.output, args.font_hook)}')

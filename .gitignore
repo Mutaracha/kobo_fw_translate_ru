@@ -14,7 +14,7 @@ extracted-qm/
 
 # Local patch builds and per-version translation diagnostics.
 /build/
-/patch/font_hook/librugeorgia.so
+/patch/font_hook/librufont.so
 /patch/font_hook/font_hook.o
 /patch/font_hook/NickelHook/nh.o
 /patch/font_hook/NickelHook/nhplugin.json

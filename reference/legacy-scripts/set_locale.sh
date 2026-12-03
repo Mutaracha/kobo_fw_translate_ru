@@ -11,6 +11,7 @@ RULE='/etc/udev/rules.d/set_locale.rules'
 ONBOARD_SCRIPT='/mnt/onboard/.kobo/set_locale.sh'
 FONT_STAGE_DIR='/root/fonts'
 USER_FONT_DIR='/mnt/onboard/.kobo/fonts'
+OLD_FONT_HOOK='/usr/local/Kobo/imageformats/librugeorgia.so'
 LOG='/mnt/onboard/set_locale.log'
 FONT_NAMES='Avenir.ttf Avenir-Bold.ttf Avenir-Italic.ttf Avenir-BoldItalic.ttf georgia.ttf georgiab.ttf georgiai.ttf georgiaz.ttf'
 
@@ -202,6 +203,16 @@ done
 rmdir "$FONT_TMP_DIR" || fail "could not remove temporary font directory: $FONT_TMP_DIR."
 FONT_TMP_DIR=''
 record "Installed $FONT_NAMES in $USER_FONT_DIR; system font files were not changed."
+
+STAGE='remove obsolete Georgia hook library'
+if [ -e "$OLD_FONT_HOOK" ]; then
+    if ! rm -f "$OLD_FONT_HOOK"; then
+        fail "could not remove obsolete plugin library: $OLD_FONT_HOOK."
+    fi
+    record "Removed obsolete plugin library $OLD_FONT_HOOK."
+else
+    record "Obsolete plugin library was not present: $OLD_FONT_HOOK."
+fi
 
 STAGE='remove temporary font payload from system root'
 for name in $FONT_NAMES; do

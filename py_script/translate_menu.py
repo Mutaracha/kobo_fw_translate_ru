@@ -211,7 +211,7 @@ def action(choice):
         report.write_text('\n'.join(lines) + '\n', encoding='utf-8')
         print(f'{lines[-1]}\nОтчёт: {report}')
     elif choice == '6':
-        plugin = Path('patch/font_hook/librugeorgia.so')
+        plugin = Path('patch/font_hook/librufont.so')
         if not plugin.is_file():
             subprocess.run([Path('scripts/build_font_hook.sh')], check=True)
         output = Path('build') / f'KoboRoot-{version}.tgz'

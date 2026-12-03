@@ -16,5 +16,5 @@ docker run --rm \
     --entrypoint make \
     "$image" clean all
 
-test -s "$plugin_dir/librugeorgia.so"
-echo "Built $plugin_dir/librugeorgia.so"
+test -s "$plugin_dir/librufont.so"
+echo "Built $plugin_dir/librufont.so"

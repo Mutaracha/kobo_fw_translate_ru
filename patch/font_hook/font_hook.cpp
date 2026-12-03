@@ -15,8 +15,12 @@
 
 #include "NickelHook/NickelHook.h"
 
-static const char *const kLogPath = "/mnt/onboard/ru-georgia-hook.log";
+static const char *const kLogPath = "/mnt/onboard/ru-font-hook.log";
 static const char *const kFontPaths[] = {
+    "/mnt/onboard/.kobo/fonts/Avenir.ttf",
+    "/mnt/onboard/.kobo/fonts/Avenir-Bold.ttf",
+    "/mnt/onboard/.kobo/fonts/Avenir-Italic.ttf",
+    "/mnt/onboard/.kobo/fonts/Avenir-BoldItalic.ttf",
     "/mnt/onboard/.kobo/fonts/georgia.ttf",
     "/mnt/onboard/.kobo/fonts/georgiab.ttf",
     "/mnt/onboard/.kobo/fonts/georgiai.ttf",
@@ -77,13 +81,14 @@ static int register_custom_georgia() {
     file_log("Qt application instance=%p", static_cast<void *>(QCoreApplication::instance()));
 
     int registered = 0;
-    for (unsigned i = 0; i < sizeof(kFontPaths) / sizeof(kFontPaths[0]); ++i) {
+    const unsigned font_count = sizeof(kFontPaths) / sizeof(kFontPaths[0]);
+    for (unsigned i = 0; i < font_count; ++i) {
         const QString path = QString::fromUtf8(kFontPaths[i]);
         const QFileInfo info(path);
         if (!info.exists() || !info.isFile() || !info.isReadable()) {
             file_log("font unavailable: path=%s exists=%d file=%d readable=%d",
                      kFontPaths[i], info.exists(), info.isFile(), info.isReadable());
-            nh_log("custom Georgia file is missing or unreadable: %s", kFontPaths[i]);
+            nh_log("custom font is missing or unreadable: %s", kFontPaths[i]);
             continue;
         }
 
@@ -107,14 +112,14 @@ static int register_custom_georgia() {
         ++registered;
     }
 
-    file_log("registration finished: %d/4 files", registered);
-    nh_log("custom Georgia application-font registration finished: %d/4 files", registered);
+    file_log("registration finished: %d/%u files", registered, font_count);
+    nh_log("custom application-font registration finished: %d/%u files", registered, font_count);
     return 0;
 }
 
 static struct nh_info font_hook_info = {
-    .name = "ru-georgia-runtime",
-    .desc = "Debug build: logs Georgia font registration to /mnt/onboard/ru-georgia-hook.log",
+    .name = "ru-font-runtime",
+    .desc = "Debug build: logs registration of eight user fonts to /mnt/onboard/ru-font-hook.log",
     .uninstall_flag = "/mnt/onboard/.kobo/disable_ru_georgia_hook",
     .uninstall_xflag = nullptr,
     .failsafe_delay = 15,

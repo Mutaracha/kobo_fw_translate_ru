@@ -14,14 +14,16 @@ class LocalPatchBuildTests(unittest.TestCase):
         names = archive.getnames()
         self.assertIn('./root/set_locale.sh', names)
         self.assertIn('./etc/udev/rules.d/set_locale.rules', names)
-        self.assertIn('ExtraLocales=ru_RU', archive.extractfile('./root/set_locale.sh').read().decode())
+        script = archive.extractfile('./root/set_locale.sh').read().decode()
+        self.assertIn('ExtraLocales=ru_RU', script)
+        self.assertIn('/usr/local/Kobo/imageformats/librugeorgia.so', script)
         self.assertEqual(archive.extractfile('./etc/udev/rules.d/set_locale.rules').read().decode().strip(),
                          'KERNEL=="loop0", RUN+="/root/set_locale.sh"')
 
     def test_builder_packages_translation_dictionary_and_all_fonts(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'KoboRoot.tgz'
-            hook = Path(tmp) / 'librugeorgia.so'
+            hook = Path(tmp) / 'librufont.so'
             hook.write_bytes(b'test-plugin')
             subprocess.run([sys.executable, ROOT / 'scripts/build_patch.py',
                             ROOT / 'translated/4.38.23852/trans_ru.qm', output,
@@ -31,8 +33,8 @@ class LocalPatchBuildTests(unittest.TestCase):
                 self.assertEqual(len(names), 13)
                 self.assertIn('./usr/local/Kobo/translations/trans_ru.qm', names)
                 self.assertIn('./usr/local/Kobo/hyphenDicts/hyph_ru.dic', names)
-                self.assertIn('./usr/local/Kobo/imageformats/librugeorgia.so', names)
-                self.assertEqual(archive.extractfile('./usr/local/Kobo/imageformats/librugeorgia.so').read(),
+                self.assertIn('./usr/local/Kobo/imageformats/librufont.so', names)
+                self.assertEqual(archive.extractfile('./usr/local/Kobo/imageformats/librufont.so').read(),
                                  b'test-plugin')
                 font_entries = [n for n in names if n.startswith('./root/fonts/')]
                 self.assertEqual(len(font_entries), 8)
@@ -49,7 +51,7 @@ class LocalPatchBuildTests(unittest.TestCase):
     def test_ci_shell_builder_includes_locale_hook(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'KoboRoot.tgz'
-            hook = Path(tmp) / 'librugeorgia.so'
+            hook = Path(tmp) / 'librufont.so'
             hook.write_bytes(b'test-plugin')
             env = dict(__import__('os').environ, FONT_HOOK_LIB=str(hook))
             subprocess.run([ROOT / 'scripts/build_patch.sh',
@@ -58,7 +60,7 @@ class LocalPatchBuildTests(unittest.TestCase):
             with tarfile.open(output, 'r:gz') as archive:
                 self.assert_locale_payload(archive)
                 self.assertEqual(sum(n.startswith('./root/fonts/') for n in archive.getnames()), 8)
-                self.assertIn('./usr/local/Kobo/imageformats/librugeorgia.so', archive.getnames())
+                self.assertIn('./usr/local/Kobo/imageformats/librufont.so', archive.getnames())
                 self.assertFalse(any('/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts/' in n
                                      for n in archive.getnames()))
 
@@ -71,10 +73,14 @@ class LocalPatchBuildTests(unittest.TestCase):
             stage_fonts = root / 'root/fonts'
             installer = root / 'root/set_locale.sh'
             system_font_dir = root / 'system/fonts'
+            old_plugin_dir = root / 'system/imageformats'
+            old_plugin = old_plugin_dir / 'librugeorgia.so'
             config.parent.mkdir(parents=True)
             rules.parent.mkdir(parents=True)
             stage_fonts.mkdir(parents=True)
             system_font_dir.mkdir(parents=True)
+            old_plugin_dir.mkdir(parents=True)
+            old_plugin.write_bytes(b'obsolete-hook')
             config.write_text('[ApplicationPreferences]\nCurrentLocale=en\nExtraLocales=en\n', encoding='utf-8')
             rules.write_text('rule\n', encoding='utf-8')
             original_system_font = system_font_dir / 'georgia.ttf'
@@ -89,6 +95,7 @@ class LocalPatchBuildTests(unittest.TestCase):
             script = script.replace('/mnt/onboard', str(onboard))
             script = script.replace('/etc/udev/rules.d/set_locale.rules', str(rules))
             script = script.replace('/root/fonts', str(stage_fonts))
+            script = script.replace('/usr/local/Kobo/imageformats/librugeorgia.so', str(old_plugin))
             script = script.replace('/root/set_locale.sh', str(installer))
             installer.write_text(script, encoding='utf-8')
             installer.chmod(0o755)
@@ -103,6 +110,7 @@ class LocalPatchBuildTests(unittest.TestCase):
                 self.assertEqual((user_fonts / name).read_bytes(), ('custom-' + name).encode())
             self.assertEqual(original_system_font.read_bytes(), b'firmware-font')
             self.assertFalse(stage_fonts.exists())
+            self.assertFalse(old_plugin.exists())
             self.assertFalse(installer.exists())
             self.assertFalse(rules.exists())
             self.assertFalse(Path(str(config) + '.bak').exists())

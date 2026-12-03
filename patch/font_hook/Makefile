@@ -3,7 +3,7 @@
 override KOFM_PKG := font_hook_KoboRoot.tgz
 include NickelHook/NickelHook.mk
 
-override LIBRARY := librugeorgia.so
+override LIBRARY := librufont.so
 override SOURCES := font_hook.cpp
 override PKGCONF += Qt5Gui
 override KOBOROOT := $(LIBRARY):/usr/local/Kobo/imageformats/$(LIBRARY)

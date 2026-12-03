@@ -6,5 +6,5 @@ if [[ $# -ne 2 ]]; then
     exit 2
 fi
 repo=$(cd "$(dirname "$0")/.." && pwd)
-font_hook=${FONT_HOOK_LIB:-"$repo/patch/font_hook/librugeorgia.so"}
+font_hook=${FONT_HOOK_LIB:-"$repo/patch/font_hook/librufont.so"}
 exec python3 "$repo/scripts/build_patch.py" "$1" "$2" --font-hook "$font_hook"
