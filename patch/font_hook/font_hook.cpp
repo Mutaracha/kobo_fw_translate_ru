@@ -149,7 +149,7 @@ static int register_custom_fonts() {
 static struct nh_info font_hook_info = {
     .name = "ru-font-runtime",
     .desc = "Registers Avenir and Literata glyphs under Georgia; logs failures only",
-    .uninstall_flag = "/mnt/onboard/.kobo/disable_ru_georgia_hook",
+    .uninstall_flag = "/mnt/onboard/.kobo/disable_font_hook",
     .uninstall_xflag = nullptr,
     .failsafe_delay = 15,
 };
