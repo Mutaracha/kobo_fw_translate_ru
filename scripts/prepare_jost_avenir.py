@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
-"""Prepare the supplied NV Jost faces under the Avenir Next family name.
+"""Build Avenir Next-named NV Jost faces, borrowing only Cyrillic и/й outlines.
 
-Only font naming records are changed; glyph outlines, advances, side bearings,
-weight, and all other font data are preserved. Requires fontTools for this
-optional preparation step; the KoboRoot packager uses checked-in output files.
+The borrowed Avenir Next outlines are fitted to each NV Jost и's bounds; NV
+Jost advances, side bearings, weights, and every other glyph remain unchanged.
+Requires fontTools only for this development-time generation step.
 """
+from copy import deepcopy
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables._g_l_y_f import Glyph
+from fontTools.ttLib.tables.ttProgram import Program
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_DIR = ROOT / 'patch/fonts'
 OUTPUT_DIR = SOURCE_DIR / 'jost_as_avenir'
 FACES = (
-    ('NV_Jost-Regular.ttf', 'Avenir.ttf'),
-    ('NV_Jost-Bold.ttf', 'Avenir-Bold.ttf'),
-    ('NV_Jost-Italic.ttf', 'Avenir-Italic.ttf'),
-    ('NV_Jost-BoldItalic.ttf', 'Avenir-BoldItalic.ttf'),
+    ('NV_Jost-Regular.ttf', 'Avenir.ttf', 'Avenir.ttf'),
+    ('NV_Jost-Bold.ttf', 'Avenir-Bold.ttf', 'Avenir-Bold.ttf'),
+    ('NV_Jost-Italic.ttf', 'Avenir-Italic.ttf', 'Avenir-Italic.ttf'),
+    ('NV_Jost-BoldItalic.ttf', 'Avenir-BoldItalic.ttf', 'Avenir-BoldItalic.ttf'),
 )
 
 
@@ -32,13 +35,67 @@ def rename_nv_jost(font):
                              record.platEncID, record.langID)
 
 
+def get_expanded(font, glyph_name):
+    glyf = font['glyf']
+    glyph = glyf[glyph_name]
+    coordinates, end_points, flags = glyph.getCoordinates(glyf)
+    if not end_points:
+        raise ValueError(f'{glyph_name}: empty outline')
+    return coordinates, list(end_points), flags
+
+
+def replace_i_and_short_i(target, source):
+    target_glyf = target['glyf']
+    source_glyf = source['glyf']
+    target_i = target_glyf['uni0438']
+    source_i = source_glyf['uni0438']
+    target_bounds = (target_i.xMin, target_i.yMin, target_i.xMax, target_i.yMax)
+    source_bounds = (source_i.xMin, source_i.yMin, source_i.xMax, source_i.yMax)
+    target_width = target_bounds[2] - target_bounds[0]
+    source_width = source_bounds[2] - source_bounds[0]
+    target_height = target_bounds[3] - target_bounds[1]
+    source_height = source_bounds[3] - source_bounds[1]
+    if min(target_width, source_width, target_height, source_height) <= 0:
+        raise ValueError('Invalid и bounds in source/target font')
+
+    for glyph_name in ('uni0438', 'uni0439'):
+        coords, end_points, flags = get_expanded(source, glyph_name)
+        if glyph_name == 'uni0439' and len(end_points) < 2:
+            raise ValueError('Avenir Next й must have a separate breve contour')
+        body_contours = len(end_points) if glyph_name == 'uni0438' else len(end_points) - 1
+        result = Glyph()
+        result.numberOfContours = len(end_points)
+        result.coordinates = deepcopy(coords)
+        result.endPtsOfContours = end_points
+        result.flags = deepcopy(flags)
+        result.program = Program()
+
+        point_start = 0
+        for contour_index, point_end in enumerate(end_points):
+            for point_index in range(point_start, point_end + 1):
+                x, y = coords[point_index]
+                x = target_bounds[0] + round((x - source_bounds[0]) * target_width / source_width)
+                if contour_index < body_contours:
+                    y = target_bounds[1] + round((y - source_bounds[1]) * target_height / source_height)
+                else:
+                    # Position breve relative to the top of и, retaining Avenir's gap.
+                    y = target_bounds[3] + round((y - source_bounds[3]) * target_height / source_height)
+                result.coordinates[point_index] = (x, y)
+            point_start = point_end + 1
+        result.recalcBounds(target_glyf)
+        target_glyf[glyph_name] = result
+
+
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    for source, output in FACES:
-        font = TTFont(SOURCE_DIR / source)
-        rename_nv_jost(font)
-        font.save(OUTPUT_DIR / output)
-        font.close()
+    for nv_name, avenir_name, output_name in FACES:
+        nv = TTFont(SOURCE_DIR / nv_name)
+        avenir = TTFont(SOURCE_DIR / avenir_name)
+        rename_nv_jost(nv)
+        replace_i_and_short_i(nv, avenir)
+        nv.save(OUTPUT_DIR / output_name)
+        nv.close()
+        avenir.close()
 
 
 if __name__ == '__main__':
