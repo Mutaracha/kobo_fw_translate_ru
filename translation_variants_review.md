@@ -75,14 +75,14 @@
 
 ## 11. `Mark as finished`
 
-- **BulkMarkAsDialog** → Законченную
+- **BulkMarkAsDialog** → К законченным
 - **MarkAsFinishedActionProxy** → К законченным
 - **MarkAsFinishedDialogController** → В прочитанные
 - **QObject** → В прочитанные
 
 ## 12. `Mark as unread`
 
-- **BulkMarkAsDialog** → Не начатую
+- **BulkMarkAsDialog** → К неначатым
 - **MarkAsUnreadActionProxy** → К неначатым
 - **MarkAsUnreadDialogController** → В непрочитанные
 

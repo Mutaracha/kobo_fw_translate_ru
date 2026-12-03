@@ -2143,11 +2143,11 @@ to go</source>
     </message>
     <message>
         <source>Mark as finished</source>
-        <translation>Законченную</translation>
+        <translation>К законченным</translation>
     </message>
     <message>
         <source>Mark as unread</source>
-        <translation>Не начатую</translation>
+        <translation>К неначатым</translation>
     </message>
     <message>
         <source>You haven&apos;t read the book and want to remove the current bookmark.</source>
