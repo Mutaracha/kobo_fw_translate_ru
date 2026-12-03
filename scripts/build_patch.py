@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FONT_NAMES = ('Avenir.ttf', 'Avenir-Bold.ttf', 'Avenir-Italic.ttf',
               'Avenir-BoldItalic.ttf', 'georgia.ttf', 'georgiab.ttf',
               'georgiai.ttf', 'georgiaz.ttf')
-DEVICE_FONTS = 'usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts'
+STAGED_FONTS = 'root/fonts'
 
 
 def build(qm, output):
@@ -18,7 +18,7 @@ def build(qm, output):
         raise FileNotFoundError(qm)
     files = [(qm, 'usr/local/Kobo/translations/trans_ru.qm'),
              (ROOT / 'patch/hyphenDicts/hyph_ru.dic', 'usr/local/Kobo/hyphenDicts/hyph_ru.dic')]
-    files += [(ROOT / 'patch/fonts' / name, f'{DEVICE_FONTS}/{name}') for name in FONT_NAMES]
+    files += [(ROOT / 'patch/fonts' / name, f'{STAGED_FONTS}/{name}') for name in FONT_NAMES]
     files += [
         (ROOT / 'reference/legacy-scripts/set_locale.sh', 'root/set_locale.sh'),
         (ROOT / 'reference/legacy-scripts/set_locale.rules', 'etc/udev/rules.d/set_locale.rules'),

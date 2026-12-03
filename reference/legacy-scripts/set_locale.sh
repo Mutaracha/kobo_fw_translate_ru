@@ -9,12 +9,15 @@ BACKUP="${CONFIG}.bak"
 BACKUP_TMP="${BACKUP}.tmp.$$"
 RULE='/etc/udev/rules.d/set_locale.rules'
 ONBOARD_SCRIPT='/mnt/onboard/.kobo/set_locale.sh'
-FONT_DIR='/usr/local/Qt-5.2.1-arm/lib/fonts'
+FONT_STAGE_DIR='/root/fonts'
+USER_FONT_DIR='/mnt/onboard/.kobo/fonts'
 LOG='/mnt/onboard/set_locale.log'
+FONT_NAMES='Avenir.ttf Avenir-Bold.ttf Avenir-Italic.ttf Avenir-BoldItalic.ttf georgia.ttf georgiab.ttf georgiai.ttf georgiaz.ttf'
 
 TMP=''
 TMP_OUT=''
 RESTORE_TMP=''
+FONT_TMP_DIR=''
 EVENTS=$(mktemp /tmp/set_locale.events.XXXXXX 2>/dev/null) || EVENTS='/dev/null'
 BACKUP_READY=0
 FAIL_HANDLED=0
@@ -29,6 +32,7 @@ cleanup_temps() {
     [ -z "$TMP_OUT" ] || rm -f "$TMP_OUT"
     [ -z "$BACKUP_TMP" ] || rm -f "$BACKUP_TMP"
     [ -z "$RESTORE_TMP" ] || rm -f "$RESTORE_TMP"
+    [ -z "$FONT_TMP_DIR" ] || rm -rf "$FONT_TMP_DIR"
     [ "$EVENTS" = '/dev/null' ] || rm -f "$EVENTS"
 }
 
@@ -171,20 +175,42 @@ if ! cat "$TMP_OUT" > "$TMP"; then
     fail 'could not write the updated configuration to the temporary file.'
 fi
 
-STAGE='remove selected non-Cyrillic CJK fonts'
-font_count=0
-for font in "$FONT_DIR"/KBJ*; do
-    [ -e "$font" ] || [ -L "$font" ] || continue
-    font_count=$((font_count + 1))
-    if ! rm -f "$font"; then
-        fail "could not remove font file: $font."
+STAGE='prepare persistent user-font directory'
+if [ ! -d "$FONT_STAGE_DIR" ]; then
+    fail "font payload directory is missing: $FONT_STAGE_DIR."
+fi
+if ! mkdir -p "$USER_FONT_DIR"; then
+    fail "could not create persistent user-font directory: $USER_FONT_DIR."
+fi
+FONT_TMP_DIR=$(mktemp -d "$USER_FONT_DIR/.locale-fonts.XXXXXX" 2>/dev/null) || \
+    fail "could not create a temporary directory in $USER_FONT_DIR."
+for name in $FONT_NAMES; do
+    if [ ! -f "$FONT_STAGE_DIR/$name" ] || [ ! -r "$FONT_STAGE_DIR/$name" ]; then
+        fail "font payload is missing or unreadable: $FONT_STAGE_DIR/$name."
     fi
-    record "Removed font file: $font."
+    if ! cp -p "$FONT_STAGE_DIR/$name" "$FONT_TMP_DIR/$name"; then
+        fail "could not stage user font: $name."
+    fi
 done
-if [ "$font_count" -eq 0 ]; then
-    record "No matching KBJ* files found in $FONT_DIR; treating this as already completed."
-else
-    record "Removed $font_count selected CJK font file(s)."
+
+STAGE='install fonts in persistent user storage'
+for name in $FONT_NAMES; do
+    if ! mv -f "$FONT_TMP_DIR/$name" "$USER_FONT_DIR/$name"; then
+        fail "could not install persistent user font: $USER_FONT_DIR/$name."
+    fi
+done
+rmdir "$FONT_TMP_DIR" || fail "could not remove temporary font directory: $FONT_TMP_DIR."
+FONT_TMP_DIR=''
+record "Installed $FONT_NAMES in $USER_FONT_DIR; system font files were not changed."
+
+STAGE='remove temporary font payload from system root'
+for name in $FONT_NAMES; do
+    if ! rm -f "$FONT_STAGE_DIR/$name"; then
+        fail "could not remove staged font payload: $FONT_STAGE_DIR/$name."
+    fi
+done
+if ! rmdir "$FONT_STAGE_DIR"; then
+    fail "could not remove temporary font payload directory: $FONT_STAGE_DIR."
 fi
 
 STAGE='install updated configuration'

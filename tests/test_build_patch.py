@@ -28,7 +28,9 @@ class LocalPatchBuildTests(unittest.TestCase):
                 self.assertEqual(len(names), 12)
                 self.assertIn('./usr/local/Kobo/translations/trans_ru.qm', names)
                 self.assertIn('./usr/local/Kobo/hyphenDicts/hyph_ru.dic', names)
-                self.assertEqual(sum('/fonts/' in n for n in names), 8)
+                font_entries = [n for n in names if n.startswith('./root/fonts/')]
+                self.assertEqual(len(font_entries), 8)
+                self.assertFalse(any('/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts/' in n for n in names))
                 script = archive.getmember('./root/set_locale.sh')
                 rule = archive.getmember('./etc/udev/rules.d/set_locale.rules')
                 self.assertEqual(script.mode, 0o755)
@@ -45,6 +47,58 @@ class LocalPatchBuildTests(unittest.TestCase):
                             ROOT / 'translated/4.38.23852/trans_ru.qm', output], check=True)
             with tarfile.open(output, 'r:gz') as archive:
                 self.assert_locale_payload(archive)
+                self.assertEqual(sum(n.startswith('./root/fonts/') for n in archive.getnames()), 8)
+                self.assertFalse(any('/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts/' in n
+                                     for n in archive.getnames()))
+
+    def test_locale_installer_copies_fonts_to_onboard_without_touching_system_fonts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            onboard = root / 'onboard'
+            config = onboard / '.kobo/Kobo/Kobo eReader.conf'
+            rules = root / 'rules/set_locale.rules'
+            stage_fonts = root / 'root/fonts'
+            installer = root / 'root/set_locale.sh'
+            system_font_dir = root / 'system/fonts'
+            config.parent.mkdir(parents=True)
+            rules.parent.mkdir(parents=True)
+            stage_fonts.mkdir(parents=True)
+            system_font_dir.mkdir(parents=True)
+            config.write_text('[ApplicationPreferences]\nCurrentLocale=en\nExtraLocales=en\n', encoding='utf-8')
+            rules.write_text('rule\n', encoding='utf-8')
+            original_system_font = system_font_dir / 'georgia.ttf'
+            original_system_font.write_bytes(b'firmware-font')
+            names = ('Avenir.ttf', 'Avenir-Bold.ttf', 'Avenir-Italic.ttf', 'Avenir-BoldItalic.ttf',
+                     'georgia.ttf', 'georgiab.ttf', 'georgiai.ttf', 'georgiaz.ttf')
+            for name in names:
+                (stage_fonts / name).write_bytes(('custom-' + name).encode())
+            script = (ROOT / 'reference/legacy-scripts/set_locale.sh').read_text(encoding='utf-8')
+            script = script.replace('/mnt/onboard/.kobo/Kobo/Kobo eReader.conf', str(config))
+            script = script.replace('/mnt/onboard/.kobo/set_locale.sh', str(onboard / '.kobo/set_locale.sh'))
+            script = script.replace('/mnt/onboard', str(onboard))
+            script = script.replace('/etc/udev/rules.d/set_locale.rules', str(rules))
+            script = script.replace('/root/fonts', str(stage_fonts))
+            script = script.replace('/root/set_locale.sh', str(installer))
+            installer.write_text(script, encoding='utf-8')
+            installer.chmod(0o755)
+            # The fixture executes as root in CI; bypass only the root-ID assertion.
+            if 'if [ "$uid" != 0 ]; then' in installer.read_text(encoding='utf-8'):
+                installer.write_text(installer.read_text(encoding='utf-8').replace(
+                    'if [ "$uid" != 0 ]; then', 'if false; then'), encoding='utf-8')
+            subprocess.run(['/bin/sh', installer], check=True)
+            user_fonts = onboard / '.kobo/fonts'
+            self.assertEqual({p.name for p in user_fonts.iterdir()}, set(names))
+            for name in names:
+                self.assertEqual((user_fonts / name).read_bytes(), ('custom-' + name).encode())
+            self.assertEqual(original_system_font.read_bytes(), b'firmware-font')
+            self.assertFalse(stage_fonts.exists())
+            self.assertFalse(installer.exists())
+            self.assertFalse(rules.exists())
+            self.assertFalse(Path(str(config) + '.bak').exists())
+            self.assertFalse((onboard / 'set_locale.log').exists())
+            contents = config.read_text(encoding='utf-8')
+            self.assertIn('CurrentLocale=ru', contents)
+            self.assertIn('ExtraLocales=ru_RU', contents)
 
 
 if __name__ == '__main__':

@@ -11,7 +11,7 @@ trap 'rm -rf "$stage"' EXIT
 
 qm=usr/local/Kobo/translations/trans_ru.qm
 hyph=usr/local/Kobo/hyphenDicts/hyph_ru.dic
-fonts=usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts
+fonts=root/fonts
 install -Dm644 "$1" "$stage/$qm"
 install -Dm644 "$repo/patch/hyphenDicts/hyph_ru.dic" "$stage/$hyph"
 mkdir -p "$stage/$fonts"
