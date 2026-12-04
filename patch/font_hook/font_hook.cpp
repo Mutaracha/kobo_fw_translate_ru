@@ -146,11 +146,28 @@ static int register_custom_fonts() {
     return 0;
 }
 
+static bool uninstall_custom_fonts() {
+    bool success = true;
+    const unsigned font_count = sizeof(kFontPaths) / sizeof(kFontPaths[0]);
+    for (unsigned i = 0; i < font_count; ++i) {
+        if (unlink(kFontPaths[i]) < 0 && errno != ENOENT) {
+            nh_log("cannot remove user font %s during uninstall: %s",
+                   kFontPaths[i], strerror(errno));
+            success = false;
+        }
+    }
+    if (rmdir("/mnt/onboard/.kobo/fonts") < 0 && errno != ENOENT && errno != ENOTEMPTY) {
+        nh_log("cannot remove empty user font directory: %s", strerror(errno));
+        success = false;
+    }
+    return success;
+}
+
 static struct nh_info font_hook_info = {
     .name = "ru-font-runtime",
     .desc = "Registers Avenir and Literata glyphs under Georgia; logs failures only",
-    .uninstall_flag = "/mnt/onboard/.kobo/disable_font_hook",
-    .uninstall_xflag = nullptr,
+    .uninstall_flag = nullptr,
+    .uninstall_xflag = "/mnt/onboard/.kobo/fonts/UNINSTALL",
     .failsafe_delay = 15,
 };
 
@@ -162,4 +179,5 @@ NickelHook(
     .info = &font_hook_info,
     .hook = font_hook_hooks,
     .dlsym = font_hook_dlsym,
+    .uninstall = &uninstall_custom_fonts,
 )

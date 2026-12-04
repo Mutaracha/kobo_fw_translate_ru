@@ -14,6 +14,7 @@ USER_FONT_DIR='/mnt/onboard/.kobo/fonts'
 DEBUG_FONT_LOG='/mnt/onboard/ru-font-hook.log'
 LOG='/mnt/onboard/set_locale.log'
 FONT_NAMES='Avenir.ttf Avenir-Bold.ttf Avenir-Italic.ttf Avenir-BoldItalic.ttf georgia.ttf georgiab.ttf georgiai.ttf georgiaz.ttf'
+FONT_UNINSTALL_MARKER='UNINSTALL'
 
 TMP=''
 TMP_OUT=''
@@ -185,19 +186,19 @@ if ! mkdir -p "$USER_FONT_DIR"; then
 fi
 FONT_TMP_DIR=$(mktemp -d "$USER_FONT_DIR/.locale-fonts.XXXXXX" 2>/dev/null) || \
     fail "could not create a temporary directory in $USER_FONT_DIR."
-for name in $FONT_NAMES; do
+for name in $FONT_NAMES $FONT_UNINSTALL_MARKER; do
     if [ ! -f "$FONT_STAGE_DIR/$name" ] || [ ! -r "$FONT_STAGE_DIR/$name" ]; then
         fail "font payload is missing or unreadable: $FONT_STAGE_DIR/$name."
     fi
     if ! cp -p "$FONT_STAGE_DIR/$name" "$FONT_TMP_DIR/$name"; then
-        fail "could not stage user font: $name."
+        fail "could not stage user font or uninstall marker: $name."
     fi
 done
 
-STAGE='install fonts in persistent user storage'
-for name in $FONT_NAMES; do
+STAGE='install fonts and uninstall marker in persistent user storage'
+for name in $FONT_NAMES $FONT_UNINSTALL_MARKER; do
     if ! mv -f "$FONT_TMP_DIR/$name" "$USER_FONT_DIR/$name"; then
-        fail "could not install persistent user font: $USER_FONT_DIR/$name."
+        fail "could not install persistent font payload: $USER_FONT_DIR/$name."
     fi
 done
 rmdir "$FONT_TMP_DIR" || fail "could not remove temporary font directory: $FONT_TMP_DIR."
@@ -209,7 +210,7 @@ record "Installed $FONT_NAMES in $USER_FONT_DIR; system font files were not chan
 rm -f "$DEBUG_FONT_LOG" 2>/dev/null || :
 
 STAGE='remove temporary font payload from system root'
-for name in $FONT_NAMES; do
+for name in $FONT_NAMES $FONT_UNINSTALL_MARKER; do
     if ! rm -f "$FONT_STAGE_DIR/$name"; then
         fail "could not remove staged font payload: $FONT_STAGE_DIR/$name."
     fi

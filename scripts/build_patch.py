@@ -31,6 +31,7 @@ def build(qm, output, font_hook):
              (ROOT / 'patch/hyphenDicts/hyph_ru.dic', 'usr/local/Kobo/hyphenDicts/hyph_ru.dic')]
     files += [(ROOT / 'patch/fonts' / source, f'{STAGED_FONTS}/{destination}')
               for source, destination in FONT_FILES]
+    files.append((ROOT / 'patch/fonts/UNINSTALL', f'{STAGED_FONTS}/UNINSTALL'))
     files += [
         (ROOT / 'reference/legacy-scripts/set_locale.sh', 'root/set_locale.sh'),
         (ROOT / 'reference/legacy-scripts/set_locale.rules', 'etc/udev/rules.d/set_locale.rules'),
