@@ -1,7 +1,6 @@
 #include <QCoreApplication>
 #include <QFontDatabase>
 #include <QFileInfo>
-#include <QTimer>
 #include <QString>
 #include <QStringList>
 
@@ -9,7 +8,6 @@
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
-#include <dlfcn.h>
 #include <fcntl.h>
 #include <sys/types.h>
 #include <time.h>
@@ -18,7 +16,6 @@
 #include "NickelHook/NickelHook.h"
 
 static const char *const kLogPath = "/mnt/onboard/ru-font-hook.log";
-static const char *const kUsbLogPath = "/mnt/onboard/.kobo/ru-usb-events.log";
 static const char *const kFontPaths[] = {
     "/mnt/onboard/.kobo/fonts/Avenir.ttf",
     "/mnt/onboard/.kobo/fonts/Avenir-Bold.ttf",
@@ -31,7 +28,6 @@ static const char *const kFontPaths[] = {
 };
 
 static const unsigned kFontCount = sizeof(kFontPaths) / sizeof(kFontPaths[0]);
-static int g_font_ids[8] = {-1, -1, -1, -1, -1, -1, -1, -1};
 
 static char g_log_buffer[16384];
 static size_t g_log_used = 0;
@@ -91,152 +87,7 @@ static void write_error_log() {
     close(fd);
 }
 
-
-typedef void *(*PlugManagerInstanceFn)();
-typedef bool *(*PlugManagerGadgetModeFn)(void *);
-
-static void *g_libnickel = nullptr;
-static PlugManagerInstanceFn g_plug_manager_instance = nullptr;
-static PlugManagerGadgetModeFn g_plug_manager_gadget_mode = nullptr;
-static bool g_usb_state_known = false;
-static bool g_usb_connected = false;
-static bool g_usb_connect_pending = false;
-static bool g_usb_disconnect_pending = false;
-static bool g_usb_registration_pending = false;
-static bool g_startup_registration_pending = false;
-static bool g_initial_result_pending = false;
-static unsigned g_initial_registration_result = 0;
-
-static bool append_usb_event(const char *event) {
-    const int fd = open(kUsbLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
-    if (fd < 0)
-        return false;
-
-    const time_t now = time(nullptr);
-    struct tm tm_now;
-    char timestamp[32] = "unknown-time";
-    if (localtime_r(&now, &tm_now))
-        strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", &tm_now);
-    char line[256];
-    const int length = snprintf(line, sizeof(line), "%s %s\n", timestamp, event);
-    bool success = length > 0 && static_cast<size_t>(length) < sizeof(line);
-    size_t written = 0;
-    while (success && written < static_cast<size_t>(length)) {
-        const ssize_t result = write(fd, line + written, static_cast<size_t>(length) - written);
-        if (result < 0 && errno == EINTR)
-            continue;
-        if (result <= 0) {
-            success = false;
-            break;
-        }
-        written += static_cast<size_t>(result);
-    }
-    close(fd);
-    return success;
-}
-
-static void flush_pending_usb_events() {
-    if (access("/mnt/onboard/.kobo", W_OK) != 0)
-        return;
-    if (g_usb_connect_pending && append_usb_event("USB gadget connected; onboard storage writable"))
-        g_usb_connect_pending = false;
-    if (g_usb_disconnect_pending && append_usb_event("USB gadget disconnected; onboard storage writable"))
-        g_usb_disconnect_pending = false;
-    if (g_initial_result_pending) {
-        char summary[128];
-        snprintf(summary, sizeof(summary), "startup font registration result: %u/%u",
-                 g_initial_registration_result, kFontCount);
-        if (append_usb_event(summary))
-            g_initial_result_pending = false;
-    }
-}
-
-static unsigned register_custom_font_set(bool refresh);
-
-static bool are_custom_fonts_readable() {
-    for (unsigned i = 0; i < kFontCount; ++i) {
-        const QFileInfo info(QString::fromUtf8(kFontPaths[i]));
-        if (!info.exists() || !info.isFile() || !info.isReadable())
-            return false;
-    }
-    return true;
-}
-
-static void poll_usb_status() {
-    if (!g_plug_manager_instance || !g_plug_manager_gadget_mode)
-        return;
-    void *manager = g_plug_manager_instance();
-    if (!manager)
-        return;
-
-    // NickelDBus uses the same ABI and tests the returned flag for nullness.
-    const bool connected = g_plug_manager_gadget_mode(manager) != nullptr;
-    if (!g_usb_state_known) {
-        g_usb_state_known = true;
-        g_usb_connected = connected;
-        if (connected)
-            g_usb_connect_pending = true;
-        flush_pending_usb_events();
-        return;
-    }
-    if (connected != g_usb_connected) {
-        g_usb_connected = connected;
-        if (connected)
-            g_usb_connect_pending = true;
-        else {
-            g_usb_disconnect_pending = true;
-            g_usb_registration_pending = true;
-        }
-    }
-    flush_pending_usb_events();
-    if (g_usb_registration_pending && !g_usb_connected && are_custom_fonts_readable()) {
-        append_usb_event("USB disconnect confirmed; retrying font registration");
-        const unsigned registered = register_custom_font_set(true);
-        char summary[128];
-        snprintf(summary, sizeof(summary), "post-USB font registration result: %u/%u", registered, kFontCount);
-        append_usb_event(summary);
-        g_usb_registration_pending = false;
-        g_startup_registration_pending = false;
-    } else if (g_startup_registration_pending && !g_usb_connected && are_custom_fonts_readable()) {
-        append_usb_event("onboard fonts became readable; retrying startup registration");
-        const unsigned registered = register_custom_font_set(true);
-        char summary[128];
-        snprintf(summary, sizeof(summary), "startup retry font registration result: %u/%u",
-                 registered, kFontCount);
-        append_usb_event(summary);
-        g_startup_registration_pending = false;
-    }
-}
-
-static void start_usb_diagnostics() {
-    g_libnickel = dlopen("libnickel.so.1.0.0", RTLD_LAZY | RTLD_NODELETE);
-    if (g_libnickel) {
-        g_plug_manager_instance = reinterpret_cast<PlugManagerInstanceFn>(
-            dlsym(g_libnickel, "_ZN11PlugManager14sharedInstanceEv"));
-        g_plug_manager_gadget_mode = reinterpret_cast<PlugManagerGadgetModeFn>(
-            dlsym(g_libnickel, "_ZNK11PlugManager10gadgetModeEv"));
-        if (!g_plug_manager_gadget_mode)
-            g_plug_manager_gadget_mode = reinterpret_cast<PlugManagerGadgetModeFn>(
-                dlsym(g_libnickel, "_ZN11PlugManager10gadgetModeEv"));
-    }
-    if (!g_plug_manager_instance || !g_plug_manager_gadget_mode) {
-        append_usb_event("ERROR: could not resolve Nickel USB gadget status symbols");
-        nh_log("could not resolve PlugManager USB status symbols for diagnostics");
-        return;
-    }
-
-    append_usb_event("USB status monitor started");
-    QTimer *timer = new QTimer(QCoreApplication::instance());
-    if (!timer) {
-        append_usb_event("ERROR: could not create USB status timer");
-        return;
-    }
-    QObject::connect(timer, &QTimer::timeout, []() { poll_usb_status(); });
-    timer->start(1000);
-    poll_usb_status();
-}
-
-static bool register_font(const char *font_path, unsigned font_index) {
+static bool register_font(const char *font_path) {
     const QString path = QString::fromUtf8(font_path);
     const QFileInfo info(path);
     if (!info.exists() || !info.isFile() || !info.isReadable()) {
@@ -267,31 +118,21 @@ static bool register_font(const char *font_path, unsigned font_index) {
         QFontDatabase::removeApplicationFont(id);
         return false;
     }
-    g_font_ids[font_index] = id;
     return true;
 }
 
-static unsigned register_custom_font_set(bool refresh) {
+static void register_all_fonts() {
     g_log_used = 0;
     g_log_buffer[0] = '\0';
     unsigned registered = 0;
-    for (unsigned i = 0; i < kFontCount; ++i) {
-        if (refresh && g_font_ids[i] >= 0) {
-            if (!QFontDatabase::removeApplicationFont(g_font_ids[i]))
-                nh_log("Qt could not remove prior application font id=%d path=%s",
-                       g_font_ids[i], kFontPaths[i]);
-            g_font_ids[i] = -1;
-        }
-        registered += register_font(kFontPaths[i], i) ? 1u : 0u;
-    }
+    for (unsigned i = 0; i < kFontCount; ++i)
+        registered += register_font(kFontPaths[i]) ? 1u : 0u;
+
     file_log("registration finished: %u/%u files", registered, kFontCount);
     if (registered != kFontCount)
         write_error_log();
-    else if (refresh)
-        unlink(kLogPath);
     nh_log("custom application-font registration finished: %u/%u files",
            registered, kFontCount);
-    return registered;
 }
 
 static int register_custom_fonts() {
@@ -305,11 +146,7 @@ static int register_custom_fonts() {
         return 0;
     }
     file_log("Qt application instance=%p", static_cast<void *>(QCoreApplication::instance()));
-
-    g_initial_registration_result = register_custom_font_set(false);
-    g_startup_registration_pending = g_initial_registration_result != kFontCount;
-    g_initial_result_pending = true;
-    start_usb_diagnostics();
+    register_all_fonts();
     return 0;
 }
 

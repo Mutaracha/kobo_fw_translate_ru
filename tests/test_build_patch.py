@@ -85,11 +85,13 @@ class LocalPatchBuildTests(unittest.TestCase):
             installer = root / 'root/set_locale.sh'
             system_font_dir = root / 'system/fonts'
             old_debug_log = onboard / 'ru-font-hook.log'
+            old_usb_log = onboard / '.kobo/ru-usb-events.log'
             config.parent.mkdir(parents=True)
             rules.parent.mkdir(parents=True)
             stage_fonts.mkdir(parents=True)
             system_font_dir.mkdir(parents=True)
             old_debug_log.write_text('temporary debug output', encoding='utf-8')
+            old_usb_log.write_text('temporary USB diagnostics', encoding='utf-8')
             config.write_text('[ApplicationPreferences]\nCurrentLocale=en\nExtraLocales=en\n', encoding='utf-8')
             rules.write_text('rule\n', encoding='utf-8')
             original_system_font = system_font_dir / 'georgia.ttf'
@@ -125,6 +127,7 @@ class LocalPatchBuildTests(unittest.TestCase):
             self.assertEqual(original_system_font.read_bytes(), b'firmware-font')
             self.assertFalse(stage_fonts.exists())
             self.assertFalse(old_debug_log.exists())
+            self.assertFalse(old_usb_log.exists())
             self.assertFalse(installer.exists())
             self.assertFalse(rules.exists())
             self.assertFalse(Path(str(config) + '.bak').exists())

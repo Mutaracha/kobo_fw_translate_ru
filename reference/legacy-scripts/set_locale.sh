@@ -11,8 +11,7 @@ RULE='/etc/udev/rules.d/set_locale.rules'
 ONBOARD_SCRIPT='/mnt/onboard/.kobo/set_locale.sh'
 FONT_STAGE_DIR='/root/fonts'
 USER_FONT_DIR='/mnt/onboard/.kobo/fonts'
-DEBUG_FONT_LOG='/mnt/onboard/ru-font-hook.log'
-USB_DIAGNOSTIC_LOG='/mnt/onboard/.kobo/ru-usb-events.log'
+FONT_ERROR_LOG='/mnt/onboard/ru-font-hook.log'
 LOG='/mnt/onboard/set_locale.log'
 FONT_NAMES='Avenir.ttf Avenir-Bold.ttf Avenir-Italic.ttf Avenir-BoldItalic.ttf georgia.ttf georgiab.ttf georgiai.ttf georgiaz.ttf'
 FONT_UNINSTALL_MARKER='UNINSTALL'
@@ -223,9 +222,8 @@ rmdir "$FONT_TMP_DIR" || fail "could not remove temporary font directory: $FONT_
 FONT_TMP_DIR=''
 record "Installed $FONT_NAMES in $USER_FONT_DIR; system font files were not changed."
 
-# Clear any verbose log produced by the temporary diagnostic build. The final
-# plugin writes this path only when registration fails.
-rm -f "$DEBUG_FONT_LOG" "$USB_DIAGNOSTIC_LOG" 2>/dev/null || :
+# Clear stale logs from prior diagnostic builds before installing the library.
+rm -f "$FONT_ERROR_LOG" /mnt/onboard/.kobo/ru-usb-events.log 2>/dev/null || :
 
 STAGE='remove temporary font payload from system root'
 remove_staged_font_payload
