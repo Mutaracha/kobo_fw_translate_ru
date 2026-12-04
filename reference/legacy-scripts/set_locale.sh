@@ -15,6 +15,7 @@ DEBUG_FONT_LOG='/mnt/onboard/ru-font-hook.log'
 LOG='/mnt/onboard/set_locale.log'
 FONT_NAMES='Avenir.ttf Avenir-Bold.ttf Avenir-Italic.ttf Avenir-BoldItalic.ttf georgia.ttf georgiab.ttf georgiai.ttf georgiaz.ttf'
 FONT_UNINSTALL_MARKER='UNINSTALL'
+FONT_DOC='doc.txt'
 
 TMP=''
 TMP_OUT=''
@@ -73,7 +74,7 @@ restore_config() {
 }
 
 stage_font_payload() {
-    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER"; do
+    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC"; do
         if [ ! -f "$FONT_STAGE_DIR/$name" ] || [ ! -r "$FONT_STAGE_DIR/$name" ]; then
             fail "font payload is missing or unreadable: $FONT_STAGE_DIR/$name."
         fi
@@ -84,7 +85,7 @@ stage_font_payload() {
 }
 
 install_font_payload() {
-    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER"; do
+    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC"; do
         if ! mv -f "$FONT_TMP_DIR/$name" "$USER_FONT_DIR/$name"; then
             fail "could not install persistent font payload: $USER_FONT_DIR/$name."
         fi
@@ -92,7 +93,7 @@ install_font_payload() {
 }
 
 remove_staged_font_payload() {
-    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER"; do
+    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC"; do
         if ! rm -f "$FONT_STAGE_DIR/$name"; then
             fail "could not remove staged font payload: $FONT_STAGE_DIR/$name."
         fi

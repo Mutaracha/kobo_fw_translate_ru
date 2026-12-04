@@ -153,6 +153,10 @@ static bool uninstall_custom_fonts() {
             success = false;
         }
     }
+    if (unlink("/mnt/onboard/.kobo/fonts/doc.txt") < 0 && errno != ENOENT) {
+        nh_log("cannot remove font documentation during uninstall: %s", strerror(errno));
+        success = false;
+    }
     if (rmdir("/mnt/onboard/.kobo/fonts") < 0 && errno != ENOENT && errno != ENOTEMPTY) {
         nh_log("cannot remove empty user font directory: %s", strerror(errno));
         success = false;

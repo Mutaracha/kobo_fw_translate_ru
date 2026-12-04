@@ -31,16 +31,18 @@ class LocalPatchBuildTests(unittest.TestCase):
                             '--font-hook', hook], check=True)
             with tarfile.open(output, 'r:gz') as archive:
                 names = archive.getnames()
-                self.assertEqual(len(names), 14)
+                self.assertEqual(len(names), 15)
                 self.assertIn('./usr/local/Kobo/translations/trans_ru.qm', names)
                 self.assertIn('./usr/local/Kobo/hyphenDicts/hyph_ru.dic', names)
                 self.assertIn('./usr/local/Kobo/imageformats/librufont.so', names)
                 self.assertEqual(archive.extractfile('./usr/local/Kobo/imageformats/librufont.so').read(),
                                  b'test-plugin')
                 font_entries = [n for n in names if n.startswith('./root/fonts/')]
-                self.assertEqual(len(font_entries), 9)
+                self.assertEqual(len(font_entries), 10)
                 self.assertEqual(archive.extractfile('./root/fonts/UNINSTALL').read(),
                                  (ROOT / 'patch/fonts/UNINSTALL').read_bytes())
+                self.assertEqual(archive.extractfile('./root/fonts/doc.txt').read(),
+                                 (ROOT / 'patch/fonts/doc.txt').read_bytes())
                 self.assertEqual(archive.extractfile('./root/fonts/Avenir.ttf').read(),
                                  (ROOT / 'patch/fonts/jost_as_avenir/Avenir.ttf').read_bytes())
                 self.assertEqual(archive.extractfile('./root/fonts/georgia.ttf').read(),
@@ -66,8 +68,9 @@ class LocalPatchBuildTests(unittest.TestCase):
                            check=True, env=env)
             with tarfile.open(output, 'r:gz') as archive:
                 self.assert_locale_payload(archive)
-                self.assertEqual(sum(n.startswith('./root/fonts/') for n in archive.getnames()), 9)
+                self.assertEqual(sum(n.startswith('./root/fonts/') for n in archive.getnames()), 10)
                 self.assertIn('./root/fonts/UNINSTALL', archive.getnames())
+                self.assertIn('./root/fonts/doc.txt', archive.getnames())
                 self.assertIn('./usr/local/Kobo/imageformats/librufont.so', archive.getnames())
                 self.assertFalse(any('/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts/' in n
                                      for n in archive.getnames()))
@@ -95,6 +98,8 @@ class LocalPatchBuildTests(unittest.TestCase):
                      'georgia.ttf', 'georgiab.ttf', 'georgiai.ttf', 'georgiaz.ttf')
             marker = stage_fonts / 'UNINSTALL'
             marker.write_text('marker', encoding='utf-8')
+            documentation = stage_fonts / 'doc.txt'
+            documentation.write_text('font instructions', encoding='utf-8')
             for name in names:
                 (stage_fonts / name).write_bytes(('custom-' + name).encode())
             script = (ROOT / 'reference/legacy-scripts/set_locale.sh').read_text(encoding='utf-8')
@@ -112,8 +117,9 @@ class LocalPatchBuildTests(unittest.TestCase):
                     'if [ "$uid" != 0 ]; then', 'if false; then'), encoding='utf-8')
             subprocess.run(['/bin/sh', installer], check=True)
             user_fonts = onboard / '.kobo/fonts'
-            self.assertEqual({p.name for p in user_fonts.iterdir()}, set(names) | {'UNINSTALL'})
+            self.assertEqual({p.name for p in user_fonts.iterdir()}, set(names) | {'UNINSTALL', 'doc.txt'})
             self.assertEqual((user_fonts / 'UNINSTALL').read_text(encoding='utf-8'), 'marker')
+            self.assertEqual((user_fonts / 'doc.txt').read_text(encoding='utf-8'), 'font instructions')
             for name in names:
                 self.assertEqual((user_fonts / name).read_bytes(), ('custom-' + name).encode())
             self.assertEqual(original_system_font.read_bytes(), b'firmware-font')
