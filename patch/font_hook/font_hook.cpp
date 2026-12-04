@@ -155,12 +155,6 @@ static bool repair_system_fonts_at_startup() {
         nh_log("system font repair script unavailable at startup: %s", script);
         return false;
     }
-    if (geteuid() != 0) {
-        nh_log("system font repair skipped: Nickel process is not root (euid=%ld)",
-               static_cast<long>(geteuid()));
-        return false;
-    }
-
     const pid_t child = fork();
     if (child < 0) {
         nh_log("cannot start system font repair script: %s", strerror(errno));
