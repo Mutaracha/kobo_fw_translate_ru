@@ -72,6 +72,33 @@ restore_config() {
     return 0
 }
 
+stage_font_payload() {
+    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER"; do
+        if [ ! -f "$FONT_STAGE_DIR/$name" ] || [ ! -r "$FONT_STAGE_DIR/$name" ]; then
+            fail "font payload is missing or unreadable: $FONT_STAGE_DIR/$name."
+        fi
+        if ! cp -p "$FONT_STAGE_DIR/$name" "$FONT_TMP_DIR/$name"; then
+            fail "could not stage user font or uninstall marker: $name."
+        fi
+    done
+}
+
+install_font_payload() {
+    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER"; do
+        if ! mv -f "$FONT_TMP_DIR/$name" "$USER_FONT_DIR/$name"; then
+            fail "could not install persistent font payload: $USER_FONT_DIR/$name."
+        fi
+    done
+}
+
+remove_staged_font_payload() {
+    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER"; do
+        if ! rm -f "$FONT_STAGE_DIR/$name"; then
+            fail "could not remove staged font payload: $FONT_STAGE_DIR/$name."
+        fi
+    done
+}
+
 fail() {
     reason=$1
     [ "$FAIL_HANDLED" -eq 1 ] && exit 1
@@ -186,21 +213,10 @@ if ! mkdir -p "$USER_FONT_DIR"; then
 fi
 FONT_TMP_DIR=$(mktemp -d "$USER_FONT_DIR/.locale-fonts.XXXXXX" 2>/dev/null) || \
     fail "could not create a temporary directory in $USER_FONT_DIR."
-for name in $FONT_NAMES $FONT_UNINSTALL_MARKER; do
-    if [ ! -f "$FONT_STAGE_DIR/$name" ] || [ ! -r "$FONT_STAGE_DIR/$name" ]; then
-        fail "font payload is missing or unreadable: $FONT_STAGE_DIR/$name."
-    fi
-    if ! cp -p "$FONT_STAGE_DIR/$name" "$FONT_TMP_DIR/$name"; then
-        fail "could not stage user font or uninstall marker: $name."
-    fi
-done
+stage_font_payload
 
 STAGE='install fonts and uninstall marker in persistent user storage'
-for name in $FONT_NAMES $FONT_UNINSTALL_MARKER; do
-    if ! mv -f "$FONT_TMP_DIR/$name" "$USER_FONT_DIR/$name"; then
-        fail "could not install persistent font payload: $USER_FONT_DIR/$name."
-    fi
-done
+install_font_payload
 rmdir "$FONT_TMP_DIR" || fail "could not remove temporary font directory: $FONT_TMP_DIR."
 FONT_TMP_DIR=''
 record "Installed $FONT_NAMES in $USER_FONT_DIR; system font files were not changed."
@@ -210,11 +226,7 @@ record "Installed $FONT_NAMES in $USER_FONT_DIR; system font files were not chan
 rm -f "$DEBUG_FONT_LOG" 2>/dev/null || :
 
 STAGE='remove temporary font payload from system root'
-for name in $FONT_NAMES $FONT_UNINSTALL_MARKER; do
-    if ! rm -f "$FONT_STAGE_DIR/$name"; then
-        fail "could not remove staged font payload: $FONT_STAGE_DIR/$name."
-    fi
-done
+remove_staged_font_payload
 if ! rmdir "$FONT_STAGE_DIR"; then
     fail "could not remove temporary font payload directory: $FONT_STAGE_DIR."
 fi

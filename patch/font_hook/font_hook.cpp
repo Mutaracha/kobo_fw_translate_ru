@@ -27,9 +27,10 @@ static const char *const kFontPaths[] = {
     "/mnt/onboard/.kobo/fonts/georgiaz.ttf",
 };
 
+static const unsigned kFontCount = sizeof(kFontPaths) / sizeof(kFontPaths[0]);
+
 static char g_log_buffer[16384];
 static size_t g_log_used = 0;
-static bool g_registration_failed = false;
 
 static void file_log(const char *format, ...) {
     if (g_log_used >= sizeof(g_log_buffer) - 2)
@@ -86,6 +87,39 @@ static void write_error_log() {
     close(fd);
 }
 
+static bool register_font(const char *font_path) {
+    const QString path = QString::fromUtf8(font_path);
+    const QFileInfo info(path);
+    if (!info.exists() || !info.isFile() || !info.isReadable()) {
+        file_log("ERROR: font unavailable: path=%s exists=%d file=%d readable=%d",
+                 font_path, info.exists(), info.isFile(), info.isReadable());
+        nh_log("custom font is missing or unreadable: %s", font_path);
+        return false;
+    }
+
+    file_log("trying font: path=%s size=%lld", font_path,
+             static_cast<long long>(info.size()));
+    const int id = QFontDatabase::addApplicationFont(path);
+    if (id < 0) {
+        file_log("ERROR: Qt registration failed: path=%s id=%d", font_path, id);
+        nh_log("Qt could not register custom font file: %s", font_path);
+        return false;
+    }
+
+    const QStringList families = QFontDatabase::applicationFontFamilies(id);
+    for (int i = 0; i < families.size(); ++i) {
+        const QByteArray family_utf8 = families.at(i).toUtf8();
+        file_log("registered: path=%s id=%d family[%d]=%s", font_path, id,
+                 i, family_utf8.constData());
+    }
+    if (families.isEmpty()) {
+        file_log("ERROR: Qt returned no family: path=%s id=%d", font_path, id);
+        nh_log("Qt returned no family for custom font: %s", font_path);
+        return false;
+    }
+    return true;
+}
+
 static int register_custom_fonts() {
     file_log("plugin init entered; pid=%ld", static_cast<long>(getpid()));
     nh_log("ru-font init entered; error log path: %s", kLogPath);
@@ -98,58 +132,21 @@ static int register_custom_fonts() {
     }
     file_log("Qt application instance=%p", static_cast<void *>(QCoreApplication::instance()));
 
-    int registered = 0;
-    const unsigned font_count = sizeof(kFontPaths) / sizeof(kFontPaths[0]);
-    for (unsigned i = 0; i < font_count; ++i) {
-        const QString path = QString::fromUtf8(kFontPaths[i]);
-        const QFileInfo info(path);
-        if (!info.exists() || !info.isFile() || !info.isReadable()) {
-            g_registration_failed = true;
-            file_log("ERROR: font unavailable: path=%s exists=%d file=%d readable=%d",
-                     kFontPaths[i], info.exists(), info.isFile(), info.isReadable());
-            nh_log("custom font is missing or unreadable: %s", kFontPaths[i]);
-            continue;
-        }
+    unsigned registered = 0;
+    for (unsigned i = 0; i < kFontCount; ++i)
+        registered += register_font(kFontPaths[i]) ? 1u : 0u;
 
-        file_log("trying font: path=%s size=%lld", kFontPaths[i],
-                 static_cast<long long>(info.size()));
-        const int id = QFontDatabase::addApplicationFont(path);
-        if (id < 0) {
-            g_registration_failed = true;
-            file_log("ERROR: Qt registration failed: path=%s id=%d", kFontPaths[i], id);
-            nh_log("Qt could not register custom font file: %s", kFontPaths[i]);
-            continue;
-        }
-
-        const QStringList families = QFontDatabase::applicationFontFamilies(id);
-        for (int family_index = 0; family_index < families.size(); ++family_index) {
-            const QByteArray family_utf8 = families.at(family_index).toUtf8();
-            file_log("registered: path=%s id=%d family[%d]=%s", kFontPaths[i], id,
-                     family_index, family_utf8.constData());
-        }
-        if (families.isEmpty()) {
-            g_registration_failed = true;
-            file_log("ERROR: Qt returned no family: path=%s id=%d", kFontPaths[i], id);
-        } else {
-            ++registered;
-        }
-    }
-
-    file_log("registration finished: %d/%u files", registered, font_count);
-    if (registered != static_cast<int>(font_count))
-        g_registration_failed = true;
-
-    if (g_registration_failed)
+    file_log("registration finished: %u/%u files", registered, kFontCount);
+    if (registered != kFontCount)
         write_error_log();
-    nh_log("custom application-font registration finished: %d/%u files",
-           registered, font_count);
+    nh_log("custom application-font registration finished: %u/%u files",
+           registered, kFontCount);
     return 0;
 }
 
 static bool uninstall_custom_fonts() {
     bool success = true;
-    const unsigned font_count = sizeof(kFontPaths) / sizeof(kFontPaths[0]);
-    for (unsigned i = 0; i < font_count; ++i) {
+    for (unsigned i = 0; i < kFontCount; ++i) {
         if (unlink(kFontPaths[i]) < 0 && errno != ENOENT) {
             nh_log("cannot remove user font %s during uninstall: %s",
                    kFontPaths[i], strerror(errno));
