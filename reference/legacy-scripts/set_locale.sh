@@ -16,7 +16,7 @@ USB_DIAGNOSTIC_LOG='/mnt/onboard/.kobo/ru-usb-events.log'
 LOG='/mnt/onboard/set_locale.log'
 FONT_NAMES='Avenir.ttf Avenir-Bold.ttf Avenir-Italic.ttf Avenir-BoldItalic.ttf georgia.ttf georgiab.ttf georgiai.ttf georgiaz.ttf'
 FONT_UNINSTALL_MARKER='UNINSTALL'
-FONT_DOC='doc.txt'
+FONT_DOC='doc'
 
 TMP=''
 TMP_OUT=''

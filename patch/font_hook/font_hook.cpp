@@ -103,6 +103,9 @@ static bool g_usb_connected = false;
 static bool g_usb_connect_pending = false;
 static bool g_usb_disconnect_pending = false;
 static bool g_usb_registration_pending = false;
+static bool g_startup_registration_pending = false;
+static bool g_initial_result_pending = false;
+static unsigned g_initial_registration_result = 0;
 
 static bool append_usb_event(const char *event) {
     const int fd = open(kUsbLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
@@ -139,6 +142,13 @@ static void flush_pending_usb_events() {
         g_usb_connect_pending = false;
     if (g_usb_disconnect_pending && append_usb_event("USB gadget disconnected; onboard storage writable"))
         g_usb_disconnect_pending = false;
+    if (g_initial_result_pending) {
+        char summary[128];
+        snprintf(summary, sizeof(summary), "startup font registration result: %u/%u",
+                 g_initial_registration_result, kFontCount);
+        if (append_usb_event(summary))
+            g_initial_result_pending = false;
+    }
 }
 
 static unsigned register_custom_font_set(bool refresh);
@@ -186,6 +196,15 @@ static void poll_usb_status() {
         snprintf(summary, sizeof(summary), "post-USB font registration result: %u/%u", registered, kFontCount);
         append_usb_event(summary);
         g_usb_registration_pending = false;
+        g_startup_registration_pending = false;
+    } else if (g_startup_registration_pending && !g_usb_connected && are_custom_fonts_readable()) {
+        append_usb_event("onboard fonts became readable; retrying startup registration");
+        const unsigned registered = register_custom_font_set(true);
+        char summary[128];
+        snprintf(summary, sizeof(summary), "startup retry font registration result: %u/%u",
+                 registered, kFontCount);
+        append_usb_event(summary);
+        g_startup_registration_pending = false;
     }
 }
 
@@ -287,7 +306,9 @@ static int register_custom_fonts() {
     }
     file_log("Qt application instance=%p", static_cast<void *>(QCoreApplication::instance()));
 
-    register_custom_font_set(false);
+    g_initial_registration_result = register_custom_font_set(false);
+    g_startup_registration_pending = g_initial_registration_result != kFontCount;
+    g_initial_result_pending = true;
     start_usb_diagnostics();
     return 0;
 }
@@ -301,7 +322,7 @@ static bool uninstall_custom_fonts() {
             success = false;
         }
     }
-    if (unlink("/mnt/onboard/.kobo/fonts/doc.txt") < 0 && errno != ENOENT) {
+    if (unlink("/mnt/onboard/.kobo/fonts/doc") < 0 && errno != ENOENT) {
         nh_log("cannot remove font documentation during uninstall: %s", strerror(errno));
         success = false;
     }
