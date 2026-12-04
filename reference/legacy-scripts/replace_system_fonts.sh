@@ -4,7 +4,7 @@ set -eu
 
 FONT_DIR=${FONT_DIR:-/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts}
 USER_FONT_DIR=${USER_FONT_DIR:-/mnt/onboard/.kobo/fonts}
-STAGE_DIR=${STAGE_DIR:-/root/fonts}
+STAGE_DIR=${STAGE_DIR:-$USER_FONT_DIR}
 BACKUP_DIR="$USER_FONT_DIR/original"
 MANIFEST="$STAGE_DIR/system-fonts.manifest"
 LOG="$USER_FONT_DIR/system-font-replacement.log"
@@ -20,6 +20,7 @@ fail() { log "ERROR: $*"; exit 1; }
 mkdir -p "$BACKUP_DIR" || fail "cannot create original-font backup directory: $BACKUP_DIR"
 
 # Validate every source and destination before modifying any system file.
+NEED_REPAIR=''
 for name in $NAMES; do
     [ -r "$STAGE_DIR/$name" ] || fail "replacement font missing: $STAGE_DIR/$name"
     [ -f "$FONT_DIR/$name" ] || fail "system font missing: $FONT_DIR/$name"
@@ -27,11 +28,15 @@ for name in $NAMES; do
         fail "manifest entry missing or duplicated for $name"
     actual=$(sha256sum "$STAGE_DIR/$name" 2>/dev/null | awk '{print $1}') || fail "cannot hash replacement $name"
     [ "$actual" = "$expected" ] || fail "replacement checksum mismatch for $name"
+    current=$(sha256sum "$FONT_DIR/$name" 2>/dev/null | awk '{print $1}') || fail "cannot hash system font $name"
+    [ "$current" = "$expected" ] || NEED_REPAIR="$NEED_REPAIR $name"
 done
+
+[ -n "$NEED_REPAIR" ] || exit 0
 
 # Preserve the exact on-device originals once, then stage all replacements beside
 # their targets so mv is atomic on the system filesystem.
-for name in $NAMES; do
+for name in $NEED_REPAIR; do
     if [ ! -f "$BACKUP_DIR/$name" ]; then
         cp -p "$FONT_DIR/$name" "$BACKUP_DIR/$name" || fail "cannot back up original $name"
     fi
@@ -39,9 +44,9 @@ for name in $NAMES; do
 done
 
 # If any rename fails, restore every original already backed up.
-for name in $NAMES; do
+for name in $NEED_REPAIR; do
     if ! mv -f "$FONT_DIR/.${name}.ru-font-new" "$FONT_DIR/$name"; then
-        for restore in $NAMES; do
+        for restore in $NEED_REPAIR; do
             [ -f "$BACKUP_DIR/$restore" ] && cp -p "$BACKUP_DIR/$restore" "$FONT_DIR/$restore" || :
             rm -f "$FONT_DIR/.${restore}.ru-font-new"
         done
@@ -49,4 +54,4 @@ for name in $NAMES; do
     fi
 done
 
-log "Installed and SHA-256 verified eight system font replacements in $FONT_DIR; originals saved in $BACKUP_DIR"
+log "Repaired system font files:$NEED_REPAIR"

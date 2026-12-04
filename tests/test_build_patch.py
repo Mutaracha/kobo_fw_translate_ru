@@ -143,7 +143,7 @@ class LocalPatchBuildTests(unittest.TestCase):
                 replace_log = onboard / '.kobo/fonts/system-font-replacement.log'
                 raise AssertionError('installer failed: ' + (failure_log.read_text() if failure_log.exists() else result.stderr) + '\n' + (replace_log.read_text() if replace_log.exists() else 'no replacement log'))
             user_fonts = onboard / '.kobo/fonts'
-            self.assertEqual({p.name for p in user_fonts.iterdir()}, set(names) | {'UNINSTALL', 'doc', 'system-fonts.manifest', 'original', 'system-font-replacement.log'})
+            self.assertEqual({p.name for p in user_fonts.iterdir()}, set(names) | {'UNINSTALL', 'doc', 'system-fonts.manifest', 'replace_system_fonts.sh', 'original', 'system-font-replacement.log'})
             self.assertEqual((user_fonts / 'UNINSTALL').read_text(encoding='utf-8'), 'marker')
             self.assertEqual((user_fonts / 'doc').read_text(encoding='utf-8'), 'font instructions')
             for name in names:

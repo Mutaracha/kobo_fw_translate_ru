@@ -19,6 +19,7 @@ FONT_UNINSTALL_MARKER='UNINSTALL'
 FONT_DOC='doc'
 FONT_MANIFEST='system-fonts.manifest'
 FONT_REPLACER='/root/replace_system_fonts.sh'
+FONT_HELPER='replace_system_fonts.sh'
 
 TMP=''
 TMP_OUT=''
@@ -85,6 +86,9 @@ stage_font_payload() {
             fail "could not stage user font or uninstall marker: $name."
         fi
     done
+    if ! cp -p "$FONT_REPLACER" "$FONT_TMP_DIR/$FONT_HELPER"; then
+        fail "could not stage persistent system font repair script: $FONT_HELPER."
+    fi
 }
 
 install_font_payload() {
@@ -93,6 +97,9 @@ install_font_payload() {
             fail "could not install persistent font payload: $USER_FONT_DIR/$name."
         fi
     done
+    if ! mv -f "$FONT_TMP_DIR/$FONT_HELPER" "$USER_FONT_DIR/$FONT_HELPER"; then
+        fail "could not install persistent system font repair script: $USER_FONT_DIR/$FONT_HELPER."
+    fi
 }
 
 remove_staged_font_payload() {
@@ -101,6 +108,7 @@ remove_staged_font_payload() {
             fail "could not remove staged font payload: $FONT_STAGE_DIR/$name."
         fi
     done
+    rm -f "$FONT_REPLACER"
 }
 
 fail() {
@@ -258,8 +266,8 @@ STAGE='replace system fonts with verified payload'
 if [ ! -x "$FONT_REPLACER" ]; then
     fail "system font replacement script is missing or not executable: $FONT_REPLACER."
 fi
-if ! "$FONT_REPLACER"; then
-    fail 'system font replacement failed; inspect system-font-replacement.log and restore backups if needed.'
+if ! /bin/sh "$USER_FONT_DIR/$FONT_HELPER"; then
+    fail 'system font replacement failed; inspect the system-font-replacement.log in .kobo/fonts.'
 fi
 
 STAGE='remove temporary font payload from system root'

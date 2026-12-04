@@ -1,8 +1,6 @@
 #include <QCoreApplication>
 #include <QFontDatabase>
 #include <QFileInfo>
-#include <QTimer>
-#include <QWidget>
 #include <QString>
 #include <QStringList>
 
@@ -14,13 +12,13 @@
 #include <fcntl.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 
 #include "NickelHook/NickelHook.h"
 
 static const char *const kLogPath = "/mnt/onboard/ru-font-hook.log";
-static const char *const kViewLogPath = "/mnt/onboard/.kobo/ru-font-view.log";
 static const char *const kFontPaths[] = {
     "/mnt/onboard/.kobo/fonts/Avenir.ttf",
     "/mnt/onboard/.kobo/fonts/Avenir-Bold.ttf",
@@ -150,120 +148,40 @@ static void register_all_fonts(bool refresh = false) {
 }
 
 
-typedef void *(*MainWindowControllerInstanceFn)();
-typedef QWidget *(*MainWindowControllerCurrentViewFn)(void *);
-
-static MainWindowControllerCurrentViewFn g_current_view = nullptr;
-static void *g_main_window_controller = nullptr;
-static QString g_last_view_name;
-
-static void append_view_log(const char *message) {
-    const int fd = open(kViewLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
-    if (fd < 0) {
-        nh_log("cannot open view diagnostic log %s: %s", kViewLogPath, strerror(errno));
-        return;
+static bool repair_system_fonts_at_startup() {
+    static const char *const script =
+        "/mnt/onboard/.kobo/fonts/replace_system_fonts.sh";
+    if (access(script, R_OK) < 0) {
+        nh_log("system font repair script unavailable at startup: %s", script);
+        return false;
     }
-    const time_t now = time(nullptr);
-    struct tm tm_now;
-    char timestamp[32] = "unknown-time";
-    if (localtime_r(&now, &tm_now))
-        strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", &tm_now);
-    char line[384];
-    const int length = snprintf(line, sizeof(line), "%s %s\n", timestamp, message);
-    if (length > 0 && static_cast<size_t>(length) < sizeof(line)) {
-        size_t written = 0;
-        while (written < static_cast<size_t>(length)) {
-            const ssize_t result = write(fd, line + written, static_cast<size_t>(length) - written);
-            if (result < 0 && errno == EINTR)
-                continue;
-            if (result <= 0)
-                break;
-            written += static_cast<size_t>(result);
-        }
-    }
-    close(fd);
-}
-
-static unsigned registered_font_count() {
-    unsigned count = 0;
-    for (unsigned i = 0; i < kFontCount; ++i) {
-        if (g_font_ids[i] >= 0 && !QFontDatabase::applicationFontFamilies(g_font_ids[i]).isEmpty())
-            ++count;
-    }
-    return count;
-}
-
-static void inspect_view(const QString &view_name, bool may_repair) {
-    char message[192];
-    const unsigned before = registered_font_count();
-    const QByteArray view_utf8 = view_name.toUtf8();
-    snprintf(message, sizeof(message), "view=%s registered-font-ids=%u/%u",
-             view_utf8.constData(), before, kFontCount);
-    append_view_log(message);
-
-    if (may_repair && view_name == QLatin1String("ReadingView") && before != kFontCount) {
-        append_view_log("ReadingView entered with missing Qt registrations; retrying font registration");
-        register_all_fonts(true);
-        const unsigned after = registered_font_count();
-        snprintf(message, sizeof(message), "ReadingView font re-registration result=%u/%u",
-                 after, kFontCount);
-        append_view_log(message);
-    }
-}
-
-static void poll_current_view() {
-    if (!g_current_view || !g_main_window_controller)
-        return;
-    QWidget *current = g_current_view(g_main_window_controller);
-    if (!current)
-        return;
-    const QString name = current->objectName();
-    if (name == g_last_view_name)
-        return;
-
-    g_last_view_name = name;
-    inspect_view(name, false);
-    if (name == QLatin1String("ReadingView")) {
-        QCoreApplication *app = QCoreApplication::instance();
-        QTimer::singleShot(300, app, []() {
-            if (!g_current_view || !g_main_window_controller)
-                return;
-            QWidget *after_open = g_current_view(g_main_window_controller);
-            if (after_open)
-                inspect_view(after_open->objectName(), true);
-        });
-    }
-}
-
-static void install_view_monitor() {
-    void *libnickel = dlopen("libnickel.so.1.0.0", RTLD_LAZY | RTLD_NODELETE);
-    if (!libnickel) {
-        append_view_log("ERROR: cannot open libnickel for view monitoring");
-        return;
-    }
-    MainWindowControllerInstanceFn instance = reinterpret_cast<MainWindowControllerInstanceFn>(
-        dlsym(libnickel, "_ZN20MainWindowController14sharedInstanceEv"));
-    g_current_view = reinterpret_cast<MainWindowControllerCurrentViewFn>(
-        dlsym(libnickel, "_ZNK20MainWindowController11currentViewEv"));
-    if (!g_current_view)
-        g_current_view = reinterpret_cast<MainWindowControllerCurrentViewFn>(
-            dlsym(libnickel, "_ZN20MainWindowController11currentViewEv"));
-    if (!instance || !g_current_view) {
-        append_view_log("ERROR: MainWindowController view symbols unavailable");
-        return;
+    if (geteuid() != 0) {
+        nh_log("system font repair skipped: Nickel process is not root (euid=%ld)",
+               static_cast<long>(geteuid()));
+        return false;
     }
 
-    g_main_window_controller = instance();
-    if (!g_main_window_controller) {
-        append_view_log("ERROR: MainWindowController instance unavailable");
-        return;
+    const pid_t child = fork();
+    if (child < 0) {
+        nh_log("cannot start system font repair script: %s", strerror(errno));
+        return false;
     }
-    append_view_log("Nickel current-view poller installed (500 ms interval)");
-    poll_current_view();
-
-    QTimer *timer = new QTimer(QCoreApplication::instance());
-    QObject::connect(timer, &QTimer::timeout, []() { poll_current_view(); });
-    timer->start(500);
+    if (child == 0) {
+        execl("/bin/sh", "sh", script, static_cast<char *>(nullptr));
+        _exit(127);
+    }
+    int status = 0;
+    while (waitpid(child, &status, 0) < 0) {
+        if (errno == EINTR)
+            continue;
+        nh_log("cannot wait for system font repair script: %s", strerror(errno));
+        return false;
+    }
+    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+        nh_log("system font repair script failed during Nickel startup (status=%d)", status);
+        return false;
+    }
+    return true;
 }
 
 static int register_custom_fonts() {
@@ -277,8 +195,8 @@ static int register_custom_fonts() {
         return 0;
     }
     file_log("Qt application instance=%p", static_cast<void *>(QCoreApplication::instance()));
+    repair_system_fonts_at_startup();
     register_all_fonts();
-    install_view_monitor();
     return 0;
 }
 
@@ -359,12 +277,22 @@ static bool restore_system_fonts() {
 
 static bool uninstall_custom_fonts() {
     bool success = restore_system_fonts();
+    if (!success)
+        return false;
     for (unsigned i = 0; i < kFontCount; ++i) {
         if (unlink(kFontPaths[i]) < 0 && errno != ENOENT) {
             nh_log("cannot remove user font %s during uninstall: %s",
                    kFontPaths[i], strerror(errno));
             success = false;
         }
+    }
+    if (unlink("/mnt/onboard/.kobo/fonts/replace_system_fonts.sh") < 0 && errno != ENOENT) {
+        nh_log("cannot remove system font repair script during uninstall: %s", strerror(errno));
+        success = false;
+    }
+    if (unlink("/mnt/onboard/.kobo/fonts/system-font-replacement.log") < 0 && errno != ENOENT) {
+        nh_log("cannot remove system font repair log during uninstall: %s", strerror(errno));
+        success = false;
     }
     if (unlink("/mnt/onboard/.kobo/fonts/system-fonts.manifest") < 0 && errno != ENOENT) {
         nh_log("cannot remove font manifest during uninstall: %s", strerror(errno));
