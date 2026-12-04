@@ -39,13 +39,15 @@ class LocalPatchBuildTests(unittest.TestCase):
                                  b'test-plugin')
                 font_entries = [n for n in names if n.startswith('./root/fonts/')]
                 self.assertEqual(len(font_entries), 11)
+                self.assertIn('./root/fonts/replacement/Avenir.ttf', names)
+                self.assertIn('./root/fonts/replacement/georgia.ttf', names)
                 self.assertEqual(archive.extractfile('./root/fonts/UNINSTALL').read(),
                                  (ROOT / 'patch/fonts/UNINSTALL').read_bytes())
                 self.assertEqual(archive.extractfile('./root/fonts/doc').read(),
                                  (ROOT / 'patch/fonts/doc').read_bytes())
-                self.assertEqual(archive.extractfile('./root/fonts/Avenir.ttf').read(),
+                self.assertEqual(archive.extractfile('./root/fonts/replacement/Avenir.ttf').read(),
                                  (ROOT / 'patch/fonts/jost_as_avenir/Avenir.ttf').read_bytes())
-                self.assertEqual(archive.extractfile('./root/fonts/georgia.ttf').read(),
+                self.assertEqual(archive.extractfile('./root/fonts/replacement/georgia.ttf').read(),
                                  (ROOT / 'patch/fonts/literata_as_georgia/georgia.ttf').read_bytes())
                 self.assertFalse(any('/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts/' in n for n in names))
                 script = archive.getmember('./root/set_locale.sh')
@@ -91,7 +93,7 @@ class LocalPatchBuildTests(unittest.TestCase):
             old_view_log = onboard / '.kobo/ru-font-view.log'
             config.parent.mkdir(parents=True)
             rules.parent.mkdir(parents=True)
-            stage_fonts.mkdir(parents=True)
+            (stage_fonts / 'replacement').mkdir(parents=True)
             system_font_dir.mkdir(parents=True)
             old_debug_log.write_text('temporary debug output', encoding='utf-8')
             old_usb_log.write_text('temporary USB diagnostics', encoding='utf-8')
@@ -109,7 +111,7 @@ class LocalPatchBuildTests(unittest.TestCase):
             manifest = []
             for name in names:
                 custom = ('custom-' + name).encode()
-                (stage_fonts / name).write_bytes(custom)
+                (stage_fonts / 'replacement' / name).write_bytes(custom)
                 original_system_fonts[name] = ('firmware-' + name).encode()
                 (system_font_dir / name).write_bytes(original_system_fonts[name])
                 manifest.append(f'{name} {hashlib.sha256(custom).hexdigest()}\n')
@@ -143,11 +145,12 @@ class LocalPatchBuildTests(unittest.TestCase):
                 replace_log = onboard / '.kobo/fonts/system-font-replacement.log'
                 raise AssertionError('installer failed: ' + (failure_log.read_text() if failure_log.exists() else result.stderr) + '\n' + (replace_log.read_text() if replace_log.exists() else 'no replacement log'))
             user_fonts = onboard / '.kobo/fonts'
-            self.assertEqual({p.name for p in user_fonts.iterdir()}, set(names) | {'UNINSTALL', 'doc', 'system-fonts.manifest', 'replace_system_fonts.sh', 'original', 'system-font-replacement.log'})
+            self.assertEqual({p.name for p in user_fonts.iterdir()}, {'replacement', 'UNINSTALL', 'doc', 'system-fonts.manifest', 'replace_system_fonts.sh', 'original'})
+            self.assertEqual({p.name for p in (user_fonts / 'replacement').iterdir()}, set(names))
             self.assertEqual((user_fonts / 'UNINSTALL').read_text(encoding='utf-8'), 'marker')
             self.assertEqual((user_fonts / 'doc').read_text(encoding='utf-8'), 'font instructions')
             for name in names:
-                self.assertEqual((user_fonts / name).read_bytes(), ('custom-' + name).encode())
+                self.assertEqual((user_fonts / 'replacement' / name).read_bytes(), ('custom-' + name).encode())
             for name in names:
                 self.assertEqual((system_font_dir / name).read_bytes(), ('custom-' + name).encode())
                 self.assertEqual((user_fonts / 'original' / name).read_bytes(), original_system_fonts[name])

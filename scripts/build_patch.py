@@ -29,7 +29,7 @@ def build(qm, output, font_hook):
     files = [(qm, 'usr/local/Kobo/translations/trans_ru.qm'),
              (font_hook, 'usr/local/Kobo/imageformats/librufont.so'),
              (ROOT / 'patch/hyphenDicts/hyph_ru.dic', 'usr/local/Kobo/hyphenDicts/hyph_ru.dic')]
-    files += [(ROOT / 'patch/fonts' / source, f'{STAGED_FONTS}/{destination}')
+    files += [(ROOT / 'patch/fonts' / source, f'{STAGED_FONTS}/replacement/{destination}')
               for source, destination in FONT_FILES]
     files.append((ROOT / 'patch/fonts/UNINSTALL', f'{STAGED_FONTS}/UNINSTALL'))
     files.append((ROOT / 'patch/fonts/doc', f'{STAGED_FONTS}/doc'))

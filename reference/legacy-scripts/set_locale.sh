@@ -10,6 +10,7 @@ BACKUP_TMP="${BACKUP}.tmp.$$"
 RULE='/etc/udev/rules.d/set_locale.rules'
 ONBOARD_SCRIPT='/mnt/onboard/.kobo/set_locale.sh'
 FONT_STAGE_DIR='/root/fonts'
+FONT_SOURCE_DIR='/root/fonts/replacement'
 USER_FONT_DIR='/mnt/onboard/.kobo/fonts'
 FONT_ERROR_LOG='/mnt/onboard/ru-font-hook.log'
 VIEW_DIAGNOSTIC_LOG='/mnt/onboard/.kobo/ru-font-view.log'
@@ -78,12 +79,21 @@ restore_config() {
 }
 
 stage_font_payload() {
-    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC" "$FONT_MANIFEST"; do
+    mkdir -p "$FONT_TMP_DIR/replacement" || fail 'could not stage replacement-font directory.'
+    for name in $FONT_NAMES; do
+        if [ ! -f "$FONT_SOURCE_DIR/$name" ] || [ ! -r "$FONT_SOURCE_DIR/$name" ]; then
+            fail "replacement font is missing or unreadable: $FONT_SOURCE_DIR/$name."
+        fi
+        if ! cp -p "$FONT_SOURCE_DIR/$name" "$FONT_TMP_DIR/replacement/$name"; then
+            fail "could not stage replacement font: $name."
+        fi
+    done
+    for name in "$FONT_UNINSTALL_MARKER" "$FONT_DOC" "$FONT_MANIFEST"; do
         if [ ! -f "$FONT_STAGE_DIR/$name" ] || [ ! -r "$FONT_STAGE_DIR/$name" ]; then
             fail "font payload is missing or unreadable: $FONT_STAGE_DIR/$name."
         fi
         if ! cp -p "$FONT_STAGE_DIR/$name" "$FONT_TMP_DIR/$name"; then
-            fail "could not stage user font or uninstall marker: $name."
+            fail "could not stage font payload: $name."
         fi
     done
     if ! cp -p "$FONT_REPLACER" "$FONT_TMP_DIR/$FONT_HELPER"; then
@@ -92,7 +102,15 @@ stage_font_payload() {
 }
 
 install_font_payload() {
-    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC" "$FONT_MANIFEST"; do
+    if ! mkdir -p "$USER_FONT_DIR/replacement"; then
+        fail "could not create replacement-font directory: $USER_FONT_DIR/replacement."
+    fi
+    for name in $FONT_NAMES; do
+        if ! mv -f "$FONT_TMP_DIR/replacement/$name" "$USER_FONT_DIR/replacement/$name"; then
+            fail "could not install replacement font: $USER_FONT_DIR/replacement/$name."
+        fi
+    done
+    for name in "$FONT_UNINSTALL_MARKER" "$FONT_DOC" "$FONT_MANIFEST"; do
         if ! mv -f "$FONT_TMP_DIR/$name" "$USER_FONT_DIR/$name"; then
             fail "could not install persistent font payload: $USER_FONT_DIR/$name."
         fi
@@ -103,11 +121,17 @@ install_font_payload() {
 }
 
 remove_staged_font_payload() {
-    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC" "$FONT_MANIFEST"; do
+    for name in $FONT_NAMES; do
+        if ! rm -f "$FONT_SOURCE_DIR/$name"; then
+            fail "could not remove staged replacement font: $FONT_SOURCE_DIR/$name."
+        fi
+    done
+    for name in "$FONT_UNINSTALL_MARKER" "$FONT_DOC" "$FONT_MANIFEST"; do
         if ! rm -f "$FONT_STAGE_DIR/$name"; then
             fail "could not remove staged font payload: $FONT_STAGE_DIR/$name."
         fi
     done
+    rmdir "$FONT_SOURCE_DIR"
     rm -f "$FONT_REPLACER"
 }
 
@@ -229,12 +253,13 @@ stage_font_payload
 
 STAGE='install fonts and uninstall marker in persistent user storage'
 install_font_payload
+rmdir "$FONT_TMP_DIR/replacement" || fail "could not remove temporary replacement-font directory: $FONT_TMP_DIR/replacement."
 rmdir "$FONT_TMP_DIR" || fail "could not remove temporary font directory: $FONT_TMP_DIR."
 FONT_TMP_DIR=''
-record "Installed $FONT_NAMES and manifest in $USER_FONT_DIR."
+record "Installed replacement fonts under $USER_FONT_DIR/replacement."
 
 # Clear stale logs from prior diagnostic builds before installing the library.
-rm -f "$FONT_ERROR_LOG" /mnt/onboard/.kobo/ru-usb-events.log "$VIEW_DIAGNOSTIC_LOG" 2>/dev/null || :
+rm -f "$FONT_ERROR_LOG" /mnt/onboard/.kobo/ru-usb-events.log "$VIEW_DIAGNOSTIC_LOG" "$USER_FONT_DIR/system-font-replacement.log" 2>/dev/null || :
 
 STAGE='install updated configuration'
 if ! mv -f "$TMP" "$CONFIG"; then

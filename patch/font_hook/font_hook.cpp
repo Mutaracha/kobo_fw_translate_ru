@@ -20,14 +20,14 @@
 
 static const char *const kLogPath = "/mnt/onboard/ru-font-hook.log";
 static const char *const kFontPaths[] = {
-    "/mnt/onboard/.kobo/fonts/Avenir.ttf",
-    "/mnt/onboard/.kobo/fonts/Avenir-Bold.ttf",
-    "/mnt/onboard/.kobo/fonts/Avenir-Italic.ttf",
-    "/mnt/onboard/.kobo/fonts/Avenir-BoldItalic.ttf",
-    "/mnt/onboard/.kobo/fonts/georgia.ttf",
-    "/mnt/onboard/.kobo/fonts/georgiab.ttf",
-    "/mnt/onboard/.kobo/fonts/georgiai.ttf",
-    "/mnt/onboard/.kobo/fonts/georgiaz.ttf",
+    "/mnt/onboard/.kobo/fonts/replacement/Avenir.ttf",
+    "/mnt/onboard/.kobo/fonts/replacement/Avenir-Bold.ttf",
+    "/mnt/onboard/.kobo/fonts/replacement/Avenir-Italic.ttf",
+    "/mnt/onboard/.kobo/fonts/replacement/Avenir-BoldItalic.ttf",
+    "/mnt/onboard/.kobo/fonts/replacement/georgia.ttf",
+    "/mnt/onboard/.kobo/fonts/replacement/georgiab.ttf",
+    "/mnt/onboard/.kobo/fonts/replacement/georgiai.ttf",
+    "/mnt/onboard/.kobo/fonts/replacement/georgiaz.ttf",
 };
 
 static const unsigned kFontCount = sizeof(kFontPaths) / sizeof(kFontPaths[0]);
@@ -306,6 +306,10 @@ static bool uninstall_custom_fonts() {
         for (unsigned i = 0; i < sizeof(originals) / sizeof(originals[0]); ++i)
             unlink(originals[i]);
         rmdir("/mnt/onboard/.kobo/fonts/original");
+    }
+    if (rmdir("/mnt/onboard/.kobo/fonts/replacement") < 0 && errno != ENOENT && errno != ENOTEMPTY) {
+        nh_log("cannot remove replacement-font directory during uninstall: %s", strerror(errno));
+        success = false;
     }
     if (unlink("/mnt/onboard/.kobo/fonts/doc") < 0 && errno != ENOENT) {
         nh_log("cannot remove font documentation during uninstall: %s", strerror(errno));
