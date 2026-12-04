@@ -31,6 +31,7 @@ static const char *const kFontPaths[] = {
 };
 
 static const unsigned kFontCount = sizeof(kFontPaths) / sizeof(kFontPaths[0]);
+static int g_font_ids[8] = {-1, -1, -1, -1, -1, -1, -1, -1};
 
 static char g_log_buffer[16384];
 static size_t g_log_used = 0;
@@ -101,6 +102,7 @@ static bool g_usb_state_known = false;
 static bool g_usb_connected = false;
 static bool g_usb_connect_pending = false;
 static bool g_usb_disconnect_pending = false;
+static bool g_usb_registration_pending = false;
 
 static bool append_usb_event(const char *event) {
     const int fd = open(kUsbLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
@@ -139,6 +141,17 @@ static void flush_pending_usb_events() {
         g_usb_disconnect_pending = false;
 }
 
+static unsigned register_custom_font_set(bool refresh);
+
+static bool are_custom_fonts_readable() {
+    for (unsigned i = 0; i < kFontCount; ++i) {
+        const QFileInfo info(QString::fromUtf8(kFontPaths[i]));
+        if (!info.exists() || !info.isFile() || !info.isReadable())
+            return false;
+    }
+    return true;
+}
+
 static void poll_usb_status() {
     if (!g_plug_manager_instance || !g_plug_manager_gadget_mode)
         return;
@@ -160,10 +173,20 @@ static void poll_usb_status() {
         g_usb_connected = connected;
         if (connected)
             g_usb_connect_pending = true;
-        else
+        else {
             g_usb_disconnect_pending = true;
+            g_usb_registration_pending = true;
+        }
     }
     flush_pending_usb_events();
+    if (g_usb_registration_pending && !g_usb_connected && are_custom_fonts_readable()) {
+        append_usb_event("USB disconnect confirmed; retrying font registration");
+        const unsigned registered = register_custom_font_set(true);
+        char summary[128];
+        snprintf(summary, sizeof(summary), "post-USB font registration result: %u/%u", registered, kFontCount);
+        append_usb_event(summary);
+        g_usb_registration_pending = false;
+    }
 }
 
 static void start_usb_diagnostics() {
@@ -194,7 +217,7 @@ static void start_usb_diagnostics() {
     poll_usb_status();
 }
 
-static bool register_font(const char *font_path) {
+static bool register_font(const char *font_path, unsigned font_index) {
     const QString path = QString::fromUtf8(font_path);
     const QFileInfo info(path);
     if (!info.exists() || !info.isFile() || !info.isReadable()) {
@@ -222,9 +245,34 @@ static bool register_font(const char *font_path) {
     if (families.isEmpty()) {
         file_log("ERROR: Qt returned no family: path=%s id=%d", font_path, id);
         nh_log("Qt returned no family for custom font: %s", font_path);
+        QFontDatabase::removeApplicationFont(id);
         return false;
     }
+    g_font_ids[font_index] = id;
     return true;
+}
+
+static unsigned register_custom_font_set(bool refresh) {
+    g_log_used = 0;
+    g_log_buffer[0] = '\0';
+    unsigned registered = 0;
+    for (unsigned i = 0; i < kFontCount; ++i) {
+        if (refresh && g_font_ids[i] >= 0) {
+            if (!QFontDatabase::removeApplicationFont(g_font_ids[i]))
+                nh_log("Qt could not remove prior application font id=%d path=%s",
+                       g_font_ids[i], kFontPaths[i]);
+            g_font_ids[i] = -1;
+        }
+        registered += register_font(kFontPaths[i], i) ? 1u : 0u;
+    }
+    file_log("registration finished: %u/%u files", registered, kFontCount);
+    if (registered != kFontCount)
+        write_error_log();
+    else if (refresh)
+        unlink(kLogPath);
+    nh_log("custom application-font registration finished: %u/%u files",
+           registered, kFontCount);
+    return registered;
 }
 
 static int register_custom_fonts() {
@@ -239,15 +287,7 @@ static int register_custom_fonts() {
     }
     file_log("Qt application instance=%p", static_cast<void *>(QCoreApplication::instance()));
 
-    unsigned registered = 0;
-    for (unsigned i = 0; i < kFontCount; ++i)
-        registered += register_font(kFontPaths[i]) ? 1u : 0u;
-
-    file_log("registration finished: %u/%u files", registered, kFontCount);
-    if (registered != kFontCount)
-        write_error_log();
-    nh_log("custom application-font registration finished: %u/%u files",
-           registered, kFontCount);
+    register_custom_font_set(false);
     start_usb_diagnostics();
     return 0;
 }
