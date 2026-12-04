@@ -1,7 +1,6 @@
 #include <QCoreApplication>
 #include <QFontDatabase>
 #include <QFileInfo>
-#include <QStackedWidget>
 #include <QTimer>
 #include <QWidget>
 #include <QString>
@@ -153,6 +152,10 @@ static void register_all_fonts(bool refresh = false) {
 typedef void *(*MainWindowControllerInstanceFn)();
 typedef QWidget *(*MainWindowControllerCurrentViewFn)(void *);
 
+static MainWindowControllerCurrentViewFn g_current_view = nullptr;
+static void *g_main_window_controller = nullptr;
+static QString g_last_view_name;
+
 static void append_view_log(const char *message) {
     const int fd = open(kViewLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
     if (fd < 0) {
@@ -207,6 +210,30 @@ static void inspect_view(const QString &view_name, bool may_repair) {
     }
 }
 
+static void poll_current_view() {
+    if (!g_current_view || !g_main_window_controller)
+        return;
+    QWidget *current = g_current_view(g_main_window_controller);
+    if (!current)
+        return;
+    const QString name = current->objectName();
+    if (name == g_last_view_name)
+        return;
+
+    g_last_view_name = name;
+    inspect_view(name, false);
+    if (name == QLatin1String("ReadingView")) {
+        QCoreApplication *app = QCoreApplication::instance();
+        QTimer::singleShot(300, app, []() {
+            if (!g_current_view || !g_main_window_controller)
+                return;
+            QWidget *after_open = g_current_view(g_main_window_controller);
+            if (after_open)
+                inspect_view(after_open->objectName(), true);
+        });
+    }
+}
+
 static void install_view_monitor() {
     void *libnickel = dlopen("libnickel.so.1.0.0", RTLD_LAZY | RTLD_NODELETE);
     if (!libnickel) {
@@ -215,42 +242,27 @@ static void install_view_monitor() {
     }
     MainWindowControllerInstanceFn instance = reinterpret_cast<MainWindowControllerInstanceFn>(
         dlsym(libnickel, "_ZN20MainWindowController14sharedInstanceEv"));
-    MainWindowControllerCurrentViewFn current_view = reinterpret_cast<MainWindowControllerCurrentViewFn>(
+    g_current_view = reinterpret_cast<MainWindowControllerCurrentViewFn>(
         dlsym(libnickel, "_ZNK20MainWindowController11currentViewEv"));
-    if (!current_view)
-        current_view = reinterpret_cast<MainWindowControllerCurrentViewFn>(
+    if (!g_current_view)
+        g_current_view = reinterpret_cast<MainWindowControllerCurrentViewFn>(
             dlsym(libnickel, "_ZN20MainWindowController11currentViewEv"));
-    if (!instance || !current_view) {
+    if (!instance || !g_current_view) {
         append_view_log("ERROR: MainWindowController view symbols unavailable");
         return;
     }
 
-    void *controller = instance();
-    QWidget *view = controller ? current_view(controller) : nullptr;
-    QStackedWidget *stack = view ? qobject_cast<QStackedWidget *>(view->parentWidget()) : nullptr;
-    if (!stack) {
-        append_view_log("ERROR: current Nickel view is not hosted by QStackedWidget");
+    g_main_window_controller = instance();
+    if (!g_main_window_controller) {
+        append_view_log("ERROR: MainWindowController instance unavailable");
         return;
     }
+    append_view_log("Nickel current-view poller installed (500 ms interval)");
+    poll_current_view();
 
-    QCoreApplication *app = QCoreApplication::instance();
-    QObject::connect(stack, &QStackedWidget::currentChanged, app, [stack, app](int) {
-        QWidget *current = stack->currentWidget();
-        if (!current)
-            return;
-        const QString name = current->objectName();
-        inspect_view(name, false);
-        if (name == QLatin1String("ReadingView")) {
-            QTimer::singleShot(300, app, [stack]() {
-                QWidget *after_open = stack->currentWidget();
-                if (after_open)
-                    inspect_view(after_open->objectName(), true);
-            });
-        }
-    });
-
-    append_view_log("Nickel view-change monitor installed");
-    inspect_view(view->objectName(), false);
+    QTimer *timer = new QTimer(QCoreApplication::instance());
+    QObject::connect(timer, &QTimer::timeout, []() { poll_current_view(); });
+    timer->start(500);
 }
 
 static int register_custom_fonts() {
