@@ -5,7 +5,7 @@ include NickelHook/NickelHook.mk
 
 override LIBRARY := librufont.so
 override SOURCES := font_hook.cpp
-override PKGCONF += Qt5Gui
+override PKGCONF += Qt5Gui Qt5Widgets
 override KOBOROOT := $(LIBRARY):/usr/local/Kobo/imageformats/$(LIBRARY)
 
 include NickelHook/NickelHook.mk
