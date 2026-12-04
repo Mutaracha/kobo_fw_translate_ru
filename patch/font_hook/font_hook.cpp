@@ -13,6 +13,7 @@
 #include <dlfcn.h>
 #include <fcntl.h>
 #include <sys/types.h>
+#include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -281,14 +282,108 @@ static int register_custom_fonts() {
     return 0;
 }
 
-static bool uninstall_custom_fonts() {
+static bool restore_system_fonts() {
+    static const char *const names[] = {
+        "Avenir.ttf", "Avenir-Bold.ttf", "Avenir-Italic.ttf", "Avenir-BoldItalic.ttf",
+        "georgia.ttf", "georgiab.ttf", "georgiai.ttf", "georgiaz.ttf"
+    };
+    static const char *const system_dir =
+        "/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts";
+    static const char *const backup_dir = "/mnt/onboard/.kobo/fonts/original";
     bool success = true;
+    if (access("/mnt/onboard/.kobo/fonts/original/Avenir.ttf", F_OK) < 0) {
+        nh_log("no saved system-font originals; skipping system-font restore");
+        return true;
+    }
+
+    for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); ++i) {
+        char source[256], destination[256], temporary[288];
+        snprintf(source, sizeof(source), "%s/%s", backup_dir, names[i]);
+        snprintf(destination, sizeof(destination), "%s/%s", system_dir, names[i]);
+        snprintf(temporary, sizeof(temporary), "%s.ru-font-restore.%ld",
+                 destination, static_cast<long>(getpid()));
+
+        const int input = open(source, O_RDONLY);
+        if (input < 0) {
+            nh_log("original system font backup unavailable: %s: %s", source, strerror(errno));
+            success = false;
+            continue;
+        }
+        const int output = open(temporary, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        if (output < 0) {
+            nh_log("cannot stage original system font %s: %s", destination, strerror(errno));
+            close(input);
+            success = false;
+            continue;
+        }
+        char buffer[16384];
+        bool copied = true;
+        for (;;) {
+            const ssize_t count = read(input, buffer, sizeof(buffer));
+            if (count == 0)
+                break;
+            if (count < 0 && errno == EINTR)
+                continue;
+            if (count < 0) {
+                copied = false;
+                break;
+            }
+            ssize_t offset = 0;
+            while (offset < count) {
+                const ssize_t written = write(output, buffer + offset,
+                                               static_cast<size_t>(count - offset));
+                if (written < 0 && errno == EINTR)
+                    continue;
+                if (written <= 0) {
+                    copied = false;
+                    break;
+                }
+                offset += written;
+            }
+            if (!copied)
+                break;
+        }
+        close(input);
+        if (close(output) < 0)
+            copied = false;
+        if (!copied || chmod(temporary, 0644) < 0 || rename(temporary, destination) < 0) {
+            nh_log("cannot restore original system font %s: %s", destination, strerror(errno));
+            unlink(temporary);
+            success = false;
+        } else {
+            nh_log("restored original system font %s", destination);
+        }
+    }
+    return success;
+}
+
+static bool uninstall_custom_fonts() {
+    bool success = restore_system_fonts();
     for (unsigned i = 0; i < kFontCount; ++i) {
         if (unlink(kFontPaths[i]) < 0 && errno != ENOENT) {
             nh_log("cannot remove user font %s during uninstall: %s",
                    kFontPaths[i], strerror(errno));
             success = false;
         }
+    }
+    if (unlink("/mnt/onboard/.kobo/fonts/system-fonts.manifest") < 0 && errno != ENOENT) {
+        nh_log("cannot remove font manifest during uninstall: %s", strerror(errno));
+        success = false;
+    }
+    if (success) {
+        static const char *const originals[] = {
+            "/mnt/onboard/.kobo/fonts/original/Avenir.ttf",
+            "/mnt/onboard/.kobo/fonts/original/Avenir-Bold.ttf",
+            "/mnt/onboard/.kobo/fonts/original/Avenir-Italic.ttf",
+            "/mnt/onboard/.kobo/fonts/original/Avenir-BoldItalic.ttf",
+            "/mnt/onboard/.kobo/fonts/original/georgia.ttf",
+            "/mnt/onboard/.kobo/fonts/original/georgiab.ttf",
+            "/mnt/onboard/.kobo/fonts/original/georgiai.ttf",
+            "/mnt/onboard/.kobo/fonts/original/georgiaz.ttf"
+        };
+        for (unsigned i = 0; i < sizeof(originals) / sizeof(originals[0]); ++i)
+            unlink(originals[i]);
+        rmdir("/mnt/onboard/.kobo/fonts/original");
     }
     if (unlink("/mnt/onboard/.kobo/fonts/doc") < 0 && errno != ENOENT) {
         nh_log("cannot remove font documentation during uninstall: %s", strerror(errno));

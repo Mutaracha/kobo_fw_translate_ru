@@ -33,8 +33,10 @@ def build(qm, output, font_hook):
               for source, destination in FONT_FILES]
     files.append((ROOT / 'patch/fonts/UNINSTALL', f'{STAGED_FONTS}/UNINSTALL'))
     files.append((ROOT / 'patch/fonts/doc', f'{STAGED_FONTS}/doc'))
+    files.append((ROOT / 'patch/fonts/system-fonts.manifest', f'{STAGED_FONTS}/system-fonts.manifest'))
     files += [
         (ROOT / 'reference/legacy-scripts/set_locale.sh', 'root/set_locale.sh'),
+        (ROOT / 'reference/legacy-scripts/replace_system_fonts.sh', 'root/replace_system_fonts.sh'),
         (ROOT / 'reference/legacy-scripts/set_locale.rules', 'etc/udev/rules.d/set_locale.rules'),
     ]
     for path, _ in files:
@@ -47,7 +49,7 @@ def build(qm, output, font_hook):
             for path, name in files:
                 info = tarfile.TarInfo('./' + name)
                 info.size = path.stat().st_size
-                info.mode = 0o755 if name in ('root/set_locale.sh', 'etc/udev/rules.d/set_locale.rules') else 0o644
+                info.mode = 0o755 if name in ('root/set_locale.sh', 'root/replace_system_fonts.sh', 'etc/udev/rules.d/set_locale.rules') else 0o644
                 info.uid = info.gid = 0
                 info.uname = info.gname = ''
                 info.mtime = 0

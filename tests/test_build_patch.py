@@ -31,14 +31,14 @@ class LocalPatchBuildTests(unittest.TestCase):
                             '--font-hook', hook], check=True)
             with tarfile.open(output, 'r:gz') as archive:
                 names = archive.getnames()
-                self.assertEqual(len(names), 15)
+                self.assertEqual(len(names), 17)
                 self.assertIn('./usr/local/Kobo/translations/trans_ru.qm', names)
                 self.assertIn('./usr/local/Kobo/hyphenDicts/hyph_ru.dic', names)
                 self.assertIn('./usr/local/Kobo/imageformats/librufont.so', names)
                 self.assertEqual(archive.extractfile('./usr/local/Kobo/imageformats/librufont.so').read(),
                                  b'test-plugin')
                 font_entries = [n for n in names if n.startswith('./root/fonts/')]
-                self.assertEqual(len(font_entries), 10)
+                self.assertEqual(len(font_entries), 11)
                 self.assertEqual(archive.extractfile('./root/fonts/UNINSTALL').read(),
                                  (ROOT / 'patch/fonts/UNINSTALL').read_bytes())
                 self.assertEqual(archive.extractfile('./root/fonts/doc').read(),
@@ -51,6 +51,7 @@ class LocalPatchBuildTests(unittest.TestCase):
                 script = archive.getmember('./root/set_locale.sh')
                 rule = archive.getmember('./etc/udev/rules.d/set_locale.rules')
                 self.assertEqual(script.mode, 0o755)
+                self.assertEqual(archive.getmember('./root/replace_system_fonts.sh').mode, 0o755)
                 self.assertEqual(rule.mode, 0o755)
                 self.assertIn('ExtraLocales=ru_RU', archive.extractfile(script).read().decode())
                 self.assertEqual(archive.extractfile(rule).read().decode().strip(),
@@ -68,7 +69,8 @@ class LocalPatchBuildTests(unittest.TestCase):
                            check=True, env=env)
             with tarfile.open(output, 'r:gz') as archive:
                 self.assert_locale_payload(archive)
-                self.assertEqual(sum(n.startswith('./root/fonts/') for n in archive.getnames()), 10)
+                self.assertEqual(sum(n.startswith('./root/fonts/') for n in archive.getnames()), 11)
+                self.assertIn('./root/replace_system_fonts.sh', archive.getnames())
                 self.assertIn('./root/fonts/UNINSTALL', archive.getnames())
                 self.assertIn('./root/fonts/doc', archive.getnames())
                 self.assertIn('./usr/local/Kobo/imageformats/librufont.so', archive.getnames())
@@ -96,16 +98,31 @@ class LocalPatchBuildTests(unittest.TestCase):
             old_view_log.write_text('old view diagnostics', encoding='utf-8')
             config.write_text('[ApplicationPreferences]\nCurrentLocale=en\nExtraLocales=en\n', encoding='utf-8')
             rules.write_text('rule\n', encoding='utf-8')
-            original_system_font = system_font_dir / 'georgia.ttf'
-            original_system_font.write_bytes(b'firmware-font')
+            original_system_fonts = {}
             names = ('Avenir.ttf', 'Avenir-Bold.ttf', 'Avenir-Italic.ttf', 'Avenir-BoldItalic.ttf',
                      'georgia.ttf', 'georgiab.ttf', 'georgiai.ttf', 'georgiaz.ttf')
             marker = stage_fonts / 'UNINSTALL'
             marker.write_text('marker', encoding='utf-8')
             documentation = stage_fonts / 'doc'
             documentation.write_text('font instructions', encoding='utf-8')
+            import hashlib
+            manifest = []
             for name in names:
-                (stage_fonts / name).write_bytes(('custom-' + name).encode())
+                custom = ('custom-' + name).encode()
+                (stage_fonts / name).write_bytes(custom)
+                original_system_fonts[name] = ('firmware-' + name).encode()
+                (system_font_dir / name).write_bytes(original_system_fonts[name])
+                manifest.append(f'{name} {hashlib.sha256(custom).hexdigest()}\n')
+            (stage_fonts / 'system-fonts.manifest').write_text(''.join(manifest), encoding='utf-8')
+            replacer = root / 'root/replace_system_fonts.sh'
+            replacer.parent.mkdir(parents=True, exist_ok=True)
+            helper = (ROOT / 'reference/legacy-scripts/replace_system_fonts.sh').read_text(encoding='utf-8')
+            helper = helper.replace('/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts', str(system_font_dir))
+            helper = helper.replace('/mnt/onboard/.kobo/fonts', str(onboard / '.kobo/fonts'))
+            helper = helper.replace('/root/fonts', str(stage_fonts))
+            helper = helper.replace('[ \"$(id -u)\" = 0 ] || fail \'must run as root\'', 'true')
+            replacer.write_text(helper, encoding='utf-8')
+            replacer.chmod(0o755)
             script = (ROOT / 'reference/legacy-scripts/set_locale.sh').read_text(encoding='utf-8')
             script = script.replace('/mnt/onboard/.kobo/Kobo/Kobo eReader.conf', str(config))
             script = script.replace('/mnt/onboard/.kobo/set_locale.sh', str(onboard / '.kobo/set_locale.sh'))
@@ -113,20 +130,27 @@ class LocalPatchBuildTests(unittest.TestCase):
             script = script.replace('/etc/udev/rules.d/set_locale.rules', str(rules))
             script = script.replace('/root/fonts', str(stage_fonts))
             script = script.replace('/root/set_locale.sh', str(installer))
+            script = script.replace('/root/replace_system_fonts.sh', str(replacer))
             installer.write_text(script, encoding='utf-8')
             installer.chmod(0o755)
             # The fixture executes as root in CI; bypass only the root-ID assertion.
             if 'if [ "$uid" != 0 ]; then' in installer.read_text(encoding='utf-8'):
                 installer.write_text(installer.read_text(encoding='utf-8').replace(
                     'if [ "$uid" != 0 ]; then', 'if false; then'), encoding='utf-8')
-            subprocess.run(['/bin/sh', installer], check=True)
+            result = subprocess.run(['/bin/sh', installer], capture_output=True, text=True)
+            if result.returncode:
+                failure_log = onboard / 'set_locale.log'
+                replace_log = onboard / '.kobo/fonts/system-font-replacement.log'
+                raise AssertionError('installer failed: ' + (failure_log.read_text() if failure_log.exists() else result.stderr) + '\n' + (replace_log.read_text() if replace_log.exists() else 'no replacement log'))
             user_fonts = onboard / '.kobo/fonts'
-            self.assertEqual({p.name for p in user_fonts.iterdir()}, set(names) | {'UNINSTALL', 'doc'})
+            self.assertEqual({p.name for p in user_fonts.iterdir()}, set(names) | {'UNINSTALL', 'doc', 'system-fonts.manifest', 'original', 'system-font-replacement.log'})
             self.assertEqual((user_fonts / 'UNINSTALL').read_text(encoding='utf-8'), 'marker')
             self.assertEqual((user_fonts / 'doc').read_text(encoding='utf-8'), 'font instructions')
             for name in names:
                 self.assertEqual((user_fonts / name).read_bytes(), ('custom-' + name).encode())
-            self.assertEqual(original_system_font.read_bytes(), b'firmware-font')
+            for name in names:
+                self.assertEqual((system_font_dir / name).read_bytes(), ('custom-' + name).encode())
+                self.assertEqual((user_fonts / 'original' / name).read_bytes(), original_system_fonts[name])
             self.assertFalse(stage_fonts.exists())
             self.assertFalse(old_debug_log.exists())
             self.assertFalse(old_usb_log.exists())

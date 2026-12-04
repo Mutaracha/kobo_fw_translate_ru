@@ -17,6 +17,8 @@ LOG='/mnt/onboard/set_locale.log'
 FONT_NAMES='Avenir.ttf Avenir-Bold.ttf Avenir-Italic.ttf Avenir-BoldItalic.ttf georgia.ttf georgiab.ttf georgiai.ttf georgiaz.ttf'
 FONT_UNINSTALL_MARKER='UNINSTALL'
 FONT_DOC='doc'
+FONT_MANIFEST='system-fonts.manifest'
+FONT_REPLACER='/root/replace_system_fonts.sh'
 
 TMP=''
 TMP_OUT=''
@@ -75,7 +77,7 @@ restore_config() {
 }
 
 stage_font_payload() {
-    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC"; do
+    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC" "$FONT_MANIFEST"; do
         if [ ! -f "$FONT_STAGE_DIR/$name" ] || [ ! -r "$FONT_STAGE_DIR/$name" ]; then
             fail "font payload is missing or unreadable: $FONT_STAGE_DIR/$name."
         fi
@@ -86,7 +88,7 @@ stage_font_payload() {
 }
 
 install_font_payload() {
-    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC"; do
+    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC" "$FONT_MANIFEST"; do
         if ! mv -f "$FONT_TMP_DIR/$name" "$USER_FONT_DIR/$name"; then
             fail "could not install persistent font payload: $USER_FONT_DIR/$name."
         fi
@@ -94,7 +96,7 @@ install_font_payload() {
 }
 
 remove_staged_font_payload() {
-    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC"; do
+    for name in $FONT_NAMES "$FONT_UNINSTALL_MARKER" "$FONT_DOC" "$FONT_MANIFEST"; do
         if ! rm -f "$FONT_STAGE_DIR/$name"; then
             fail "could not remove staged font payload: $FONT_STAGE_DIR/$name."
         fi
@@ -221,16 +223,10 @@ STAGE='install fonts and uninstall marker in persistent user storage'
 install_font_payload
 rmdir "$FONT_TMP_DIR" || fail "could not remove temporary font directory: $FONT_TMP_DIR."
 FONT_TMP_DIR=''
-record "Installed $FONT_NAMES in $USER_FONT_DIR; system font files were not changed."
+record "Installed $FONT_NAMES and manifest in $USER_FONT_DIR."
 
 # Clear stale logs from prior diagnostic builds before installing the library.
 rm -f "$FONT_ERROR_LOG" /mnt/onboard/.kobo/ru-usb-events.log "$VIEW_DIAGNOSTIC_LOG" 2>/dev/null || :
-
-STAGE='remove temporary font payload from system root'
-remove_staged_font_payload
-if ! rmdir "$FONT_STAGE_DIR"; then
-    fail "could not remove temporary font payload directory: $FONT_STAGE_DIR."
-fi
 
 STAGE='install updated configuration'
 if ! mv -f "$TMP" "$CONFIG"; then
@@ -257,5 +253,20 @@ if ! rm -f "$BACKUP"; then
     fail "installation completed but could not remove the backup: $BACKUP."
 fi
 BACKUP_READY=0
+
+STAGE='replace system fonts with verified payload'
+if [ ! -x "$FONT_REPLACER" ]; then
+    fail "system font replacement script is missing or not executable: $FONT_REPLACER."
+fi
+if ! "$FONT_REPLACER"; then
+    fail 'system font replacement failed; inspect system-font-replacement.log and restore backups if needed.'
+fi
+
+STAGE='remove temporary font payload from system root'
+remove_staged_font_payload
+if ! rmdir "$FONT_STAGE_DIR"; then
+    fail "could not remove temporary font payload directory: $FONT_STAGE_DIR."
+fi
+
 cleanup_temps
 exit 0
