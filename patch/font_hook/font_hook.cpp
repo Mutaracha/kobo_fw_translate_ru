@@ -1,6 +1,9 @@
 #include <QCoreApplication>
 #include <QFontDatabase>
 #include <QFileInfo>
+#include <QStackedWidget>
+#include <QTimer>
+#include <QWidget>
 #include <QString>
 #include <QStringList>
 
@@ -8,6 +11,7 @@
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
+#include <dlfcn.h>
 #include <fcntl.h>
 #include <sys/types.h>
 #include <time.h>
@@ -16,6 +20,7 @@
 #include "NickelHook/NickelHook.h"
 
 static const char *const kLogPath = "/mnt/onboard/ru-font-hook.log";
+static const char *const kViewLogPath = "/mnt/onboard/.kobo/ru-font-view.log";
 static const char *const kFontPaths[] = {
     "/mnt/onboard/.kobo/fonts/Avenir.ttf",
     "/mnt/onboard/.kobo/fonts/Avenir-Bold.ttf",
@@ -28,6 +33,7 @@ static const char *const kFontPaths[] = {
 };
 
 static const unsigned kFontCount = sizeof(kFontPaths) / sizeof(kFontPaths[0]);
+static int g_font_ids[8] = {-1, -1, -1, -1, -1, -1, -1, -1};
 
 static char g_log_buffer[16384];
 static size_t g_log_used = 0;
@@ -87,7 +93,7 @@ static void write_error_log() {
     close(fd);
 }
 
-static bool register_font(const char *font_path) {
+static bool register_font(const char *font_path, unsigned font_index) {
     const QString path = QString::fromUtf8(font_path);
     const QFileInfo info(path);
     if (!info.exists() || !info.isFile() || !info.isReadable()) {
@@ -118,21 +124,133 @@ static bool register_font(const char *font_path) {
         QFontDatabase::removeApplicationFont(id);
         return false;
     }
+    g_font_ids[font_index] = id;
     return true;
 }
 
-static void register_all_fonts() {
+static void register_all_fonts(bool refresh = false) {
     g_log_used = 0;
     g_log_buffer[0] = '\0';
     unsigned registered = 0;
-    for (unsigned i = 0; i < kFontCount; ++i)
-        registered += register_font(kFontPaths[i]) ? 1u : 0u;
+    for (unsigned i = 0; i < kFontCount; ++i) {
+        if (refresh && g_font_ids[i] >= 0) {
+            if (!QFontDatabase::removeApplicationFont(g_font_ids[i]))
+                nh_log("Qt could not remove prior application font id=%d path=%s",
+                       g_font_ids[i], kFontPaths[i]);
+            g_font_ids[i] = -1;
+        }
+        registered += register_font(kFontPaths[i], i) ? 1u : 0u;
+    }
 
     file_log("registration finished: %u/%u files", registered, kFontCount);
     if (registered != kFontCount)
         write_error_log();
     nh_log("custom application-font registration finished: %u/%u files",
            registered, kFontCount);
+}
+
+
+typedef void *(*MainWindowControllerInstanceFn)();
+typedef QWidget *(*MainWindowControllerCurrentViewFn)(void *);
+
+static void append_view_log(const char *message) {
+    const int fd = open(kViewLogPath, O_WRONLY | O_CREAT | O_APPEND, 0644);
+    if (fd < 0) {
+        nh_log("cannot open view diagnostic log %s: %s", kViewLogPath, strerror(errno));
+        return;
+    }
+    const time_t now = time(nullptr);
+    struct tm tm_now;
+    char timestamp[32] = "unknown-time";
+    if (localtime_r(&now, &tm_now))
+        strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", &tm_now);
+    char line[384];
+    const int length = snprintf(line, sizeof(line), "%s %s\n", timestamp, message);
+    if (length > 0 && static_cast<size_t>(length) < sizeof(line)) {
+        size_t written = 0;
+        while (written < static_cast<size_t>(length)) {
+            const ssize_t result = write(fd, line + written, static_cast<size_t>(length) - written);
+            if (result < 0 && errno == EINTR)
+                continue;
+            if (result <= 0)
+                break;
+            written += static_cast<size_t>(result);
+        }
+    }
+    close(fd);
+}
+
+static unsigned registered_font_count() {
+    unsigned count = 0;
+    for (unsigned i = 0; i < kFontCount; ++i) {
+        if (g_font_ids[i] >= 0 && !QFontDatabase::applicationFontFamilies(g_font_ids[i]).isEmpty())
+            ++count;
+    }
+    return count;
+}
+
+static void inspect_view(const QString &view_name, bool may_repair) {
+    char message[192];
+    const unsigned before = registered_font_count();
+    const QByteArray view_utf8 = view_name.toUtf8();
+    snprintf(message, sizeof(message), "view=%s registered-font-ids=%u/%u",
+             view_utf8.constData(), before, kFontCount);
+    append_view_log(message);
+
+    if (may_repair && view_name == QLatin1String("ReadingView") && before != kFontCount) {
+        append_view_log("ReadingView entered with missing Qt registrations; retrying font registration");
+        register_all_fonts(true);
+        const unsigned after = registered_font_count();
+        snprintf(message, sizeof(message), "ReadingView font re-registration result=%u/%u",
+                 after, kFontCount);
+        append_view_log(message);
+    }
+}
+
+static void install_view_monitor() {
+    void *libnickel = dlopen("libnickel.so.1.0.0", RTLD_LAZY | RTLD_NODELETE);
+    if (!libnickel) {
+        append_view_log("ERROR: cannot open libnickel for view monitoring");
+        return;
+    }
+    MainWindowControllerInstanceFn instance = reinterpret_cast<MainWindowControllerInstanceFn>(
+        dlsym(libnickel, "_ZN20MainWindowController14sharedInstanceEv"));
+    MainWindowControllerCurrentViewFn current_view = reinterpret_cast<MainWindowControllerCurrentViewFn>(
+        dlsym(libnickel, "_ZNK20MainWindowController11currentViewEv"));
+    if (!current_view)
+        current_view = reinterpret_cast<MainWindowControllerCurrentViewFn>(
+            dlsym(libnickel, "_ZN20MainWindowController11currentViewEv"));
+    if (!instance || !current_view) {
+        append_view_log("ERROR: MainWindowController view symbols unavailable");
+        return;
+    }
+
+    void *controller = instance();
+    QWidget *view = controller ? current_view(controller) : nullptr;
+    QStackedWidget *stack = view ? qobject_cast<QStackedWidget *>(view->parentWidget()) : nullptr;
+    if (!stack) {
+        append_view_log("ERROR: current Nickel view is not hosted by QStackedWidget");
+        return;
+    }
+
+    QCoreApplication *app = QCoreApplication::instance();
+    QObject::connect(stack, &QStackedWidget::currentChanged, app, [stack, app](int) {
+        QWidget *current = stack->currentWidget();
+        if (!current)
+            return;
+        const QString name = current->objectName();
+        inspect_view(name, false);
+        if (name == QLatin1String("ReadingView")) {
+            QTimer::singleShot(300, app, [stack]() {
+                QWidget *after_open = stack->currentWidget();
+                if (after_open)
+                    inspect_view(after_open->objectName(), true);
+            });
+        }
+    });
+
+    append_view_log("Nickel view-change monitor installed");
+    inspect_view(view->objectName(), false);
 }
 
 static int register_custom_fonts() {
@@ -147,6 +265,7 @@ static int register_custom_fonts() {
     }
     file_log("Qt application instance=%p", static_cast<void *>(QCoreApplication::instance()));
     register_all_fonts();
+    install_view_monitor();
     return 0;
 }
 
