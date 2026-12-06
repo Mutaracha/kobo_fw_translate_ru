@@ -46,7 +46,7 @@ class LocalPatchBuildTests(unittest.TestCase):
                 self.assertEqual(archive.extractfile('./root/fonts/doc').read(),
                                  (ROOT / 'patch/fonts/doc').read_bytes())
                 self.assertEqual(archive.extractfile('./root/fonts/replacement/Avenir.ttf').read(),
-                                 (ROOT / 'patch/fonts/jost_as_avenir/Avenir.ttf').read_bytes())
+                                 (ROOT / 'patch/fonts/montserrat_as_avenir/Avenir.ttf').read_bytes())
                 self.assertEqual(archive.extractfile('./root/fonts/replacement/georgia.ttf').read(),
                                  (ROOT / 'patch/fonts/literata_as_georgia/georgia.ttf').read_bytes())
                 self.assertFalse(any('/usr/local/Trolltech/QtEmbedded-4.6.2-arm/lib/fonts/' in n for n in names))
