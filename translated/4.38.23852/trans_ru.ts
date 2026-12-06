@@ -2917,11 +2917,11 @@ to go</source>
     </message>
     <message>
         <source>You have no Kobo Plus books in this collection</source>
-        <translation>У вас нет Kobo Plus книг в этой подборки</translation>
+        <translation>В этой подборке нет книг Kobo Plus</translation>
     </message>
     <message>
         <source>You have no books in this collection</source>
-        <translation>У вас нет книг в этой подборки</translation>
+        <translation>У вас нет книг в этой подборке</translation>
     </message>
     <message>
         <source>You have no books yet</source>
@@ -2929,23 +2929,23 @@ to go</source>
     </message>
     <message>
         <source>You have no finished books in this collection</source>
-        <translation>У вас нет прочитанных книг в этой подборки</translation>
+        <translation>У вас нет прочитанных книг в этой подборке</translation>
     </message>
     <message>
         <source>You have no imported books in this collection</source>
-        <translation>У вас нет импортированных книг в этой подборки</translation>
+        <translation>У вас нет импортированных книг в этой подборке</translation>
     </message>
     <message>
         <source>You have no previews in this collection</source>
-        <translation>У вас нет превью в этой подборки</translation>
+        <translation>У вас нет превью в этой подборке</translation>
     </message>
     <message>
         <source>You have no purchased books in this collection</source>
-        <translation>У вас нет купленных книг в этой подборки</translation>
+        <translation>У вас нет купленных книг в этой подборке</translation>
     </message>
     <message>
         <source>You have no unread books in this collection</source>
-        <translation>У вас нет непрочитанных книг в этой подборки</translation>
+        <translation>У вас нет непрочитанных книг в этой подборке</translation>
     </message>
 </context>
 <context>
