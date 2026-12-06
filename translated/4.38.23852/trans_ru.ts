@@ -2143,11 +2143,11 @@ to go</source>
     </message>
     <message>
         <source>Mark as finished</source>
-        <translation>Законченную</translation>
+        <translation>К законченным</translation>
     </message>
     <message>
         <source>Mark as unread</source>
-        <translation>Не начатую</translation>
+        <translation>К неначатым</translation>
     </message>
     <message>
         <source>You haven&apos;t read the book and want to remove the current bookmark.</source>
@@ -2486,7 +2486,7 @@ to go</source>
     </message>
     <message>
         <source>Factory reset</source>
-        <translation>Сброс до заводских настроек</translation>
+        <translation>Сброс настроек</translation>
     </message>
     <message>
         <source>The slideshow images for demo mode have been removed from the eReader. Please factory reset to restore them. Warning: this will erase your books, documents, and custom settings.</source>
@@ -3202,15 +3202,15 @@ to go</source>
     <name>DropboxSortMenuController</name>
     <message>
         <source>Date added</source>
-        <translation>Дата добавления</translation>
+        <translation>Дата</translation>
     </message>
     <message>
         <source>File size</source>
-        <translation>Размер файла</translation>
+        <translation>Размер</translation>
     </message>
     <message>
         <source>File type</source>
-        <translation>Тип файла</translation>
+        <translation>Формат</translation>
     </message>
     <message>
         <source>Name</source>
@@ -3225,15 +3225,15 @@ to go</source>
     </message>
     <message>
         <source>Date added</source>
-        <translation>Дата добавления</translation>
+        <translation>Дата</translation>
     </message>
     <message>
         <source>File size</source>
-        <translation>Размер файла</translation>
+        <translation>Размер</translation>
     </message>
     <message>
         <source>File type</source>
-        <translation>Тип файла</translation>
+        <translation>Формат</translation>
     </message>
     <message>
         <source>Files in My Dropbox</source>
@@ -4041,15 +4041,15 @@ You can check version history and download previous versions on Google Drive.</s
     <name>GDriveSortMenuController</name>
     <message>
         <source>Date added</source>
-        <translation>Дата добавления</translation>
+        <translation>Дата</translation>
     </message>
     <message>
         <source>File size</source>
-        <translation>Размер файла</translation>
+        <translation>Размер</translation>
     </message>
     <message>
         <source>File type</source>
-        <translation>Тип файла</translation>
+        <translation>Формат</translation>
     </message>
     <message>
         <source>Name</source>
@@ -4064,15 +4064,15 @@ You can check version history and download previous versions on Google Drive.</s
     </message>
     <message>
         <source>Date added</source>
-        <translation>Дата добавления</translation>
+        <translation>Дата</translation>
     </message>
     <message>
         <source>File size</source>
-        <translation>Размер файла</translation>
+        <translation>Размер</translation>
     </message>
     <message>
         <source>File type</source>
-        <translation>Тип файла</translation>
+        <translation>Формат</translation>
     </message>
     <message>
         <source>Files in My Google Drive</source>
@@ -5971,7 +5971,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Mark as finished</source>
-        <translation>В прочитанные</translation>
+        <translation>К законченным</translation>
     </message>
     <message>
         <source>Mark as finished?</source>
@@ -6017,7 +6017,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Mark as unread</source>
-        <translation>В непрочитанные</translation>
+        <translation>К неначатым</translation>
     </message>
     <message>
         <source>Mark as unread?</source>
@@ -6145,7 +6145,7 @@ Please check your connection and try again.</source>
     <name>MissingBooksFactoryResetPage</name>
     <message>
         <source>Factory reset</source>
-        <translation>Сброс до заводских настроек</translation>
+        <translation>Сброс настроек</translation>
     </message>
     <message>
         <source>If syncing and repairing your account don&apos;t help, try resetting your eReader to its factory default state. After resetting, set up your eReader and sign in again for a fresh start.</source>
@@ -6212,7 +6212,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sync now</source>
-        <translation>Синхронизировать</translation>
+        <translation>Обновить</translation>
     </message>
     <message>
         <source>The first step in troubleshooting missing books is to sync. This will download any new purchases or books you’ve recently restored from your Archive on kobo.com.</source>
@@ -6997,7 +6997,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sync now</source>
-        <translation>Синхронизировать</translation>
+        <translation>Обновить</translation>
     </message>
     <message>
         <source>Sync required</source>
@@ -7704,7 +7704,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Factory reset</source>
-        <translation>Сброс</translation>
+        <translation>Сброс настроек</translation>
     </message>
     <message>
         <source>Factory reset your eReader:</source>
@@ -9569,7 +9569,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Date added</source>
-        <translation>Дата добавления</translation>
+        <translation>Дата</translation>
     </message>
     <message>
         <source>Estimated wait</source>
@@ -9718,7 +9718,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Sync now</source>
-        <translation>Синхронизировать</translation>
+        <translation>Обновить</translation>
     </message>
     <message>
         <source>Sync required</source>
@@ -10189,7 +10189,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Mark as finished</source>
-        <translation>В прочитанные</translation>
+        <translation>К законченным</translation>
     </message>
     <message>
         <source>My Articles</source>
@@ -11969,15 +11969,15 @@ to read</source>
     </message>
     <message>
         <source>Date added</source>
-        <translation>Дата добавления</translation>
+        <translation>Дата</translation>
     </message>
     <message>
         <source>File size</source>
-        <translation>Размер файла</translation>
+        <translation>Размер</translation>
     </message>
     <message>
         <source>File type</source>
-        <translation>Тип файла</translation>
+        <translation>Формат</translation>
     </message>
     <message>
         <source>Recent</source>
@@ -12602,7 +12602,7 @@ to read</source>
     </message>
     <message>
         <source>Date added</source>
-        <translation> Дата</translation>
+        <translation>Дата</translation>
     </message>
     <message>
         <source>Expiration</source>
@@ -12610,11 +12610,11 @@ to read</source>
     </message>
     <message>
         <source>File size</source>
-        <translation> Размер</translation>
+        <translation>Размер</translation>
     </message>
     <message>
         <source>File type</source>
-        <translation> Тип</translation>
+        <translation>Формат</translation>
     </message>
     <message>
         <source>Recent</source>
@@ -13121,7 +13121,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Sync now</source>
-        <translation>Синхронизировать</translation>
+        <translation>Обновить</translation>
     </message>
     <message>
         <source>Sync required</source>
@@ -13421,7 +13421,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Sync now</source>
-        <translation>Выполнить</translation>
+        <translation>Обновить</translation>
     </message>
     <message>
         <source>Sync to download new items and software updates.</source>
@@ -13579,7 +13579,7 @@ to track progress!</source>
     </message>
     <message>
         <source>Sync now</source>
-        <translation>Синхронизировать</translation>
+        <translation>Обновить</translation>
     </message>
     <message>
         <source>Syncing saves your bookmarks, gets you new recommendations, and keeps your eReader up to date.</source>
