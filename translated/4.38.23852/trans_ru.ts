@@ -899,12 +899,12 @@
     </message>
     <message>
         <source>hours</source>
-        <translation>часов</translation>
+        <translation>ч</translation>
     </message>
     <message>
         <source>hours
 to go</source>
-        <translation>часов
+        <translation>ч
 осталось</translation>
     </message>
     <message>
@@ -1309,7 +1309,7 @@ to go</source>
     <message>
         <source>Charging from PowerCover · %1 hours until full</source>
         <translation>Зарядка от PowerCover
-Осталось %1 часов</translation>
+Осталось %1 ч</translation>
     </message>
     <message numerus="yes">
         <source>Charging from PowerCover · %n min(s) until full</source>
@@ -1329,7 +1329,7 @@ to go</source>
     <message>
         <source>Charging from USB · %1 hours until full</source>
         <translation>Зарядка от USB
-Осталось %1 часов</translation>
+Осталось %1 ч</translation>
     </message>
     <message numerus="yes">
         <source>Charging from USB · %n min(s) until full</source>
@@ -2965,9 +2965,9 @@ to go</source>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
         <translation>
-            <numerusform>%n час остался</numerusform>
-            <numerusform>%n часа осталось</numerusform>
-            <numerusform>%n часов осталось</numerusform>
+            <numerusform>%n ч остался</numerusform>
+            <numerusform>%n ч осталось</numerusform>
+            <numerusform>%n ч осталось</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3035,9 +3035,9 @@ to go</source>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
         <translation>
-            <numerusform>%n час остался</numerusform>
-            <numerusform>%n часа осталось</numerusform>
-            <numerusform>%n часов осталось</numerusform>
+            <numerusform>%n ч остался</numerusform>
+            <numerusform>%n ч осталось</numerusform>
+            <numerusform>%n ч осталось</numerusform>
         </translation>
     </message>
     <message>
@@ -9500,9 +9500,9 @@ Please check your connection and try again.</source>
     <message numerus="yes">
         <source>%n hour(s) left</source>
         <translation>
-            <numerusform>%n час остался</numerusform>
-            <numerusform>%n часа осталось</numerusform>
-            <numerusform>%n часов осталось</numerusform>
+            <numerusform>%n ч остался</numerusform>
+            <numerusform>%n ч осталось</numerusform>
+            <numerusform>%n ч осталось</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -10923,7 +10923,7 @@ Please check your connection and try again.</source>
     <message>
         <source>hours
 to go</source>
-        <translation>часов
+        <translation>ч
 осталось</translation>
     </message>
     <message>
@@ -11022,7 +11022,7 @@ to read</source>
     </message>
     <message>
         <source>%1 hours to go</source>
-        <translation>%1 ЧАСОВ ОСТАЛОСЬ</translation>
+        <translation>%1 Ч ОСТАЛОСЬ</translation>
     </message>
     <message>
         <source>%1% READ</source>
@@ -12300,9 +12300,9 @@ to read</source>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
         <translation>
-            <numerusform>%n час остался</numerusform>
-            <numerusform>%n часа осталось</numerusform>
-            <numerusform>%n часов осталось</numerusform>
+            <numerusform>%n ч остался</numerusform>
+            <numerusform>%n ч осталось</numerusform>
+            <numerusform>%n ч осталось</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -12385,9 +12385,9 @@ to read</source>
     <message numerus="yes">
         <source>%n hour(s)</source>
         <translation>
-            <numerusform>%n час</numerusform>
-            <numerusform>%n часа</numerusform>
-            <numerusform>%n часов</numerusform>
+            <numerusform>%n ч</numerusform>
+            <numerusform>%n ч</numerusform>
+            <numerusform>%n ч</numerusform>
         </translation>
     </message>
     <message>
@@ -12653,9 +12653,9 @@ to read</source>
     <message numerus="yes">
         <source>%n hour(s) to go</source>
         <translation>
-            <numerusform>%n час остался</numerusform>
-            <numerusform>%n часа осталось</numerusform>
-            <numerusform>%n часов осталось</numerusform>
+            <numerusform>%n ч остался</numerusform>
+            <numerusform>%n ч осталось</numerusform>
+            <numerusform>%n ч осталось</numerusform>
         </translation>
     </message>
     <message numerus="yes">
