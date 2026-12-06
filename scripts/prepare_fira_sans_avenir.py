@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Process Sofia Sans as Avenir Next aliases for Kobo.
+"""Process Fira Sans as Avenir Next aliases for Kobo.
 
 Only the non-kepub kobo-font-fix operations are used: no line-height adjustment,
 kerning conversion, or outline simplification. No glyph-specific edits are made.
@@ -12,14 +12,14 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 FONT_DIR = ROOT / 'patch/fonts'
-OUTPUT_DIR = FONT_DIR / 'sofia_sans_as_avenir'
+OUTPUT_DIR = FONT_DIR / 'fira_sans_as_avenir'
 STAGING_DIR = OUTPUT_DIR / '.work'
 KOBOfix = Path(os.environ.get('KOBO_FONT_FIX', ROOT.parent / 'kobo-font-fix' / 'kobofix.py'))
 FACES = (
-    ('SofiaSans-Regular.ttf', 'Avenir_Next-Regular.ttf', 'Avenir.ttf'),
-    ('SofiaSans-Bold.ttf', 'Avenir_Next-Bold.ttf', 'Avenir-Bold.ttf'),
-    ('SofiaSans-Italic.ttf', 'Avenir_Next-Italic.ttf', 'Avenir-Italic.ttf'),
-    ('SofiaSans-BoldItalic.ttf', 'Avenir_Next-BoldItalic.ttf', 'Avenir-BoldItalic.ttf'),
+    ('FiraSans-Regular.ttf', 'Avenir_Next-Regular.ttf', 'Avenir.ttf'),
+    ('FiraSans-Bold.ttf', 'Avenir_Next-Bold.ttf', 'Avenir-Bold.ttf'),
+    ('FiraSans-Italic.ttf', 'Avenir_Next-Italic.ttf', 'Avenir-Italic.ttf'),
+    ('FiraSans-BoldItalic.ttf', 'Avenir_Next-BoldItalic.ttf', 'Avenir-BoldItalic.ttf'),
 )
 
 

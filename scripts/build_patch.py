@@ -7,10 +7,10 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT_FILES = (
-    ('sofia_sans_as_avenir/Avenir.ttf', 'Avenir.ttf'),
-    ('sofia_sans_as_avenir/Avenir-Bold.ttf', 'Avenir-Bold.ttf'),
-    ('sofia_sans_as_avenir/Avenir-Italic.ttf', 'Avenir-Italic.ttf'),
-    ('sofia_sans_as_avenir/Avenir-BoldItalic.ttf', 'Avenir-BoldItalic.ttf'),
+    ('fira_sans_as_avenir/Avenir.ttf', 'Avenir.ttf'),
+    ('fira_sans_as_avenir/Avenir-Bold.ttf', 'Avenir-Bold.ttf'),
+    ('fira_sans_as_avenir/Avenir-Italic.ttf', 'Avenir-Italic.ttf'),
+    ('fira_sans_as_avenir/Avenir-BoldItalic.ttf', 'Avenir-BoldItalic.ttf'),
     ('literata_as_georgia/georgia.ttf', 'georgia.ttf'),
     ('literata_as_georgia/georgiab.ttf', 'georgiab.ttf'),
     ('literata_as_georgia/georgiai.ttf', 'georgiai.ttf'),
