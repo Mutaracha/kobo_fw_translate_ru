@@ -375,11 +375,11 @@
     <name>AddToCollectionDialog</name>
     <message>
         <source>Add to collection</source>
-        <translation>В коллекцию</translation>
+        <translation>В подборку</translation>
     </message>
     <message>
         <source>New collection</source>
-        <translation>Новая коллекция</translation>
+        <translation>Новая подборка</translation>
     </message>
 </context>
 <context>
@@ -432,14 +432,14 @@
     <name>AddToShelfActionProxy</name>
     <message>
         <source>Add to collection</source>
-        <translation>В коллекцию</translation>
+        <translation>В подборку</translation>
     </message>
 </context>
 <context>
     <name>AddToShelfController</name>
     <message>
         <source>Add to collection</source>
-        <translation>В коллекцию</translation>
+        <translation>В подборку</translation>
     </message>
 </context>
 <context>
@@ -450,7 +450,7 @@
     </message>
     <message>
         <source>Sort: Collection name</source>
-        <translation>Сортировка: Имя коллекции</translation>
+        <translation>Сортировка: Имя подборки</translation>
     </message>
     <message>
         <source>Sort: Date created</source>
@@ -2295,7 +2295,7 @@ to go</source>
     <name>CollectionHomeWidget</name>
     <message>
         <source>Collection</source>
-        <translation>Коллекция</translation>
+        <translation>Подборка</translation>
     </message>
 </context>
 <context>
@@ -2444,11 +2444,11 @@ to go</source>
     </message>
     <message>
         <source>Collection name</source>
-        <translation>Название коллекции</translation>
+        <translation>Название подборки</translation>
     </message>
     <message>
         <source>Create new collection</source>
-        <translation>Создать новую коллекцию</translation>
+        <translation>Создать новую подборку</translation>
     </message>
     <message>
         <source>Next</source>
@@ -2456,7 +2456,7 @@ to go</source>
     </message>
     <message>
         <source>Rename collection</source>
-        <translation>Переименовать коллекцию</translation>
+        <translation>Переименовать подборку</translation>
     </message>
     <message>
         <source>Save</source>
@@ -2464,7 +2464,7 @@ to go</source>
     </message>
     <message>
         <source>Sorry. A collection with this name already exists.</source>
-        <translation>Коллекция с этим наименованием уже существует.</translation>
+        <translation>Подборка с этим наименованием уже существует.</translation>
     </message>
 </context>
 <context>
@@ -2857,11 +2857,11 @@ to go</source>
     </message>
     <message>
         <source>Collection</source>
-        <translation>Коллекция</translation>
+        <translation>Подборка</translation>
     </message>
     <message>
         <source>Collections</source>
-        <translation>Коллекции</translation>
+        <translation>Подборки</translation>
     </message>
     <message>
         <source>Filter: %0</source>
@@ -2913,15 +2913,15 @@ to go</source>
     </message>
     <message>
         <source>You are not currently reading any books in this collection</source>
-        <translation>Вы пока ничего не читаете из этой коллекции</translation>
+        <translation>Вы пока ничего не читаете из этой подборки</translation>
     </message>
     <message>
         <source>You have no Kobo Plus books in this collection</source>
-        <translation>У вас нет Kobo Plus книг в этой коллекции</translation>
+        <translation>У вас нет Kobo Plus книг в этой подборки</translation>
     </message>
     <message>
         <source>You have no books in this collection</source>
-        <translation>У вас нет книг в этой коллекции</translation>
+        <translation>У вас нет книг в этой подборки</translation>
     </message>
     <message>
         <source>You have no books yet</source>
@@ -2929,23 +2929,23 @@ to go</source>
     </message>
     <message>
         <source>You have no finished books in this collection</source>
-        <translation>У вас нет прочитанных книг в этой коллекции</translation>
+        <translation>У вас нет прочитанных книг в этой подборки</translation>
     </message>
     <message>
         <source>You have no imported books in this collection</source>
-        <translation>У вас нет импортированных книг в этой коллекции</translation>
+        <translation>У вас нет импортированных книг в этой подборки</translation>
     </message>
     <message>
         <source>You have no previews in this collection</source>
-        <translation>У вас нет превью в этой коллекции</translation>
+        <translation>У вас нет превью в этой подборки</translation>
     </message>
     <message>
         <source>You have no purchased books in this collection</source>
-        <translation>У вас нет купленных книг в этой коллекции</translation>
+        <translation>У вас нет купленных книг в этой подборки</translation>
     </message>
     <message>
         <source>You have no unread books in this collection</source>
-        <translation>У вас нет непрочитанных книг в этой коллекции</translation>
+        <translation>У вас нет непрочитанных книг в этой подборки</translation>
     </message>
 </context>
 <context>
@@ -3372,7 +3372,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Add books to collection</source>
-        <translation>Добавить книги в коллекцию</translation>
+        <translation>Добавить книги</translation>
     </message>
     <message numerus="yes">
         <source>Adding: %n</source>
@@ -3392,7 +3392,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Manage collection</source>
-        <translation>Управление коллекцией</translation>
+        <translation>Управление подборкой</translation>
     </message>
     <message numerus="yes">
         <source>Removing: %n</source>
@@ -5678,7 +5678,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Collections</source>
-        <translation>Коллекции</translation>
+        <translation>Подборки</translation>
     </message>
     <message>
         <source>Series</source>
@@ -5709,7 +5709,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Manage collection</source>
-        <translation>Управление коллекциями</translation>
+        <translation>Управление подборкой</translation>
     </message>
     <message>
         <source>Manage downloads</source>
@@ -5747,7 +5747,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>To view more options for a book or collection, press and hold on the item for a few seconds.</source>
-        <translation>Чтобы просмотреть дополнительные параметры книги или коллекции, нажмите и удерживайте объект в течение нескольких секунд.</translation>
+        <translation>Чтобы просмотреть дополнительные параметры книги или подборки, нажмите и удерживайте объект в течение нескольких секунд.</translation>
     </message>
 </context>
 <context>
@@ -5865,7 +5865,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Add to...</source>
-        <translation>Добавить в…</translation>
+        <translation>Подборки</translation>
     </message>
     <message>
         <source>Filter: %0</source>
@@ -5873,7 +5873,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Mark as...</source>
-        <translation>Отметить как…</translation>
+        <translation>Прогресс</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -6738,7 +6738,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Remove from collection</source>
-        <translation>Удалить из коллекции</translation>
+        <translation>Удалить из подборки</translation>
     </message>
     <message>
         <source>You can re-download this item any time.</source>
@@ -6785,7 +6785,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Are you sure you want to delete the collection named &quot;%1&quot; from your account?</source>
-        <translation>Вы уверены, что хотите удалить коллекцию &apos;%1&apos; из вашего аккаунта?</translation>
+        <translation>Вы уверены, что хотите удалить подборку &apos;%1&apos; из вашего аккаунта?</translation>
     </message>
     <message>
         <source>Are you sure you want to delete this item?</source>
@@ -6813,7 +6813,7 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Delete collection?</source>
-        <translation>Удалить коллекцию?</translation>
+        <translation>Удалить подборку?</translation>
     </message>
     <message>
         <source>Delete picture from Library</source>
@@ -7677,11 +7677,11 @@ Please check your connection and try again.</source>
     </message>
     <message>
         <source>Repairing your Kobo account refreshes all of your books and collections. You should only repair your account if something is missing or not working properly. If you have a lot of books, this may take a while.</source>
-        <translation>Восстановление учётной записи Kobo обновляет все ваши книги и коллекции. Восстанавливать учётную запись следует, только если что-то отсутствует или не работает должным образом. Если у вас много книг, это может занять некоторое время.</translation>
+        <translation>Восстановление учётной записи Kobo обновляет все ваши книги и подборки. Восстанавливать учётную запись следует, только если что-то отсутствует или не работает должным образом. Если у вас много книг, это может занять некоторое время.</translation>
     </message>
     <message>
         <source>Repairing your account refreshes all of your books and collections. You should only repair your account if something is missing or not working properly. If you have a lot of books, this may take a while.</source>
-        <translation>При восстановлении вашей учётной записи будут обновлены все ваши книги и коллекции. Вам следует восстанавливать свою учётную запись только в том случае, если чего-то не хватает или она не работает должным образом. Если у вас очень много книг, это может занять некоторое время.</translation>
+        <translation>При восстановлении вашей учётной записи будут обновлены все ваши книги и подборки. Вам следует восстанавливать свою учётную запись только в том случае, если чего-то не хватает или она не работает должным образом. Если у вас очень много книг, это может занять некоторое время.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -9451,7 +9451,7 @@ Please check your connection and try again.</source>
     <name>OverDriveFaqView</name>
     <message>
         <source>&lt;html&gt;&lt;head&gt; &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;/&gt;&lt;/head&gt;&lt;body class=&quot;%2 %3&quot;&gt;&lt;div class=&quot;center %2&quot;&gt;&lt;img class=&quot;overDriveFaqImage %2&quot; src=&quot;%1&quot;/&gt;&lt;/div&gt;&lt;div&gt; &lt;h1 class=&quot;header %2&quot;&gt;Access your public library&amp;rsquo;s digital catalogue directly from your %4 &amp;mdash; any time.&lt;/h1&gt; &lt;p style=&quot;display:none&quot;&gt;&lt;/p&gt; &lt;p class=&quot;%2&quot;&gt;All you need is a Wi Fi connection and a library card.&lt;/p&gt;&lt;/div&gt;&lt;hr class=&quot;%2&quot;/&gt; &lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;What&amp;rsquo;s OverDrive and how does it work?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;OverDrive is a free service offered by public libraries that lets you borrow eBooks from their digital collections. Sign in with a valid library card on your %4. When you search or browse the Kobo catalogue, you&amp;rsquo;ll see the added options to borrow or place a hold on items that are also available from your public library.&lt;/p&gt; &lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;How do I borrow an eBook?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Search Kobo and filter your results to show books available with OverDrive. You&amp;rsquo;ll find the options to borrow or place a hold on your book&amp;rsquo;s item details page.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;What does &amp;ldquo;place a hold&amp;rdquo; mean?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Just like with print books, libraries purchase limited numbers of digital copies from book publishers, so only one person can check out an eBook at a time. By placing a hold on an item that is currently checked out, you are joining the waitlist to borrow it when it becomes available.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;How do I borrow an available hold?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;When a hold is available for you to borrow, you&apos;ll get a notification via email or alert on your device. You&apos;ll have three days to borrow the item before your hold lapses.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;How long can I borrow an eBook for?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Lending periods vary by library and may differ for individual items. For specific information on your library&amp;rsquo;s lending policies, please visit their website.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;How do I return an eBook I borrowed?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;No need to worry about late fees! Items you&amp;rsquo;ve borrowed are automatically returned at the end of their lending period. We&amp;rsquo;ll save any bookmarks or annotations you&amp;rsquo;ve made, so if you&amp;rsquo;d like to continue reading an expired item, you can purchase a copy or borrow it again to pick up where you left off.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;Can I renew eBooks?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;Once an item is expired you can borrow it again. You may have to wait to borrow the item again if other readers have placed a hold on it.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;Can I use OverDrive on other devices?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;You can borrow and read library books from a variety of other devices by downloading the Libby app.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class=&quot;header %2&quot;&gt;What if I&amp;rsquo;ve forgotten my card number or PIN?&lt;/h2&gt; &lt;p class=&quot;%2&quot;&gt;If you can&amp;rsquo;t remember your card number or PIN, or you&amp;rsquo;re having trouble signing in, please contact your library directly for support.&lt;/p&gt;&lt;/div&gt;&lt;hr class=&quot;%5 %2&quot;/&gt; &lt;div class=&quot;center %5 %2&quot;&gt; &lt;object class=&quot;aboutWidget&quot; type=&quot;application/overdrivefaqwidget&quot;&gt; &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head&gt; &lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/&gt;&lt;/head&gt;&lt;body class="%2 %3"&gt;&lt;div class="center %2"&gt;&lt;img class="overDriveFaqImage %2" src="%1"/&gt;&lt;/div&gt;&lt;div&gt; &lt;h1 class="header %2"&gt;Получите доступ к цифровому каталогу вашей публичной библиотеки непосредственно с вашего %4 – в любое время.&lt;/h1&gt; &lt;p style="display:none"&gt;&lt;/p&gt; &lt;p class="%2"&gt;Вам понадобятся только подключение к Wi-Fi и читательский билет.&lt;/p&gt;&lt;/div&gt;&lt;hr class="%2"/&gt; &lt;div&gt; &lt;h2 class="header %2"&gt;Что такое OverDrive и как он работает?&lt;/h2&gt; &lt;p class="%2"&gt;OverDrive — бесплатный сервис публичных библиотек, с помощью которого можно брать электронные книги из их цифровых коллекций. Войдите на %4, используя читательский билет. При поиске в каталоге Kobo можно будет взять книгу или забронировать её в своей библиотеке.&lt;/p&gt; &lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как взять электронную книгу?&lt;/h2&gt; &lt;p class="%2"&gt;Найдите в Kobo книги, доступные через OverDrive. На странице книги можно взять её или забронировать.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Что значит «забронировать книгу»?&lt;/h2&gt; &lt;p class="%2"&gt;Как и печатные книги, цифровые издания приобретаются библиотеками в ограниченном количестве, поэтому одновременно книгу может взять только один читатель. Забронировав уже выданную книгу, вы встанете в очередь и сможете взять её, когда она освободится.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как получить забронированную книгу, когда она станет доступна?&lt;/h2&gt; &lt;p class="%2"&gt;Когда забронированную книгу можно будет взять, вы получите уведомление по электронной почте или на устройство. На то, чтобы взять книгу, будет три дня, после чего бронирование отменится.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;На какой срок можно взять электронную книгу?&lt;/h2&gt; &lt;p class="%2"&gt;Сроки предоставления зависят от библиотеки и могут отличаться для отдельных материалов. Для получения более подробной информации о правилах получения в вашей библиотеке, пожалуйста, посетите их веб-сайт.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как мне вернуть электронную книгу, которую я получил?&lt;/h2&gt; &lt;p class="%2"&gt;Не нужно беспокоиться о просроченных платежах! Материалы, которые вы получили, автоматически возвращаются по истечении срока доступа. Мы сохраним все сделанные вами закладки или примечания, поэтому, если вы захотите продолжить чтение статьи с истекшим сроком доступа, вы можете приобрести копию или взять её ещё раз, чтобы продолжить с того места, на котором остановились.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Могу ли я продлить срок доступа электронных книг?&lt;/h2&gt; &lt;p class="%2"&gt;Как только срок доступа материала истечет, вы сможете взять его снова. Если книгу уже забронировали другие читатели, возможно, придётся подождать.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Могу ли я использовать OverDrive на других устройствах?&lt;/h2&gt; &lt;p class="%2"&gt;Вы можете брать библиотечные книги и читать их с различных других устройств, загрузив приложение Libby.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Что, если я забыл номер своего билета или PIN-код?&lt;/h2&gt; &lt;p class="%2"&gt;Если вы не можете вспомнить номер своего билета или PIN-код, или у вас возникли проблемы со входом в систему, пожалуйста, обратитесь за поддержкой непосредственно в свою библиотеку.&lt;/p&gt;&lt;/div&gt;&lt;hr class="%5 %2"/&gt; &lt;div class="center %5 %2"&gt; &lt;object class="aboutWidget" type="application/overdrivefaqwidget"&gt; &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head&gt; &lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/&gt;&lt;/head&gt;&lt;body class="%2 %3"&gt;&lt;div class="center %2"&gt;&lt;img class="overDriveFaqImage %2" src="%1"/&gt;&lt;/div&gt;&lt;div&gt; &lt;h1 class="header %2"&gt;Получите доступ к цифровому каталогу вашей публичной библиотеки непосредственно с вашего %4 – в любое время.&lt;/h1&gt; &lt;p style="display:none"&gt;&lt;/p&gt; &lt;p class="%2"&gt;Вам понадобятся только подключение к Wi-Fi и читательский билет.&lt;/p&gt;&lt;/div&gt;&lt;hr class="%2"/&gt; &lt;div&gt; &lt;h2 class="header %2"&gt;Что такое OverDrive и как он работает?&lt;/h2&gt; &lt;p class="%2"&gt;OverDrive — бесплатный сервис публичных библиотек, с помощью которого можно брать электронные книги из их цифровых подборок. Войдите на %4, используя читательский билет. При поиске в каталоге Kobo можно будет взять книгу или забронировать её в своей библиотеке.&lt;/p&gt; &lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как взять электронную книгу?&lt;/h2&gt; &lt;p class="%2"&gt;Найдите в Kobo книги, доступные через OverDrive. На странице книги можно взять её или забронировать.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Что значит «забронировать книгу»?&lt;/h2&gt; &lt;p class="%2"&gt;Как и печатные книги, цифровые издания приобретаются библиотеками в ограниченном количестве, поэтому одновременно книгу может взять только один читатель. Забронировав уже выданную книгу, вы встанете в очередь и сможете взять её, когда она освободится.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как получить забронированную книгу, когда она станет доступна?&lt;/h2&gt; &lt;p class="%2"&gt;Когда забронированную книгу можно будет взять, вы получите уведомление по электронной почте или на устройство. На то, чтобы взять книгу, будет три дня, после чего бронирование отменится.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;На какой срок можно взять электронную книгу?&lt;/h2&gt; &lt;p class="%2"&gt;Сроки предоставления зависят от библиотеки и могут отличаться для отдельных материалов. Для получения более подробной информации о правилах получения в вашей библиотеке, пожалуйста, посетите их веб-сайт.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Как мне вернуть электронную книгу, которую я получил?&lt;/h2&gt; &lt;p class="%2"&gt;Не нужно беспокоиться о просроченных платежах! Материалы, которые вы получили, автоматически возвращаются по истечении срока доступа. Мы сохраним все сделанные вами закладки или примечания, поэтому, если вы захотите продолжить чтение статьи с истекшим сроком доступа, вы можете приобрести копию или взять её ещё раз, чтобы продолжить с того места, на котором остановились.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Могу ли я продлить срок доступа электронных книг?&lt;/h2&gt; &lt;p class="%2"&gt;Как только срок доступа материала истечет, вы сможете взять его снова. Если книгу уже забронировали другие читатели, возможно, придётся подождать.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Могу ли я использовать OverDrive на других устройствах?&lt;/h2&gt; &lt;p class="%2"&gt;Вы можете брать библиотечные книги и читать их с различных других устройств, загрузив приложение Libby.&lt;/p&gt;&lt;/div&gt;&lt;div&gt; &lt;h2 class="header %2"&gt;Что, если я забыл номер своего билета или PIN-код?&lt;/h2&gt; &lt;p class="%2"&gt;Если вы не можете вспомнить номер своего билета или PIN-код, или у вас возникли проблемы со входом в систему, пожалуйста, обратитесь за поддержкой непосредственно в свою библиотеку.&lt;/p&gt;&lt;/div&gt;&lt;hr class="%5 %2"/&gt; &lt;div class="center %5 %2"&gt; &lt;object class="aboutWidget" type="application/overdrivefaqwidget"&gt; &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -12159,7 +12159,7 @@ to read</source>
     <name>ShelfListSortMenuController</name>
     <message>
         <source>Collection name</source>
-        <translation>Название коллекции</translation>
+        <translation>Название подборки</translation>
     </message>
     <message>
         <source>Date created</source>
@@ -12174,11 +12174,11 @@ to read</source>
     <name>ShelfListView</name>
     <message>
         <source>Create a collection</source>
-        <translation>Создать коллекцию</translation>
+        <translation>Создать подборку</translation>
     </message>
     <message>
         <source>Create and name collections to organize your books. For example, you could put all books in a favourite genre into one collection.</source>
-        <translation>Создавайте коллекции, чтобы упорядочить библиотеку. Например, можно собрать в одну коллекцию книги любимого жанра или автора.</translation>
+        <translation>Создавайте подборки, чтобы упорядочить библиотеку. Например, можно собрать в одну подборку книги любимого жанра или автора.</translation>
     </message>
     <message>
         <source>Library</source>
@@ -12194,7 +12194,7 @@ to read</source>
     </message>
     <message>
         <source>Sort: Collection name</source>
-        <translation>Сортировка: Имя коллекции</translation>
+        <translation>Сортировка: Имя подборки</translation>
     </message>
     <message>
         <source>Sort: Date created</source>
@@ -12213,7 +12213,7 @@ to read</source>
     <name>ShelfListViewMenuController</name>
     <message>
         <source>New collection</source>
-        <translation>Новая коллекция</translation>
+        <translation>Новая подборка</translation>
     </message>
 </context>
 <context>
